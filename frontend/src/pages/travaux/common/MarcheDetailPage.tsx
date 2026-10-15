@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Building, MapPin, Ruler, SpinnerGap, User } from '@phosphor-icons/react'
 import { deleteAvancement, fetchAxe, fetchMarche } from '../../../api/travaux.api'
 import { fetchCurrentUser } from '../../../api/users.api'
-import { buildHash } from '../../../routes/hashRoute'
+import { buildHash, parseHash } from '../../../routes/hashRoute'
 import type { AvancementItem, OSItem } from '../../../types/travaux'
 import type { MarcheItem } from '../../../types/travaux'
 import type { PpmRow } from '../ppm/types'
@@ -59,15 +59,38 @@ const formatMoney = (v?: number | string | null) => {
 
 type MarcheDetailPageProps = {
   marcheId: string
+  initialTab?: 'detail' | 'rapport' | 'discussion'
 }
 
-export default function MarcheDetailPage({ marcheId }: MarcheDetailPageProps) {
+export default function MarcheDetailPage({ marcheId, initialTab = 'detail' }: MarcheDetailPageProps) {
   const [market, setMarket] = useState<PpmRow | null>(null)
   const [marcheRaw, setMarcheRaw] = useState<MarcheItem | null>(null)
-  const [tab, setTab] = useState<'detail' | 'rapport' | 'discussion'>('detail')
+  const [tab, setTab] = useState<'detail' | 'rapport' | 'discussion'>(initialTab)
   const [avancements, setAvancements] = useState<AvancementItem[]>([])
   const [ordres, setOrdres] = useState<OSItem[]>([])
   const [detail, setDetail] = useState<{ longueur_totale?: number; axe_detail?: { designation?: string } } | null>(null)
+
+  useEffect(() => {
+    setTab(initialTab)
+  }, [initialTab])
+
+  useEffect(() => {
+    const syncTabFromHash = () => {
+      if (typeof window === 'undefined') return
+      const route = parseHash(window.location.hash)
+      if (route.page === 'travaux' && route.detailId === marcheId && route.detailTab) {
+        setTab(route.detailTab)
+        return
+      }
+      setTab(initialTab)
+    }
+
+    syncTabFromHash()
+    window.addEventListener('hashchange', syncTabFromHash)
+
+    return () => window.removeEventListener('hashchange', syncTabFromHash)
+  }, [initialTab, marcheId])
+
   const [numMarche, setNumMarche] = useState<string | null>(null)
   const [descriptionText, setDescriptionText] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
@@ -203,10 +226,19 @@ export default function MarcheDetailPage({ marcheId }: MarcheDetailPageProps) {
                     aria-selected={actif}
                     className={`marche-onglet${actif ? ' is-active' : ''}`}
                     onClick={() => {
-                      setTab(option.key as 'detail' | 'rapport' | 'discussion')
+                      const nextTab = option.key as 'detail' | 'rapport' | 'discussion'
+                      setTab(nextTab)
                       // Un clic sur l'onglet est une navigation libre : on oublie
                       // le relevé mis en avant depuis l'historique.
                       setRapportFocus(null)
+                      if (typeof window !== 'undefined') {
+                        window.location.hash = buildHash({
+                          page: 'travaux',
+                          tab: null,
+                          detailId: marcheId,
+                          detailTab: nextTab,
+                        })
+                      }
                     }}
                   >
                     {option.label}

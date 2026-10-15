@@ -58,7 +58,6 @@ INSTALLED_APPS = [
     'django_filters',
     # Utilitaires
     'corsheaders',
-    'channels',
     'import_export',
     'travaux',
     'apitp',
@@ -97,14 +96,9 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = "TPAPP.wsgi.application"
-ASGI_APPLICATION = "TPAPP.asgi.application"
 
-CHANNEL_LAYERS = {
-    "default": {
-        "BACKEND": "channels.layers.InMemoryChannelLayer",
-    },
-}
-
+# Le projet fonctionne en mode polling HTTP/REST pour les discussions et
+# notifications, compatible avec un hébergement WSGI/Passenger standard.
 os.environ["PGCLIENTENCODING"] = "UTF8"
 
 # Database
@@ -150,8 +144,9 @@ AUTHENTICATION_BACKENDS = (
 # 5. Configuration DRF (inchangé)
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
-        'apitp.authentification.CookieTokenAuthentication', # Remplacez par le chemin réel vers votre classe
-        'rest_framework.authentication.TokenAuthentication', # On garde l'original en secours
+        'apitp.authentification.CookieTokenAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+        'rest_framework.authentication.TokenAuthentication',
     )
 }
 

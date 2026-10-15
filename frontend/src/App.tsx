@@ -220,10 +220,9 @@ function App() {
   useEffect(() => {
     if (!currentUser) return
     const isProjectManager = currentUser.roles.includes('chef_de_projet')
-    if (
-      isProjectManager &&
-      !['dashboard', 'travaux', 'cartographie'].includes(route.page)
-    ) {
+    const isAdmin = currentUser.roles.includes('admin') || currentUser.roles.includes('superadmin')
+
+    if (isProjectManager && !isAdmin && !['dashboard', 'travaux', 'cartographie', 'notifications'].includes(route.page)) {
       navigate({ page: 'dashboard', tab: null })
     }
   }, [currentUser, route.page, navigate])

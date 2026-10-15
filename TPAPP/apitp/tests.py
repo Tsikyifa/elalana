@@ -3,14 +3,10 @@ import json
 from django.test import Client, SimpleTestCase, TestCase
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
-from asgiref.sync import async_to_sync
-from channels.testing import WebsocketCommunicator
 from shapely.geometry import LineString
 from rest_framework.authtoken.models import Token
 from rest_framework.test import APIClient
 from django.core.files.uploadedfile import SimpleUploadedFile
-
-from TPAPP.asgi import application
 from apitp.geo_utils import designation_to_geojson_path, designation_to_ref, extract_segment_between_pk
 from apitp.views import get_auth_cookie_config, _matches_dashboard_period
 from apitp.serializers import MarcheWriteSerializer
@@ -61,6 +57,18 @@ class AuthCookieConfigTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertFalse(Token.objects.filter(user=user).exists())
+
+    def test_session_login_is_accepted_for_protected_endpoints(self):
+        User = get_user_model()
+        user = User.objects.create_user(username='session-user', password='secret123')
+
+        client = Client()
+        client.force_login(user)
+
+        response = client.get('/api/notifications/unread-count/', HTTP_HOST='localhost')
+
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertIn('count', response.json())
 
 
 class MarcheSerializerTests(TestCase):
@@ -147,61 +155,6 @@ class GeoUtilsTests(SimpleTestCase):
         self.assertAlmostEqual(segment.length, 1000.0, places=3)
 
 
-class DiscussionSocketTests(TestCase):
-    def test_ws_channel_accepts_connection_for_marche(self):
-        User = get_user_model()
-        user = User.objects.create_user(username='ws-user', password='secret123')
-        axe = Axe.objects.create(designation='RN1', type_axe='RN')
-        marche = Marche.objects.create(
-            axe=axe,
-            description='Travaux test',
-            resume='Travaux test',
-            financement='RPI',
-            tiers='Entreprise',
-            titulaire='Titulaire',
-        )
-
-        communicator = WebsocketCommunicator(application, f'/ws/marche/{marche.pk}/')
-        communicator.scope['user'] = user
-
-        connected, _ = async_to_sync(communicator.connect)()
-        self.assertTrue(connected)
-        async_to_sync(communicator.disconnect)()
-
-    def test_ws_can_create_message_for_marche(self):
-        User = get_user_model()
-        user = User.objects.create_user(username='ws-message-user', password='secret123')
-        axe = Axe.objects.create(designation='RN2', type_axe='RN')
-        marche = Marche.objects.create(
-            axe=axe,
-            description='Travaux socket',
-            resume='Travaux socket',
-            financement='RPI',
-            tiers='Entreprise',
-            titulaire='Titulaire',
-        )
-
-        communicator = WebsocketCommunicator(application, f'/ws/marche/{marche.pk}/')
-        communicator.scope['user'] = user
-
-        connected, _ = async_to_sync(communicator.connect)()
-        self.assertTrue(connected)
-
-        async_to_sync(communicator.send_to)(json.dumps({
-            'type': 'message.send',
-            'marche': str(marche.pk),
-            'contenu': 'Bonjour en temps réel',
-            'client_message_id': 'test-client-id',
-        }))
-
-        payload = async_to_sync(communicator.receive_json_from)()
-        self.assertEqual(payload['type'], 'message.created')
-        self.assertEqual(payload['message']['contenu'], 'Bonjour en temps réel')
-        self.assertEqual(payload['client_message_id'], 'test-client-id')
-
-        async_to_sync(communicator.disconnect)()
-
-
 class NotificationSystemTests(TestCase):
     def test_avancement_created_by_project_manager_notifies_admin_and_visitor(self):
         User = get_user_model()
@@ -283,6 +236,48 @@ class NotificationSystemTests(TestCase):
         response = client.post('/api/notifications/mark-read/')
         self.assertEqual(response.status_code, 200)
         self.assertEqual(Notification.objects.filter(user=user, is_read=False).count(), 0)
+
+    def test_notification_can_be_marked_read_individually(self):
+        User = get_user_model()
+        user = User.objects.create_user(username='notif-individual', password='secret123')
+        axe = Axe.objects.create(designation='RN21', type_axe='RN')
+        marche = Marche.objects.create(
+            axe=axe,
+            description='Travaux notif individuel',
+            resume='Travaux notif individuel',
+            financement='RPI',
+            tiers='Entreprise',
+            titulaire='Titulaire',
+        )
+
+        first = Notification.objects.create(
+            user=user,
+            type='marche_assigne',
+            title='Marché assigné',
+            message='Première notification',
+            related_model='Marche',
+            related_id=str(marche.id),
+        )
+        second = Notification.objects.create(
+            user=user,
+            type='avancement_nouveau',
+            title='Nouvel avancement',
+            message='Seconde notification',
+            related_model='Marche',
+            related_id=str(marche.id),
+        )
+
+        client = APIClient()
+        client.force_authenticate(user=user)
+
+        response = client.post('/api/notifications/mark-read/', {'id': first.id}, format='json')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data['count'], 1)
+
+        first.refresh_from_db()
+        second.refresh_from_db()
+        self.assertTrue(first.is_read)
+        self.assertFalse(second.is_read)
 
     def test_dashboard_stats_include_budget_breakdown(self):
         User = get_user_model()

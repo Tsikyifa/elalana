@@ -38,8 +38,9 @@ type SidebarProps = {
 
 function getVisibleMenuItems(userRoles: string[] = [], canManageUsers: boolean) {
   const isProjectManager = userRoles.includes('chef_de_projet')
+  const isAdmin = userRoles.includes('admin') || userRoles.includes('superadmin')
 
-  if (isProjectManager) {
+  if (isProjectManager && !isAdmin) {
     return [
       { key: 'dashboard', label: 'Tableau de bord', icon: House },
       { key: 'travaux', label: 'Avancement', icon: Briefcase },
@@ -182,7 +183,6 @@ export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, c
         </div>
       </div>
 
-      {/* Reste monté même replié : le menu de thème doit rester atteignable. */}
       <div className="sidebar__profile">
         <div className="sidebar__avatar" aria-label={`Profil de ${profileName}`}>{profileInitials}</div>
         {!isCollapsed && (
@@ -191,7 +191,6 @@ export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, c
             <div className="sidebar__profile-name">{profileName}</div>
           </div>
         )}
-        <ProfileMenu />
       </div>
     </aside>
     </>

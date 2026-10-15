@@ -1,0 +1,114 @@
+@startuml ELALANA_UseCase_Real
+left to right direction
+
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam nodesep 30
+skinparam ranksep 60
+skinparam linetype ortho
+skinparam defaultFontSize 12
+skinparam defaultTextAlignment center
+skinparam actorStyle awesome
+skinparam usecase {
+    BackgroundColor White
+    BorderColor DarkSlateGray
+    ArrowColor DarkSlateGray
+    FontSize 11
+}
+skinparam package {
+    BackgroundColor #F8F9FA
+    BorderColor DarkSlateGray
+    FontStyle bold
+}
+skinparam actor {
+    BackgroundColor LightGray
+    BorderColor DarkSlateGray
+}
+
+' ---------- Acteurs ----------
+actor "Utilisateur\nauthentifié" as user
+actor "Visiteur\n(lecture / pilotage)" as visiteur
+actor "Chef de projet\n(périmètre assigné)" as chef
+actor "DRTP /\nGestionnaire\nde référence" as drtp
+actor "Administrateur\n(système)" as admin
+
+' ---------- Héritage des rôles ----------
+user <|-- visiteur
+user <|-- chef
+user <|-- drtp
+chef <|-- admin
+drtp <|-- admin
+
+rectangle "Plateforme ELALANA" {
+
+  package "1. Accès et navigation" {
+    usecase "S'authentifier" as UC_AUTH
+    usecase "Consulter le Dashboard\n(synthèses, rapports)" as UC_DASH
+    usecase "Consulter la\nCartographie" as UC_CARTO
+    usecase "Voir le menu\nselon son rôle" as UC_MENU
+  }
+
+  package "2. Suivi des travaux" {
+    usecase "Consulter les marchés\n(selon périmètre)" as UC_MARCHES
+    usecase "Suivre les\navancements" as UC_AVANC
+    usecase "Saisir / modifier\nl'avancement" as UC_EDIT_AVANC
+    usecase "Suivre les\nordres de service" as UC_OS
+  }
+
+  package "3. Référentiels et données métier" {
+    usecase "Gérer les axes" as UC_AXES
+    usecase "Gérer les PK\net tronçons" as UC_PK
+    usecase "Gérer les bacs\nde traversée" as UC_BACS
+    usecase "Gérer les conventions\nde programme" as UC_CONV
+    usecase "Consulter\nl'annuaire" as UC_ANNUAIRE
+  }
+
+  package "4. Administration système" {
+    usecase "Gérer les comptes\net rôles" as UC_USERS
+    usecase "Affecter les utilisateurs\naux périmètres" as UC_AFFECT
+    usecase "Superviser tous\nles marchés" as UC_ADMIN_GLOBAL
+  }
+}
+
+' ---------- Communs à tous les rôles ----------
+user --> UC_AUTH
+user --> UC_MENU
+user --> UC_DASH
+user --> UC_CARTO
+user --> UC_MARCHES
+
+' ---------- Visiteur ----------
+visiteur --> UC_ANNUAIRE
+
+' ---------- Chef de projet ----------
+chef --> UC_AVANC
+chef --> UC_EDIT_AVANC
+chef --> UC_OS
+
+' ---------- DRTP ----------
+drtp --> UC_AXES
+drtp --> UC_PK
+drtp --> UC_BACS
+drtp --> UC_CONV
+drtp --> UC_ANNUAIRE
+
+' ---------- Administrateur (en plus de l'héritage) ----------
+admin --> UC_USERS
+admin --> UC_AFFECT
+admin --> UC_ADMIN_GLOBAL
+
+' ---------- Notes flottantes ----------
+note as N1
+  Chef de projet : menu limité à Dashboard,
+  Avancement, Cartographie, et uniquement
+  sur les marchés qui lui sont attribués.
+end note
+
+note as N2
+  Visiteur : lecture seule, aucun droit
+  d'édition ni d'administration.
+  Administrateur : accès complet, tous les
+  marchés, gestion des utilisateurs.
+end note
+
+@enduml

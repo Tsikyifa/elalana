@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import type { AppPage } from '../../App'
 import { Bell, SignOut, List, Check } from '@phosphor-icons/react'
-import { fetchNotifications, fetchUnreadNotificationsCount, markNotificationsRead, type NotificationItem } from '../../api/notifications.api'
+import { fetchNotifications, fetchUnreadNotificationsCount, markNotificationRead, markNotificationsRead, type NotificationItem } from '../../api/notifications.api'
+import { ProfileMenu } from './ProfileMenu'
+import { buildHash } from '../../routes/hashRoute'
+
+const NOTIFICATION_POLL_MS = 15000
 
 const pageTitles: Record<AppPage, string> = {
   dashboard: 'Tableau de bord',
@@ -11,6 +15,7 @@ const pageTitles: Record<AppPage, string> = {
   bac: 'Bacs de traversée',
   cp: 'Conventions programme',
   users: 'Gestion des utilisateurs',
+  notifications: 'Notifications',
 }
 
 type HeaderProps = {
@@ -24,21 +29,41 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
   const [notifications, setNotifications] = useState<NotificationItem[]>([])
   const [unreadCount, setUnreadCount] = useState(0)
   const [isOpen, setIsOpen] = useState(false)
-  const wsRef = useRef<WebSocket | null>(null)
+  const latestNotificationDateRef = useRef<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
 
     async function loadNotifications() {
       try {
+        const since = latestNotificationDateRef.current
         const [items, count] = await Promise.all([
-          fetchNotifications(),
+          fetchNotifications(since),
           fetchUnreadNotificationsCount(),
         ])
 
         if (cancelled) return
-        setNotifications(items)
+
+        setNotifications((current) => {
+          if (!since) {
+            return items.slice(0, 10)
+          }
+
+          const seen = new Set(current.map((item) => String(item.id)))
+          const merged = [...current]
+          for (const item of items) {
+            if (!seen.has(String(item.id))) {
+              merged.unshift(item)
+              seen.add(String(item.id))
+            }
+          }
+          return merged.slice(0, 10)
+        })
+
         setUnreadCount(count)
+        if (items.length > 0) {
+          latestNotificationDateRef.current = items[0]?.created_at ?? latestNotificationDateRef.current
+        }
       } catch (error) {
         console.warn('notification load failed', error)
       }
@@ -46,33 +71,24 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
 
     void loadNotifications()
 
-    const wsBase = import.meta.env.VITE_WS_URL ?? 'ws://localhost:8000'
-    const socket = new WebSocket(`${wsBase}/ws/notifications/`)
-    wsRef.current = socket
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'hidden') {
+        void loadNotifications()
+      }
+    }, NOTIFICATION_POLL_MS)
 
-    socket.onmessage = (event) => {
-      try {
-        const payload = JSON.parse(event.data) as NotificationItem
-        if (!payload || !payload.id) return
-        setNotifications((current) => [payload, ...current].slice(0, 10))
-        if (!payload.is_read) {
-          setUnreadCount((current) => current + 1)
-        }
-      } catch (error) {
-        console.warn('notification payload parse failed', error)
+    const onVisibilityChange = () => {
+      if (document.visibilityState !== 'hidden') {
+        void loadNotifications()
       }
     }
 
-    socket.onerror = () => {
-      console.warn('notification websocket unavailable')
-    }
+    document.addEventListener('visibilitychange', onVisibilityChange)
 
     return () => {
       cancelled = true
-      if (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING) {
-        socket.close()
-      }
-      wsRef.current = null
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
     }
   }, [])
 
@@ -86,6 +102,31 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
     } catch (error) {
       console.warn('mark notifications read failed', error)
     }
+  }
+
+  const handleNotificationClick = async (notification: NotificationItem) => {
+    if (!notification.is_read) {
+      try {
+        const response = await markNotificationRead(notification.id)
+        if (response.success) {
+          setNotifications((current) =>
+            current.map((item) =>
+              item.id === notification.id ? { ...item, is_read: true, read_at: item.read_at ?? new Date().toISOString() } : item,
+            ),
+          )
+          setUnreadCount((current) => Math.max(0, current - 1))
+        }
+      } catch (error) {
+        console.warn('mark notification read failed', error)
+      }
+    }
+
+    if (notification.related_model === 'Marche' && notification.related_id) {
+      const targetTab = notification.type === 'message_nouveau' ? 'discussion' : 'detail'
+      window.location.hash = buildHash({ page: 'travaux', tab: null, detailId: String(notification.related_id), detailTab: targetTab })
+    }
+
+    setIsOpen(false)
   }
 
   return (
@@ -112,13 +153,14 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
             className="app-header__notify"
             aria-label="Notifications"
             onClick={() => {
-              setIsOpen((value) => !value)
-              if (unreadCount > 0) {
-                void handleMarkAsRead()
+              if (window.innerWidth <= 900) {
+                window.location.hash = buildHash({ page: 'notifications', tab: null })
+                return
               }
+              setIsOpen((value) => !value)
             }}
           >
-            <Bell size={16} />
+            <Bell size={18} />
           </button>
           {unreadCount > 0 && (
             <span className="app-header__notify-badge">{unreadCount > 99 ? '99+' : unreadCount}</span>
@@ -142,6 +184,16 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
                   <div
                     key={notification.id}
                     className={`notification-item${notification.is_read ? '' : ' notification-item--unread'}`}
+                    onClick={() => void handleNotificationClick(notification)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault()
+                        void handleNotificationClick(notification)
+                      }
+                    }}
+                    style={{ cursor: 'pointer' }}
                   >
                     <div className="notification-item__title">{notification.title}</div>
                     <div className="notification-item__message">{notification.message}</div>
@@ -155,9 +207,11 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
           )}
         </div>
 
+        <ProfileMenu />
+
         <div className="app-header__actions">
-          <button type="button" className="btn btn-outline-secondary d-flex align-items-center gap-2" onClick={onLogout}>
-            <SignOut size={15} />
+          <button type="button" className="app-header__logout" onClick={onLogout} aria-label="Se déconnecter" title="Se déconnecter">
+            <SignOut size={17} />
           </button>
         </div>
       </div>

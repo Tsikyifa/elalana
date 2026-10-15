@@ -1,5 +1,3 @@
-from asgiref.sync import async_to_sync
-from channels.layers import get_channel_layer
 from django.conf import settings
 from django.contrib.auth import get_user_model, login, logout
 from django.contrib.auth.models import Group
@@ -112,7 +110,7 @@ def create_notification_for_user(user, *, notification_type, title, message, rel
     if user is None or not getattr(user, 'is_authenticated', False):
         return None
 
-    notification = Notification.objects.create(
+    return Notification.objects.create(
         user=user,
         type=notification_type,
         title=title,
@@ -120,18 +118,6 @@ def create_notification_for_user(user, *, notification_type, title, message, rel
         related_model=related_model,
         related_id=str(related_id) if related_id is not None else None,
     )
-
-    channel_layer = get_channel_layer()
-    if channel_layer is not None:
-        async_to_sync(channel_layer.group_send)(
-            f'user_notifications_{user.id}',
-            {
-                'type': 'notification.message',
-                'payload': NotificationSerializer(notification).data,
-            },
-        )
-
-    return notification
 
 
 def get_market_notification_recipients(marche, source_user=None):
@@ -430,7 +416,14 @@ class NotificationViewSet(viewsets.ReadOnlyModelViewSet):
     pagination_class = None
 
     def get_queryset(self):
-        return Notification.objects.filter(user=self.request.user).order_by('-created_at')
+        queryset = Notification.objects.filter(user=self.request.user).order_by('-created_at')
+        after = self.request.query_params.get('after')
+        if after:
+            from django.utils.dateparse import parse_datetime
+            after_dt = parse_datetime(after)
+            if after_dt is not None:
+                queryset = queryset.filter(created_at__gt=after_dt)
+        return queryset
 
     @action(detail=False, methods=['get'], url_path='unread-count')
     def unread_count(self, request):
@@ -439,7 +432,12 @@ class NotificationViewSet(viewsets.ReadOnlyModelViewSet):
 
     @action(detail=False, methods=['post'], url_path='mark-read')
     def mark_read(self, request):
-        notifications = self.get_queryset().filter(is_read=False)
+        notification_id = request.data.get('id')
+        if notification_id is not None:
+            notifications = self.get_queryset().filter(id=notification_id)
+        else:
+            notifications = self.get_queryset().filter(is_read=False)
+
         count = notifications.count()
         notifications.update(is_read=True, read_at=timezone.now())
         return Response({'success': True, 'count': count})
@@ -1052,31 +1050,23 @@ class MessageMarcheViewSet(viewsets.ModelViewSet):
     parser_classes = [parsers.MultiPartParser, parsers.FormParser, parsers.JSONParser]
     pagination_class = None
 
-    def _broadcast_message(self, message, event_type):
-        channel_layer = get_channel_layer()
-        if channel_layer is None:
-            return
-
-        payload = {
-            'type': event_type,
-            'marche_id': str(message.marche_id),
-            'message': MessageMarcheSerializer(message, context={'request': self.request}).data,
-        }
-        async_to_sync(channel_layer.group_send)(
-            f'marche_discussion_{message.marche_id}',
-            {'type': 'discussion.message', 'payload': payload},
-        )
-
     def get_queryset(self):
         queryset = MessageMarche.objects.select_related('marche', 'auteur').order_by('created_at')
         marche_id = self.request.query_params.get('marche')
         if marche_id:
             queryset = queryset.filter(marche_id=marche_id)
+
+        after = self.request.query_params.get('after')
+        if after:
+            from django.utils.dateparse import parse_datetime
+            after_dt = parse_datetime(after)
+            if after_dt is not None:
+                queryset = queryset.filter(created_at__gt=after_dt)
+
         return queryset
 
     def perform_create(self, serializer):
         instance = serializer.save(auteur=self.request.user)
-        self._broadcast_message(instance, 'message.created')
 
         for recipient in get_market_notification_recipients(instance.marche, source_user=self.request.user):
             if recipient == self.request.user:
@@ -1094,22 +1084,7 @@ class MessageMarcheViewSet(viewsets.ModelViewSet):
         if instance.auteur_id != self.request.user.id:
             raise PermissionDenied("Vous ne pouvez supprimer que vos propres messages.")
 
-        marche_id = instance.marche_id
         instance.delete()
-
-        channel_layer = get_channel_layer()
-        if channel_layer is not None:
-            async_to_sync(channel_layer.group_send)(
-                f'marche_discussion_{marche_id}',
-                {
-                    'type': 'discussion.message',
-                    'payload': {
-                        'type': 'message.deleted',
-                        'marche_id': str(marche_id),
-                        'message_id': instance.pk,
-                    },
-                },
-            )
 
 
 class OSViewSet(viewsets.ModelViewSet):

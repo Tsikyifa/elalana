@@ -1,0 +1,42 @@
+@startuml ELALANA_Classes_Ensemble
+hide circle
+hide members
+skinparam shadowing false
+skinparam nodesep 40
+skinparam ranksep 50
+skinparam defaultFontSize 14
+skinparam class {
+    BackgroundColor White
+    BorderColor DarkSlateGray
+    ArrowColor DarkSlateGray
+}
+
+class User
+class Groupe
+class Localisation
+class Axe
+class PKDistrict
+class Marche
+class PKMarche
+class Avancement
+class MediaAvancement
+class "OS" as OS
+class Bac
+class ConventionProgramme
+class Annuaire
+
+User "0..*" -- "0..*" Groupe
+User "0..1" -- "0..*" Axe : suit
+Localisation "1" -- "0..*" Axe
+Localisation "1" -- "0..*" PKDistrict
+Axe "1" *-- "0..*" PKDistrict
+Axe "1" -- "0..*" Marche
+Axe "1" -- "0..*" Bac
+Axe "1" -- "0..*" ConventionProgramme
+Marche "1" *-- "0..*" PKMarche
+Marche "1" *-- "0..*" Avancement
+Marche "1" *-- "0..*" OS
+Avancement "1" *-- "0..*" MediaAvancement
+OS "0..1" -- "0..1" OS
+
+@enduml

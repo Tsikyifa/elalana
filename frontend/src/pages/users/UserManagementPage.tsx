@@ -61,6 +61,7 @@ export function UserManagementPage() {
   const [roleFilter, setRoleFilter] = useState('all')
   const [currentUserId, setCurrentUserId] = useState<number | null>(null)
   const [deletingUserId, setDeletingUserId] = useState<number | null>(null)
+  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' ? window.innerWidth <= 768 : false)
   const latestUsersRequestRef = useRef(0)
 
   const loadUsers = async (signal?: AbortSignal) => {
@@ -113,6 +114,19 @@ export function UserManagementPage() {
 
     return () => {
       controller.abort()
+    }
+  }, [])
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768)
+    }
+
+    handleResize()
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      window.removeEventListener('resize', handleResize)
     }
   }, [])
 
@@ -230,24 +244,48 @@ export function UserManagementPage() {
   }
 
   return (
-    <div style={{ display: 'grid', gap: 24, padding: 24, color: 'var(--text)' }}>
+    <div style={{ display: 'grid', gap: 24, padding: isMobile ? 12 : 24, color: 'var(--text)' }}>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, minmax(0, 1fr))' : 'repeat(auto-fit, minmax(180px, 1fr))', gap: 16 }}>
         <StatCard label="Total" value={String(stats.total)} helper="Utilisateurs" icon={<UsersThree size={18} />} tone="var(--primary)" />
         <StatCard label="Actifs" value={String(stats.active)} helper="Comptes validés" icon={<ShieldCheck size={18} />} tone="var(--success)" />
         <StatCard label="Rôles" value={String(stats.withRole)} helper="Ayant un rôle" icon={<Key size={18} />} tone="var(--primary-hover)" />
-        <StatCard label="Rôle principal" value={stats.topRole ? stats.topRole[0] : '—'} helper={stats.topRole ? `${stats.topRole[1]} utilisateur(s)` : 'Aucun rôle'} icon={<UserPlus size={18} />} tone="var(--warning)" />
+
+        {isMobile && (
+          <button
+            type="button"
+            onClick={() => setIsCreateModalOpen(true)}
+            style={{
+              background: 'var(--panel)',
+              border: '1px solid var(--border)',
+              borderRadius: 12,
+              padding: '16px 14px',
+              color: 'var(--text-strong)',
+              cursor: 'pointer',
+              boxShadow: 'var(--shadow-sm)',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 8,
+              minHeight: 130,
+            }}
+          >
+            <span style={{ fontSize: '2rem', fontWeight: 800, lineHeight: 1, color: 'var(--text-strong)' }}>+</span>
+            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--muted)', textAlign: 'center' }}>Nouveau utilisateur</span>
+          </button>
+        )}
       </div>
 
-      <section style={{ background: 'var(--panel)', border: '1px solid var(--border)', borderRadius: 18, padding: 20, boxShadow: 'var(--shadow-sm)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 18, flexWrap: 'wrap' }}>
+      <section style={{ background: 'var(--panel)', border: '1px solid var(--border)', borderRadius: 18, padding: isMobile ? 12 : 20, boxShadow: 'var(--shadow-sm)' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'auto 1fr', alignItems: 'center', gap: 12, marginBottom: 18 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <UsersThree size={18} />
             <h3 style={{ margin: 0 }}>Utilisateurs existants</h3>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-            <div style={{ minWidth: 220 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'minmax(220px, 1fr) minmax(180px, 220px) auto', gap: 12, alignItems: 'center' }}>
+            <div style={{ width: '100%' }}>
               <input
                 type="search"
                 value={searchTerm}
@@ -256,7 +294,7 @@ export function UserManagementPage() {
                 style={{
                   ...fieldStyle,
                   width: '100%',
-                  minWidth: 200,
+                  minWidth: isMobile ? 0 : 200,
                 }}
               />
             </div>
@@ -266,7 +304,8 @@ export function UserManagementPage() {
               onChange={(event) => setRoleFilter(event.target.value)}
               style={{
                 ...fieldStyle,
-                minWidth: 180,
+                width: '100%',
+                minWidth: 0,
                 background: 'var(--panel)',
               }}
             >
@@ -276,25 +315,29 @@ export function UserManagementPage() {
               ))}
             </select>
 
-            <button
-              type="button"
-              onClick={() => setIsCreateModalOpen(true)}
-              style={{
-                background: 'var(--primary)',
-                color: 'var(--on-primary)',
-                border: 'none',
-                borderRadius: 10,
-                padding: '10px 14px',
-                fontWeight: 700,
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 8,
-              }}
-            >
-              <Plus size={16} />
-              Nouveau utilisateur
-            </button>
+            {!isMobile && (
+              <button
+                type="button"
+                onClick={() => setIsCreateModalOpen(true)}
+                style={{
+                  background: 'var(--primary)',
+                  color: 'var(--on-primary)',
+                  border: 'none',
+                  borderRadius: 10,
+                  padding: '10px 14px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 8,
+                  width: isMobile ? '100%' : 'auto',
+                }}
+              >
+                <Plus size={16} />
+                Nouveau utilisateur
+              </button>
+            )}
           </div>
         </div>
 
@@ -303,6 +346,71 @@ export function UserManagementPage() {
         ) : filteredUsers.length === 0 ? (
           <div style={{ border: '1px dashed var(--border-strong)', borderRadius: 12, padding: 24, textAlign: 'center', color: 'var(--muted)', background: 'var(--panel-soft)' }}>
             Aucun utilisateur correspondant au filtre.
+          </div>
+        ) : isMobile ? (
+          <div style={{ display: 'grid', gap: 12 }}>
+            {filteredUsers.map((user) => (
+              <div key={user.id} style={{ border: '1px solid var(--border)', borderRadius: 14, padding: 14, background: 'var(--panel-soft)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 10 }}>
+                  <div>
+                    <div style={{ fontWeight: 800, color: 'var(--text-strong)' }}>{user.username}</div>
+                    <div style={{ color: 'var(--muted)', fontSize: '0.78rem' }}>
+                      {user.first_name || 'Prénom'} {user.last_name || 'Nom'}
+                    </div>
+                  </div>
+                  <span style={{ fontSize: '0.72rem', background: user.is_active ? 'rgba(74, 222, 128, 0.18)' : 'var(--panel-muted)', color: user.is_active ? 'var(--success)' : 'var(--muted)', borderRadius: 999, padding: '5px 8px', fontWeight: 700 }}>
+                    {user.is_active ? 'Actif' : 'Inactif'}
+                  </span>
+                </div>
+
+                <div style={{ display: 'grid', gap: 8 }}>
+                  <div>
+                    <div style={{ fontSize: '0.72rem', color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 4 }}>Email</div>
+                    <div style={{ color: 'var(--text)' }}>{user.email || '—'}</div>
+                  </div>
+
+                  <div>
+                    <div style={{ fontSize: '0.72rem', color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 4 }}>Rôle</div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                      {(user.roles.length ? user.roles : ['Aucun rôle']).map((role) => {
+                        const displayRole = role === 'Aucun rôle' ? 'Aucun rôle' : (ROLE_LABELS[role] ?? role)
+                        return (
+                          <span key={`${user.id}-${role}`} style={{ background: 'var(--accent-soft)', color: 'var(--primary-strong)', borderRadius: 999, padding: '4px 8px', fontSize: '0.72rem', fontWeight: 600 }}>
+                            {displayRole}
+                          </span>
+                        )
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                {currentUserId !== user.id && (
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteUser(user.id, user.username)}
+                    disabled={deletingUserId === user.id}
+                    style={{
+                      marginTop: 12,
+                      width: '100%',
+                      background: deletingUserId === user.id ? 'rgba(248, 113, 113, 0.35)' : 'rgba(248, 113, 113, 0.12)',
+                      color: 'var(--danger)',
+                      border: '1px solid rgba(248, 113, 113, 0.35)',
+                      borderRadius: 8,
+                      padding: '9px 10px',
+                      cursor: deletingUserId === user.id ? 'not-allowed' : 'pointer',
+                      fontWeight: 700,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 6,
+                    }}
+                  >
+                    <Trash size={14} />
+                    {deletingUserId === user.id ? 'Supp...' : 'Supprimer'}
+                  </button>
+                )}
+              </div>
+            ))}
           </div>
         ) : (
           <div style={{ overflowX: 'auto' }}>
@@ -390,7 +498,7 @@ export function UserManagementPage() {
 
       {isCreateModalOpen && (
         <div style={{ position: 'fixed', inset: 0, background: 'var(--scrim)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, zIndex: 1000 }}>
-          <div style={{ width: '100%', maxWidth: 560, background: 'var(--panel)', borderRadius: 18, padding: 24, boxShadow: 'var(--shadow-md)' }}>
+          <div style={{ width: '100%', maxWidth: 560, background: 'var(--panel)', borderRadius: 18, padding: isMobile ? 16 : 24, boxShadow: 'var(--shadow-md)' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 18 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <UserPlus size={18} />
@@ -402,7 +510,7 @@ export function UserManagementPage() {
             </div>
 
             <form onSubmit={handleSubmit} style={{ display: 'grid', gap: 16 }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 12 }}>
                 <label style={{ display: 'grid', gap: 6 }}>
                   <span style={{ fontWeight: 600 }}>Nom d’utilisateur</span>
                   <input value={form.username} onChange={(e) => setForm((prev) => ({ ...prev, username: e.target.value }))} required style={fieldStyle} />
@@ -414,7 +522,7 @@ export function UserManagementPage() {
                 </label>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 12 }}>
                 <label style={{ display: 'grid', gap: 6 }}>
                   <span style={{ fontWeight: 600 }}>Prénom</span>
                   <input value={form.first_name} onChange={(e) => setForm((prev) => ({ ...prev, first_name: e.target.value }))} style={fieldStyle} />
@@ -447,11 +555,11 @@ export function UserManagementPage() {
                 <div style={{ color: 'var(--success)', background: 'rgba(74, 222, 128, 0.12)', border: '1px solid rgba(74, 222, 128, 0.28)', borderRadius: 12, padding: '10px 12px' }}>{success}</div>
               )}
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 8 }}>
-                <button type="button" onClick={closeModal} style={{ border: '1px solid var(--border)', background: 'transparent', color: 'var(--text)', borderRadius: 10, padding: '10px 14px', cursor: 'pointer', fontWeight: 600 }}>
+              <div style={{ display: 'flex', justifyContent: isMobile ? 'stretch' : 'flex-end', gap: 12, marginTop: 8, flexDirection: isMobile ? 'column' : 'row' }}>
+                <button type="button" onClick={closeModal} style={{ border: '1px solid var(--border)', background: 'transparent', color: 'var(--text)', borderRadius: 10, padding: '10px 14px', cursor: 'pointer', fontWeight: 600, width: isMobile ? '100%' : 'auto' }}>
                   Annuler
                 </button>
-                <button type="submit" disabled={saving} style={{ background: 'var(--primary)', color: 'var(--on-primary)', border: 'none', borderRadius: 10, padding: '10px 16px', cursor: saving ? 'not-allowed' : 'pointer', fontWeight: 700 }}>
+                <button type="submit" disabled={saving} style={{ background: 'var(--primary)', color: 'var(--on-primary)', border: 'none', borderRadius: 10, padding: '10px 16px', cursor: saving ? 'not-allowed' : 'pointer', fontWeight: 700, width: isMobile ? '100%' : 'auto' }}>
                   {saving ? 'Création...' : 'Créer'}
                 </button>
               </div>

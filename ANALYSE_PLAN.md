@@ -36,6 +36,74 @@ Diagnostiquer et résoudre les problèmes de performance rencontrés lors des op
 - Les anciens groupes hérités ne sont conservés que comme alias de compatibilité, mais ne doivent pas être utilisés comme rôles métiers actifs.
 - L’accès aux données est filtré selon l’affectation utilisateur → marché / projet / axe, ainsi que selon le groupe utilisateur.
 
+## 🧭 Vue fonctionnelle réelle par acteur et interface
+
+### 1) Visiteur
+- Rôle métier : consultation / pilotage stratégique.
+- Interface visible : menu principal standard, avec accès au tableau de bord, à la cartographie et à la consultation fonctionnelle.
+- Cas d’usage associés :
+  - se connecter
+  - consulter le dashboard
+  - consulter la cartographie
+  - visualiser les Synthèses / tableaux de bord / rapports
+  - lire les données de suivi sans modifier les états
+- Limite métier : aucun droit d’édition, aucune gestion des données de référence, aucune gestion des comptes.
+- Point clé : le visiteur ne doit pas voir les écrans d’administration ou le module de gestion utilisateur.
+
+### 2) Chef de projet
+- Rôle métier : responsable d’un périmètre de marchés / axes / projets.
+- Interface visible : le menu est volontairement limité côté frontend pour éviter une navigation trop large.
+- Le code concret le confirme : dans `frontend/src/components/layout/Sidebar.tsx`, le chef de projet ne voit que :
+  - Dashboard
+  - Avancement
+  - Cartographie
+- Cas d’usage associés :
+  - se connecter
+  - accéder au dashboard de son périmètre
+  - consulter les marchés assignés
+  - saisir ou modifier les avances / avancements
+  - suivre l’état d’exécution sur son axe / route / marché
+  - visualiser les données liées à son périmètre uniquement
+- Limite métier : il ne voit pas tous les marchés de l’application.
+- Règle technique importante : le filtrage se fait via les relations `axe.attache_suivi = utilisateur`, comme le montre `TPAPP/travaux/mixins.py`.
+
+### 3) DRTP / Gestionnaire de référence
+- Rôle métier : gestion des référentiels techniques et données de base.
+- Interface visible : accès aux modules techniques et de référentiel, plus les écrans de suivi.
+- Cas d’usage associés :
+  - gérer les axes
+  - gérer les PK et tronçons
+  - gérer les bacs de traversée
+  - définir les conventions de programme
+  - consulter les marchés et référentiels associés à son périmètre
+- Le DRTP n’est pas “simplement un visiteur” : il a des droits de paramétrage fonctionnel et de référence.
+
+### 4) Administrateur
+- Rôle métier : administration générale du système.
+- Interface visible : accès complet au système, avec module de gestion des utilisateurs.
+- Cas d’usage associés :
+  - gérer les comptes et les rôles
+  - affecter les utilisateurs à des groupes et à des périmètres
+  - consulter tous les marchés et données
+  - modifier les référentiels techniques
+  - superviser l’utilisation du système dans son ensemble
+- Point concret : dans `frontend/src/pages/users/UserManagementPage.tsx`, il existe un écran d’administration des utilisateurs avec le filtrage des rôles actifs.
+
+## 📌 Ce que l’IA doit reproduire dans le diagramme
+
+Le diagramme de cas d’utilisation ne doit pas être un schéma “générique” sans logique métier. Il doit refléter les règles concrètes du projet :
+
+1. Les rôles réels du système sont : `admin`, `chef_de_projet`, `drtp`, `visiteur`.
+2. La navigation est conditionnée par le frontend :
+   - `frontend/src/components/layout/Sidebar.tsx`
+   - `frontend/src/routes/AppRoutes.tsx`
+3. Les droits métier sont imposés côté backend :
+   - `TPAPP/travaux/mixins.py`
+   - logique `axe.attache_suivi = user`
+4. Le chef de projet ne voit que son périmètre ; il n’a pas accès à l’ensemble des marchés.
+5. L’admin est le seul acteur qui gère les utilisateurs et les rôles.
+6. Les interfaces ne sont pas “toutes identiques” pour tous les acteurs : on ne peut pas dessiner un diagramme sans distinguer les écrans de consultation, d’édition et d’administration.
+
 ### Règle métier clé
 - Le chef de projet ne voit pas tous les marchés du système.
 - Il voit uniquement les marchés qui lui sont attribués et le contexte fonctionnel associé : axe, route et projet.

@@ -190,9 +190,15 @@ export function createOS(payload: Partial<OSItem>) {
 // ==========================================
 // DISCUSSION D'UN MARCHÉ
 // ==========================================
-/** Fil de discussion d'un marché, du plus ancien au plus récent. */
-export function fetchMessages(marcheId: string) {
-  return apiGet<MessageMarcheItem[]>(`/travaux/messages/?marche=${marcheId}`)
+/** Fil de discussion d'un marché, du plus ancien au plus récent.
+ * `after` permet de ne récupérer que les messages créés après un instant donné.
+ */
+export function fetchMessages(marcheId: string, after?: string | null) {
+  const query = new URLSearchParams({ marche: marcheId })
+  if (after) {
+    query.append('after', after)
+  }
+  return apiGet<MessageMarcheItem[]>(`/travaux/messages/?${query.toString()}`)
 }
 
 export function createMessage(payload: { marche: string; contenu?: string; fichier?: File | null }) {

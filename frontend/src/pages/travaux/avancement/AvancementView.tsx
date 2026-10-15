@@ -33,6 +33,19 @@ import OsAvenantModal from '../common/actions/OsAvenantModal'
 import EditMarcheModal from '../common/actions/EditMarcheModal'
 import RowActions from '../common/RowActions'
 
+function shouldUpdateExistingAvancement(latestAvancement: { id?: string | number | null; date_avancement?: string | null } | null | undefined, selectedDate?: string | null) {
+  if (!latestAvancement || !latestAvancement.id) {
+    return false
+  }
+
+  const latestDate = latestAvancement.date_avancement
+  if (!latestDate || !selectedDate) {
+    return false
+  }
+
+  return String(latestDate) === String(selectedDate)
+}
+
 function marcheToRow(m: MarcheItem): PpmRow {
   const av = m.dernier_avancement
   const pct = (v: number | string | undefined) => (v !== undefined && v !== null ? `${Number(v).toFixed(1)}%` : '0%')
@@ -375,11 +388,6 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
     if (!market) return
 
     const latest = market.dernier_avancement
-    // Use dernier_avancement for detecting existing records — the list API
-    // (/travaux/marches/) does NOT populate `avancements`, so
-    // `market.avancements?.[0]` was always undefined, causing a new
-    // avancement to be created every time instead of updating the existing one.
-    const existing = (market.avancements?.[0]) ?? (latest?.id ? latest as any : undefined)
     const selectedDetailSituation = draftDetailSituation[row.id] ?? (latest?.detail_situation ?? '')
     const selectedObservation = draftObservation[row.id] ?? (latest?.observation ?? '')
     const selectedDate = draftDate[row.id] || latest?.date_avancement || new Date().toISOString().slice(0, 10)
@@ -393,6 +401,8 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
       detail_situation: selectedDetailSituation,
       observation: selectedObservation,
     }
+
+    const existing = shouldUpdateExistingAvancement(latest, selectedDate) ? latest : null
 
     setQuickSavingIds((prev) => ({ ...prev, [row.id]: true }))
     try {

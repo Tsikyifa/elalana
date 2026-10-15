@@ -11,15 +11,13 @@ import {
   Smiley,
   X,
 } from '@phosphor-icons/react'
-import { API_BASE_URL } from '../../../api/client'
 import { createMessage, deleteMessage, fetchMessages } from '../../../api/travaux.api'
 import { fetchCurrentUser } from '../../../api/users.api'
 import type { MessageMarcheItem } from '../../../types/travaux'
 import MessageRowActions from './actions/MessageRowActions'
 
-/** Cadence de relecture du fil : assez fréquente pour suivre l'échange, assez
- *  espacée pour ne pas marteler l'API. */
-const RAFRAICHISSEMENT_MS = 20000
+/** Cadence de relecture du fil pour le polling. */
+const RAFRAICHISSEMENT_MS = 5000
 
 const formatDateTime = (s: string) => {
   try {
@@ -178,37 +176,71 @@ export default function DiscussionTab({ marcheId }: DiscussionTabProps) {
     }
   }, [])
 
+  const latestMessageDateRef = useRef<string | null>(null)
+
   useEffect(() => {
     let actif = true
+    latestMessageDateRef.current = null
 
-    const charger = () => {
+    const charger = async () => {
       if (!actif) return
-      fetchMessages(marcheId)
-        .then((data) => {
-          if (!actif) return
+      const since = latestMessageDateRef.current
+
+      try {
+        const data = await fetchMessages(marcheId, since)
+        if (!actif) return
+
+        setMessages((prev) => {
           const normalized = data.map((message) => normalizeMessage(message))
-          setMessages(normalized)
-          setErreur(null)
+          if (!since) return normalized
+
+          const seen = new Set(prev.map((m) => String(m.id)))
+          const merged = [...prev]
+          for (const message of normalized) {
+            if (!seen.has(String(message.id))) {
+              merged.push(message)
+              seen.add(String(message.id))
+            }
+          }
+          return merged.sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
         })
-        .catch(() => {
-          if (actif) setErreur('Impossible de charger la discussion.')
-        })
-        .finally(() => {
-          if (actif) setLoading(false)
-        })
+
+        setErreur(null)
+
+        if (data.length > 0) {
+          latestMessageDateRef.current = data[data.length - 1]?.created_at ?? null
+        }
+      } catch {
+        if (actif) setErreur('Impossible de charger la discussion.')
+      } finally {
+        if (actif) setLoading(false)
+      }
     }
 
-    charger()
-    const timer = window.setInterval(charger, RAFRAICHISSEMENT_MS)
+    void charger()
+
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'hidden') {
+        void charger()
+      }
+    }, RAFRAICHISSEMENT_MS)
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState !== 'hidden') {
+        void charger()
+      }
+    }
+
+    document.addEventListener('visibilitychange', onVisibilityChange)
 
     return () => {
       actif = false
       window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
     }
   }, [marcheId])
 
   const messagesEndRef = useRef<HTMLDivElement>(null)
-  const socketRef = useRef<WebSocket | null>(null)
 
   const scrollToBottom = (smooth = false) => {
     requestAnimationFrame(() => {
@@ -219,68 +251,6 @@ export default function DiscussionTab({ marcheId }: DiscussionTabProps) {
       }
     })
   }
-
-  useEffect(() => {
-    const apiBase = API_BASE_URL.startsWith('http')
-      ? API_BASE_URL
-      : `${window.location.origin}${API_BASE_URL.startsWith('/') ? '' : '/'}${API_BASE_URL}`
-
-    const apiOrigin = new URL(apiBase)
-    const wsProtocol = apiOrigin.protocol === 'https:' ? 'wss:' : 'ws:'
-    const wsUrl = `${wsProtocol}//${apiOrigin.host}/ws/marche/${encodeURIComponent(marcheId)}/`
-    const ws = new WebSocket(wsUrl)
-    socketRef.current = ws
-
-    ws.onopen = () => {
-      console.info('[discussion] socket connected', wsUrl)
-    }
-
-    ws.onmessage = (event) => {
-      try {
-        const payload = JSON.parse(event.data) as {
-          type?: string
-          message?: MessageMarcheItem
-          message_id?: number | string
-          client_message_id?: string | number
-          marche_id?: string
-        }
-
-        if (!payload || payload.marche_id !== marcheId) return
-
-        if (payload.type === 'message.created' && payload.message) {
-          const clientMessageId = payload.client_message_id
-          const normalizedMessage = normalizeMessage({ ...payload.message })
-
-          if (clientMessageId) {
-            setMessages((prev) => replaceMessageInList(prev, normalizedMessage, clientMessageId))
-            return
-          }
-
-          setMessages((prev) => replaceMessageInList(prev, normalizedMessage))
-          return
-        }
-
-        if (payload.type === 'message.deleted' && payload.message_id !== undefined) {
-          setMessages((prev) => prev.filter((m) => String(m.id) !== String(payload.message_id)))
-        }
-      } catch {
-        // Ignore malformed payloads.
-      }
-    }
-
-    ws.onerror = () => {
-      setErreur('La connexion en temps réel n’est pas disponible pour le moment.')
-    }
-
-    ws.onclose = () => {
-      socketRef.current = null
-    }
-
-    return () => {
-      ws.close()
-      socketRef.current = null
-    }
-  }, [marcheId])
 
   // Scroll vers le bas à l'arrivée de messages
   useEffect(() => {
@@ -335,35 +305,6 @@ export default function DiscussionTab({ marcheId }: DiscussionTabProps) {
     const optimisticId = `tmp-${Date.now()}-${Math.random().toString(16).slice(2)}`
     const optimisticPreview = fichier && fichier.type.startsWith('image/') ? URL.createObjectURL(fichier) : null
 
-    if (!fichier && socketRef.current && socketRef.current.readyState === WebSocket.OPEN) {
-      const localMessage: MessageMarcheItem = {
-        id: optimisticId,
-        marche: marcheId,
-        auteur_nom: 'Moi',
-        contenu: texte,
-        fichier: null,
-        fichier_url: null,
-        fichier_nom: null,
-        fichier_taille: null,
-        est_image: false,
-        created_at: new Date().toISOString(),
-        est_moi: true,
-      }
-
-      setMessages((prev) => [...prev, localMessage])
-      setContenu('')
-      setShowEmoji(false)
-      setTimeout(() => scrollToBottom(true), 50)
-
-      socketRef.current.send(JSON.stringify({
-        type: 'message.send',
-        marche: marcheId,
-        contenu: texte,
-        client_message_id: optimisticId,
-      }))
-      return
-    }
-
     const optimisticMessage: MessageMarcheItem = {
       id: optimisticId,
       marche: marcheId,
@@ -390,6 +331,9 @@ export default function DiscussionTab({ marcheId }: DiscussionTabProps) {
       const message = await createMessage({ marche: marcheId, contenu: texte, fichier })
       if (optimisticPreview) {
         URL.revokeObjectURL(optimisticPreview)
+      }
+      if (message?.created_at) {
+        latestMessageDateRef.current = message.created_at
       }
       setMessages((prev) => replaceMessageInList(prev, message, optimisticId))
     } catch {

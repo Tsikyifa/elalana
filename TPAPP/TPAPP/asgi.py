@@ -1,27 +1,13 @@
-"""ASGI configuration for TPAPP."""
+"""ASGI configuration for TPAPP.
+
+Le projet utilise le mode HTTP polling pour la discussion et les notifications,
+ce qui le rend compatible avec un hébergement WSGI classique sans service ASGI.
+"""
 
 import os
 
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "TPAPP.settings")
-
-import django
-
-django.setup()
-
-from channels.auth import AuthMiddlewareStack
-from channels.routing import ProtocolTypeRouter, URLRouter
-from channels.security.websocket import AllowedHostsOriginValidator
 from django.core.asgi import get_asgi_application
 
-from TPAPP import routing
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "TPAPP.settings")
 
-django_asgi_app = get_asgi_application()
-
-application = ProtocolTypeRouter(
-    {
-        "http": django_asgi_app,
-        "websocket": AllowedHostsOriginValidator(
-            AuthMiddlewareStack(URLRouter(routing.websocket_urlpatterns))
-        ),
-    }
-)
+application = get_asgi_application()

@@ -5,7 +5,7 @@
  * Exemples : #/dashboard, #/travaux, #/travaux/avancement
  */
 
-export const APP_PAGES = ['dashboard', 'travaux', 'cartographie', 'annuaire', 'bac', 'cp', 'users'] as const
+export const APP_PAGES = ['dashboard', 'travaux', 'cartographie', 'annuaire', 'bac', 'cp', 'users', 'notifications'] as const
 export type AppPage = (typeof APP_PAGES)[number]
 
 export const TRAVAUX_TABS = ['ppm', 'glissements', 'avancement'] as const
@@ -18,10 +18,12 @@ export type TravauxTab = (typeof TRAVAUX_TABS)[number]
 export const LOGIN_PAGE = 'login'
 export type LoginPage = typeof LOGIN_PAGE
 
+export type DetailTab = 'detail' | 'rapport' | 'discussion'
+
 export type Route =
   /** Seule route sans Layout et sans onglet. */
-  | { page: LoginPage; tab: null; detailId?: null }
-  | { page: AppPage; tab: TravauxTab | null; detailId?: string | null }
+  | { page: LoginPage; tab: null; detailId?: null; detailTab?: null }
+  | { page: AppPage; tab: TravauxTab | null; detailId?: string | null; detailTab?: DetailTab | null }
 
 export const DEFAULT_PAGE: AppPage = 'dashboard'
 
@@ -35,30 +37,37 @@ function isTravauxTab(value: string | undefined): value is TravauxTab {
 
 /** Une URL inconnue retombe sur l'accueil plutôt que de casser l'affichage. */
 export function parseHash(hash: string): Route {
-  const [page, second, third] = hash.replace(/^#\/?/, '').split('/')
+  const [page, second, third, fourth] = hash.replace(/^#\/?/, '').split('/')
 
-  if (page === LOGIN_PAGE) return { page: LOGIN_PAGE, tab: null, detailId: null }
+  if (page === LOGIN_PAGE) return { page: LOGIN_PAGE, tab: null, detailId: null, detailTab: null }
 
-  if (!isAppPage(page)) return { page: DEFAULT_PAGE, tab: null, detailId: null }
+  if (!isAppPage(page)) return { page: DEFAULT_PAGE, tab: null, detailId: null, detailTab: null }
 
   if (page === 'travaux') {
     if (second === 'detail' && third) {
-      return { page: 'travaux', tab: null, detailId: third }
+      const detailTab = fourth && ['detail', 'rapport', 'discussion'].includes(fourth) ? fourth as DetailTab : 'detail'
+      return { page: 'travaux', tab: null, detailId: third, detailTab }
     }
 
     return {
       page: 'travaux',
       tab: isTravauxTab(second) ? second : null,
       detailId: null,
+      detailTab: null,
     }
   }
 
-  return { page, tab: null, detailId: null }
+  return { page, tab: null, detailId: null, detailTab: null }
 }
 
 export function buildHash(route: Route): string {
   if (route.page === 'travaux' && route.detailId) {
-    return `#/travaux/detail/${route.detailId}`
+    const detailSuffix = route.detailTab && route.detailTab !== 'detail' ? `/${route.detailTab}` : ''
+    return `#/travaux/detail/${route.detailId}${detailSuffix}`
+  }
+
+  if (route.page === 'notifications') {
+    return '#/notifications'
   }
 
   return route.tab ? `#/${route.page}/${route.tab}` : `#/${route.page}`

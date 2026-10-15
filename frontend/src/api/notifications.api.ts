@@ -12,8 +12,13 @@ export type NotificationItem = {
   read_at?: string | null
 }
 
-export async function fetchNotifications(): Promise<NotificationItem[]> {
-  return apiGet<NotificationItem[]>('/notifications/')
+export async function fetchNotifications(after?: string | null): Promise<NotificationItem[]> {
+  const query = new URLSearchParams()
+  if (after) {
+    query.append('after', after)
+  }
+  const suffix = query.toString() ? `?${query.toString()}` : ''
+  return apiGet<NotificationItem[]>(`/notifications/${suffix}`)
 }
 
 export async function fetchUnreadNotificationsCount(): Promise<number> {
@@ -23,4 +28,8 @@ export async function fetchUnreadNotificationsCount(): Promise<number> {
 
 export async function markNotificationsRead(): Promise<{ success: boolean; count: number }> {
   return apiPost<{ success: boolean; count: number }>('/notifications/mark-read/', {})
+}
+
+export async function markNotificationRead(id: number): Promise<{ success: boolean; count: number }> {
+  return apiPost<{ success: boolean; count: number }>('/notifications/mark-read/', { id })
 }
