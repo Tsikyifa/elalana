@@ -23,7 +23,14 @@ from django.conf.urls.static import static
 from django.contrib.auth import views as auth_views
 from django.shortcuts import redirect
 from travaux.views import accueil
-from apitp.views import CustomAuthToken, LogoutView
+from apitp.views import (
+    CustomAuthToken,
+    LogoutView,
+    RegisterUserView,
+    RequestPasswordResetView,
+    VerifyPasswordResetCodeView,
+    ConfirmPasswordResetView,
+)
 
 from dj_rest_auth.views import LoginView
 from dj_rest_auth.registration.views import RegisterView
@@ -38,7 +45,10 @@ urlpatterns = [
     #authentification 
     path('api/auth/login/', CustomAuthToken.as_view()),
     path('api/auth/logout/', LogoutView.as_view()),
-    #path('api/auth/register/', RegisterView.as_view()),
+    path('api/auth/register/', RegisterUserView.as_view()),
+    path('api/auth/password-reset/request/', RequestPasswordResetView.as_view()),
+    path('api/auth/password-reset/verify/', VerifyPasswordResetCodeView.as_view()),
+    path('api/auth/password-reset/confirm/', ConfirmPasswordResetView.as_view()),
     #path('api/auth/refresh/', TokenRefreshView.as_view()),
     #########
     path("admin/", admin.site.urls),

@@ -176,40 +176,27 @@ export default function DiscussionTab({ marcheId }: DiscussionTabProps) {
     }
   }, [])
 
-  const latestMessageDateRef = useRef<string | null>(null)
-
   useEffect(() => {
     let actif = true
-    latestMessageDateRef.current = null
 
     const charger = async () => {
       if (!actif) return
-      const since = latestMessageDateRef.current
 
       try {
-        const data = await fetchMessages(marcheId, since)
+        const data = await fetchMessages(marcheId)
         if (!actif) return
 
+        const normalized = data.map((message) => normalizeMessage(message))
         setMessages((prev) => {
-          const normalized = data.map((message) => normalizeMessage(message))
-          if (!since) return normalized
-
-          const seen = new Set(prev.map((m) => String(m.id)))
-          const merged = [...prev]
-          for (const message of normalized) {
-            if (!seen.has(String(message.id))) {
-              merged.push(message)
-              seen.add(String(message.id))
-            }
-          }
-          return merged.sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
+          const pendingOptimistic = prev.filter((m) => String(m.id).startsWith('tmp-'))
+          const serverIds = new Set(normalized.map((m) => String(m.id)))
+          const remainingOptimistic = pendingOptimistic.filter((m) => !serverIds.has(String(m.id)))
+          return [...normalized, ...remainingOptimistic].sort(
+            (a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+          )
         })
 
         setErreur(null)
-
-        if (data.length > 0) {
-          latestMessageDateRef.current = data[data.length - 1]?.created_at ?? null
-        }
       } catch {
         if (actif) setErreur('Impossible de charger la discussion.')
       } finally {
@@ -331,9 +318,6 @@ export default function DiscussionTab({ marcheId }: DiscussionTabProps) {
       const message = await createMessage({ marche: marcheId, contenu: texte, fichier })
       if (optimisticPreview) {
         URL.revokeObjectURL(optimisticPreview)
-      }
-      if (message?.created_at) {
-        latestMessageDateRef.current = message.created_at
       }
       setMessages((prev) => replaceMessageInList(prev, message, optimisticId))
     } catch {

@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react'
-import { Bell, CheckCircle, Clock } from '@phosphor-icons/react'
-import { fetchNotifications, fetchUnreadNotificationsCount, markNotificationRead, markNotificationsRead, type NotificationItem } from '../../api/notifications.api'
+import { Bell, CheckCircle, Clock, X } from '@phosphor-icons/react'
+import {
+  fetchNotifications,
+  fetchUnreadNotificationsCount,
+  markNotificationRead,
+  markNotificationsRead,
+  deleteNotification,
+  clearAllNotifications,
+  type NotificationItem,
+} from '../../api/notifications.api'
 import { buildHash } from '../../routes/hashRoute'
 
 export function NotificationsPage() {
@@ -33,8 +41,24 @@ export function NotificationsPage() {
 
     void load()
 
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'hidden') {
+        void load()
+      }
+    }, 5000)
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState !== 'hidden') {
+        void load()
+      }
+    }
+
+    document.addEventListener('visibilitychange', onVisibilityChange)
+
     return () => {
       cancelled = true
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
     }
   }, [])
 
@@ -55,6 +79,10 @@ export function NotificationsPage() {
       const targetTab = notification.type === 'message_nouveau' ? 'discussion' : 'detail'
       window.location.hash = buildHash({ page: 'travaux', tab: null, detailId: String(notification.related_id), detailTab: targetTab })
     }
+
+    if (notification.type === 'nouvelle_inscription' || notification.related_model === 'User') {
+      window.location.hash = buildHash({ page: 'users', tab: null })
+    }
   }
 
   const handleMarkAllRead = async () => {
@@ -69,20 +97,55 @@ export function NotificationsPage() {
     }
   }
 
+  const handleDeleteNotification = async (notification: NotificationItem) => {
+    try {
+      await deleteNotification(notification.id)
+      setNotifications((current) => current.filter((item) => item.id !== notification.id))
+      if (!notification.is_read) {
+        setUnreadCount((current) => Math.max(0, current - 1))
+      }
+    } catch (error) {
+      console.warn('delete notification failed', error)
+    }
+  }
+
+  const handleClearAll = async () => {
+    if (!window.confirm('Voulez-vous vraiment effacer toutes les notifications ?')) return
+    try {
+      await clearAllNotifications()
+      setNotifications([])
+      setUnreadCount(0)
+    } catch (error) {
+      console.warn('clear all notifications failed', error)
+    }
+  }
+
   return (
     <div style={{ display: 'grid', gap: 12, padding: 0, color: 'var(--text)' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', padding: '0 0 4px' }}>
         <div style={{ color: 'var(--muted)', fontSize: '0.85rem' }}>{unreadCount} non lues</div>
 
-        {unreadCount > 0 && (
-          <button
-            type="button"
-            onClick={() => void handleMarkAllRead()}
-            style={{ background: 'transparent', color: 'var(--primary-strong)', border: '1px solid var(--border)', borderRadius: 10, padding: '8px 12px', fontWeight: 700, cursor: 'pointer' }}
-          >
-            Tout marquer lu
-          </button>
-        )}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          {unreadCount > 0 && (
+            <button
+              type="button"
+              onClick={() => void handleMarkAllRead()}
+              style={{ background: 'transparent', color: 'var(--primary-strong)', border: '1px solid var(--border)', borderRadius: 10, padding: '8px 12px', fontWeight: 700, cursor: 'pointer' }}
+            >
+              Tout marquer lu
+            </button>
+          )}
+
+          {notifications.length > 0 && (
+            <button
+              type="button"
+              onClick={() => void handleClearAll()}
+              style={{ background: 'transparent', color: '#ef4444', border: '1px solid var(--border)', borderRadius: 10, padding: '8px 12px', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+            >
+              <X size={15} weight="bold" /> Tout effacer
+            </button>
+          )}
+        </div>
       </div>
 
       {loading ? (
@@ -94,29 +157,68 @@ export function NotificationsPage() {
       ) : (
         <div style={{ display: 'grid', gap: 12 }}>
           {notifications.map((notification) => (
-            <button
+            <div
               key={notification.id}
-              type="button"
               onClick={() => void handleNotificationClick(notification)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault()
+                  void handleNotificationClick(notification)
+                }
+              }}
               style={{
                 textAlign: 'left',
                 width: '100%',
                 border: `1px solid ${notification.is_read ? 'var(--border)' : 'rgba(59,130,246,0.35)'}`,
-                background: 'transparent',
+                background: notification.is_read ? 'transparent' : 'rgba(59,130,246,0.04)',
                 borderRadius: 12,
                 padding: '14px 12px',
                 cursor: 'pointer',
                 color: 'var(--text)',
+                transition: 'border-color 0.2s, background 0.2s',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 8 }}>
                 <strong style={{ fontSize: '0.98rem' }}>{notification.title}</strong>
-                {!notification.is_read && (
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(59, 130, 246, 0.12)', color: 'var(--primary-strong)', borderRadius: 999, padding: '4px 8px', fontSize: '0.72rem', fontWeight: 700 }}>
-                    <CheckCircle size={12} />
-                    Nouveau
-                  </span>
-                )}
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  {!notification.is_read && (
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(59, 130, 246, 0.12)', color: 'var(--primary-strong)', borderRadius: 999, padding: '4px 8px', fontSize: '0.72rem', fontWeight: 700 }}>
+                      <CheckCircle size={12} />
+                      Nouveau
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    title="Effacer cette notification"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      void handleDeleteNotification(notification)
+                    }}
+                    style={{
+                      background: 'transparent',
+                      border: 'none',
+                      color: 'var(--muted)',
+                      cursor: 'pointer',
+                      padding: '4px 6px',
+                      borderRadius: 6,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.color = '#ef4444'
+                      e.currentTarget.style.background = 'rgba(239,68,68,0.1)'
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.color = 'var(--muted)'
+                      e.currentTarget.style.background = 'transparent'
+                    }}
+                  >
+                    <X size={16} weight="bold" />
+                  </button>
+                </div>
               </div>
 
               <div style={{ color: 'var(--muted)', lineHeight: 1.5 }}>{notification.message}</div>
@@ -125,7 +227,7 @@ export function NotificationsPage() {
                 <Clock size={14} />
                 {new Date(notification.created_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}
               </div>
-            </button>
+            </div>
           ))}
         </div>
       )}

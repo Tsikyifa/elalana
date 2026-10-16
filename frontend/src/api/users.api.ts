@@ -1,4 +1,4 @@
-import { apiDelete, apiGet, apiPost } from './client'
+import { apiDelete, apiGet, apiPatch, apiPost } from './client'
 
 export type UserRoleOption = {
   id: number
@@ -59,4 +59,8 @@ export function createUserManagement(payload: {
 
 export function deleteUserManagement(userId: number) {
   return apiDelete<{ detail: string }>(`/users/${userId}/`)
+}
+
+export function updateUserManagement(userId: number, payload: Partial<UserAccount>) {
+  return apiPatch<UserAccount>(`/users/${userId}/`, payload)
 }

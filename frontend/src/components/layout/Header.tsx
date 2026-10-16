@@ -1,11 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import type { AppPage } from '../../App'
-import { Bell, SignOut, List, Check } from '@phosphor-icons/react'
-import { fetchNotifications, fetchUnreadNotificationsCount, markNotificationRead, markNotificationsRead, type NotificationItem } from '../../api/notifications.api'
+import { Bell, SignOut, List, Check, X } from '@phosphor-icons/react'
+import {
+  fetchNotifications,
+  fetchUnreadNotificationsCount,
+  markNotificationRead,
+  markNotificationsRead,
+  deleteNotification,
+  clearAllNotifications,
+  type NotificationItem,
+} from '../../api/notifications.api'
 import { ProfileMenu } from './ProfileMenu'
 import { buildHash } from '../../routes/hashRoute'
 
-const NOTIFICATION_POLL_MS = 15000
+const NOTIFICATION_POLL_MS = 5000
 
 const pageTitles: Record<AppPage, string> = {
   dashboard: 'Tableau de bord',
@@ -29,40 +37,39 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
   const [notifications, setNotifications] = useState<NotificationItem[]>([])
   const [unreadCount, setUnreadCount] = useState(0)
   const [isOpen, setIsOpen] = useState(false)
-  const latestNotificationDateRef = useRef<string | null>(null)
+
+  const seenNotificationIdsRef = useRef<Set<number>>(new Set())
+  const isInitialLoadRef = useRef(true)
 
   useEffect(() => {
     let cancelled = false
 
     async function loadNotifications() {
       try {
-        const since = latestNotificationDateRef.current
         const [items, count] = await Promise.all([
-          fetchNotifications(since),
+          fetchNotifications(),
           fetchUnreadNotificationsCount(),
         ])
 
         if (cancelled) return
 
-        setNotifications((current) => {
-          if (!since) {
-            return items.slice(0, 10)
-          }
+        setNotifications(items.slice(0, 10))
+        setUnreadCount(count)
 
-          const seen = new Set(current.map((item) => String(item.id)))
-          const merged = [...current]
+        if (typeof window !== 'undefined') {
           for (const item of items) {
-            if (!seen.has(String(item.id))) {
-              merged.unshift(item)
-              seen.add(String(item.id))
+            if (!seenNotificationIdsRef.current.has(item.id)) {
+              seenNotificationIdsRef.current.add(item.id)
+              if (!isInitialLoadRef.current) {
+                if (item.type === 'avancement_nouveau') {
+                  window.dispatchEvent(new CustomEvent('avancement:created', { detail: item }))
+                } else if (item.type === 'message_nouveau') {
+                  window.dispatchEvent(new CustomEvent('message:created', { detail: item }))
+                }
+              }
             }
           }
-          return merged.slice(0, 10)
-        })
-
-        setUnreadCount(count)
-        if (items.length > 0) {
-          latestNotificationDateRef.current = items[0]?.created_at ?? latestNotificationDateRef.current
+          isInitialLoadRef.current = false
         }
       } catch (error) {
         console.warn('notification load failed', error)
@@ -104,6 +111,29 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
     }
   }
 
+  const handleDeleteNotification = async (notification: NotificationItem) => {
+    try {
+      await deleteNotification(notification.id)
+      setNotifications((current) => current.filter((item) => item.id !== notification.id))
+      if (!notification.is_read) {
+        setUnreadCount((current) => Math.max(0, current - 1))
+      }
+    } catch (error) {
+      console.warn('delete notification failed', error)
+    }
+  }
+
+  const handleClearAll = async () => {
+    if (!window.confirm('Voulez-vous vraiment effacer toutes les notifications ?')) return
+    try {
+      await clearAllNotifications()
+      setNotifications([])
+      setUnreadCount(0)
+    } catch (error) {
+      console.warn('clear all notifications failed', error)
+    }
+  }
+
   const handleNotificationClick = async (notification: NotificationItem) => {
     if (!notification.is_read) {
       try {
@@ -124,6 +154,10 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
     if (notification.related_model === 'Marche' && notification.related_id) {
       const targetTab = notification.type === 'message_nouveau' ? 'discussion' : 'detail'
       window.location.hash = buildHash({ page: 'travaux', tab: null, detailId: String(notification.related_id), detailTab: targetTab })
+    }
+
+    if (notification.type === 'nouvelle_inscription' || notification.related_model === 'User') {
+      window.location.hash = buildHash({ page: 'users', tab: null })
     }
 
     setIsOpen(false)
@@ -170,11 +204,18 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
             <div className="notification-panel" aria-live="polite">
               <div className="notification-panel__header">
                 <strong>Notifications</strong>
-                {unreadCount > 0 && (
-                  <button type="button" className="notification-panel__mark-read" onClick={handleMarkAsRead}>
-                    <Check size={12} /> Marquer lu
-                  </button>
-                )}
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  {unreadCount > 0 && (
+                    <button type="button" className="notification-panel__mark-read" onClick={handleMarkAsRead} title="Tout marquer comme lu">
+                      <Check size={12} /> Lu
+                    </button>
+                  )}
+                  {notifications.length > 0 && (
+                    <button type="button" className="notification-panel__clear-all" onClick={handleClearAll} title="Effacer toutes les notifications">
+                      <X size={12} weight="bold" /> Effacer
+                    </button>
+                  )}
+                </div>
               </div>
 
               {notifications.length === 0 ? (
@@ -193,9 +234,22 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
                         void handleNotificationClick(notification)
                       }
                     }}
-                    style={{ cursor: 'pointer' }}
+                    style={{ cursor: 'pointer', position: 'relative' }}
                   >
-                    <div className="notification-item__title">{notification.title}</div>
+                    <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
+                      <div className="notification-item__title">{notification.title}</div>
+                      <button
+                        type="button"
+                        className="notification-item__delete"
+                        title="Effacer cette notification"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          void handleDeleteNotification(notification)
+                        }}
+                      >
+                        <X size={13} weight="bold" />
+                      </button>
+                    </div>
                     <div className="notification-item__message">{notification.message}</div>
                     <div className="notification-item__time">
                       {new Date(notification.created_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}

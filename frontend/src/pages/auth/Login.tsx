@@ -5,9 +5,11 @@ const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000/api'
 
 type LoginProps = {
   onLogin?: () => void | Promise<void>
+  onNavigateRegister?: () => void
+  onNavigateForgotPassword?: () => void
 }
 
-export function Login({ onLogin }: LoginProps) {
+export function Login({ onLogin, onNavigateRegister, onNavigateForgotPassword }: LoginProps) {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -44,7 +46,18 @@ export function Login({ onLogin }: LoginProps) {
       })
 
       if (!response.ok) {
-        throw new Error('Identifiants invalides')
+        let msg = 'Identifiants invalides'
+        try {
+          const data = await response.json()
+          if (data?.detail) {
+            msg = data.detail
+          } else if (data?.non_field_errors?.[0]) {
+            msg = data.non_field_errors[0]
+          }
+        } catch {
+          // ignore parsing error
+        }
+        throw new Error(msg)
       }
 
       // 2. Attendre que les cookies soient bien posés côté navigateur
@@ -152,8 +165,15 @@ export function Login({ onLogin }: LoginProps) {
 
                 <div className="auth-forgot-row">
                   <a
-                    href="#"
-                    onClick={(event) => event.preventDefault()}
+                    href="#/forgot-password"
+                    onClick={(event) => {
+                      event.preventDefault()
+                      if (onNavigateForgotPassword) {
+                        onNavigateForgotPassword()
+                      } else {
+                        window.location.hash = '#/forgot-password'
+                      }
+                    }}
                     className="auth-forgot-link"
                   >
                     Mot de passe oublié ?
@@ -175,6 +195,24 @@ export function Login({ onLogin }: LoginProps) {
                   <span>Se connecter</span>
                 )}
               </button>
+
+              <div style={{ textAlign: 'center', marginTop: 16, fontSize: '0.9rem', color: 'var(--muted)' }}>
+                Pas encore de compte ?{' '}
+                <a
+                  href="#/register"
+                  onClick={(event) => {
+                    event.preventDefault()
+                    if (onNavigateRegister) {
+                      onNavigateRegister()
+                    } else {
+                      window.location.hash = '#/register'
+                    }
+                  }}
+                  style={{ color: 'var(--primary-strong)', fontWeight: 700, textDecoration: 'none' }}
+                >
+                  S'inscrire
+                </a>
+              </div>
             </form>
 
             <div className="auth-panel__footer">

@@ -12,6 +12,8 @@ from .views import (
     BacViewSet,
     MarcheViewSet,
     AvancementViewSet,
+    AvancementTemplateDownloadView,
+    AvancementImportView,
     OSViewSet,
     MessageMarcheViewSet,
     TravauxGlisseViewSet,
@@ -50,6 +52,8 @@ urlpatterns = [
     path('apitp/dashboard/stats/', DashboardStatsView.as_view(), name='api_apitp_dashboard_stats'),
     path('travaux/stats/dashboard/', DashboardStatsView.as_view(), name='api_dashboard_stats'),
     path('carto/marche/<uuid:marche_id>/', MarcheCartoView.as_view(), name='api_marche_carto'),
+    path('travaux/avancements/template/', AvancementTemplateDownloadView.as_view(), name='avancement_template'),
+    path('travaux/avancements/import/', AvancementImportView.as_view(), name='avancement_import'),
 ] + router.urls
 
 urlpatterns += [

@@ -18,11 +18,19 @@ export type TravauxTab = (typeof TRAVAUX_TABS)[number]
 export const LOGIN_PAGE = 'login'
 export type LoginPage = typeof LOGIN_PAGE
 
+export const REGISTER_PAGE = 'register'
+export type RegisterPage = typeof REGISTER_PAGE
+
+export const FORGOT_PASSWORD_PAGE = 'forgot-password'
+export type ForgotPasswordPage = typeof FORGOT_PASSWORD_PAGE
+
 export type DetailTab = 'detail' | 'rapport' | 'discussion'
 
 export type Route =
-  /** Seule route sans Layout et sans onglet. */
+  /** Routes sans Layout et sans onglet. */
   | { page: LoginPage; tab: null; detailId?: null; detailTab?: null }
+  | { page: RegisterPage; tab: null; detailId?: null; detailTab?: null }
+  | { page: ForgotPasswordPage; tab: null; detailId?: null; detailTab?: null }
   | { page: AppPage; tab: TravauxTab | null; detailId?: string | null; detailTab?: DetailTab | null }
 
 export const DEFAULT_PAGE: AppPage = 'dashboard'
@@ -40,6 +48,8 @@ export function parseHash(hash: string): Route {
   const [page, second, third, fourth] = hash.replace(/^#\/?/, '').split('/')
 
   if (page === LOGIN_PAGE) return { page: LOGIN_PAGE, tab: null, detailId: null, detailTab: null }
+  if (page === REGISTER_PAGE) return { page: REGISTER_PAGE, tab: null, detailId: null, detailTab: null }
+  if (page === FORGOT_PASSWORD_PAGE) return { page: FORGOT_PASSWORD_PAGE, tab: null, detailId: null, detailTab: null }
 
   if (!isAppPage(page)) return { page: DEFAULT_PAGE, tab: null, detailId: null, detailTab: null }
 
@@ -61,6 +71,18 @@ export function parseHash(hash: string): Route {
 }
 
 export function buildHash(route: Route): string {
+  if (route.page === 'login') {
+    return '#/login'
+  }
+
+  if (route.page === 'register') {
+    return '#/register'
+  }
+
+  if (route.page === 'forgot-password') {
+    return '#/forgot-password'
+  }
+
   if (route.page === 'travaux' && route.detailId) {
     const detailSuffix = route.detailTab && route.detailTab !== 'detail' ? `/${route.detailTab}` : ''
     return `#/travaux/detail/${route.detailId}${detailSuffix}`

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react'
-import { Key, Plus, ShieldCheck, Trash, UserPlus, UsersThree } from '@phosphor-icons/react'
-import { createUserManagement, deleteUserManagement, fetchCurrentUser, fetchUserManagement } from '../../api/users.api'
+import { Plus, ShieldCheck, Trash, UserPlus, UsersThree, Check, CheckCircle, Clock, XCircle } from '@phosphor-icons/react'
+import { createUserManagement, deleteUserManagement, fetchCurrentUser, fetchUserManagement, updateUserManagement } from '../../api/users.api'
 import type { UserAccount, UserRoleOption } from '../../api/users.api'
 
 const ACTIVE_ROLE_NAMES = ['admin', 'chef_de_projet', 'drtp', 'visiteur'] as const
@@ -59,8 +59,10 @@ export function UserManagementPage() {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
   const [roleFilter, setRoleFilter] = useState('all')
+  const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'active'>('all')
   const [currentUserId, setCurrentUserId] = useState<number | null>(null)
   const [deletingUserId, setDeletingUserId] = useState<number | null>(null)
+  const [updatingUserId, setUpdatingUserId] = useState<number | null>(null)
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' ? window.innerWidth <= 768 : false)
   const latestUsersRequestRef = useRef(0)
 
@@ -149,13 +151,19 @@ export function UserManagementPage() {
 
       const matchesRole = roleFilter === 'all' || user.roles.includes(roleFilter)
 
-      return matchesSearch && matchesRole
+      const matchesStatus =
+        statusFilter === 'all' ||
+        (statusFilter === 'pending' && !user.is_active) ||
+        (statusFilter === 'active' && user.is_active)
+
+      return matchesSearch && matchesRole && matchesStatus
     })
-  }, [roleFilter, searchTerm, users])
+  }, [roleFilter, searchTerm, statusFilter, users])
 
   const stats = useMemo(() => {
     const total = users.length
     const active = users.filter((user) => user.is_active).length
+    const pending = users.filter((user) => !user.is_active).length
     const withRole = users.filter((user) => user.roles.length > 0).length
     const superUsers = users.filter((user) => user.is_superuser || user.is_staff).length
     const roleCounts = new Map<string, number>()
@@ -171,6 +179,7 @@ export function UserManagementPage() {
     return {
       total,
       active,
+      pending,
       withRole,
       superUsers,
       topRole,
@@ -243,13 +252,36 @@ export function UserManagementPage() {
     }
   }
 
+  const handleToggleActive = async (userId: number, username: string, nextActive: boolean) => {
+    setUpdatingUserId(userId)
+    setError(null)
+    setSuccess(null)
+
+    try {
+      const updated = await updateUserManagement(userId, { is_active: nextActive })
+      setUsers((previousUsers) =>
+        previousUsers.map((user) => (user.id === userId ? { ...user, is_active: updated.is_active } : user))
+      )
+      setSuccess(
+        nextActive
+          ? `Le compte de l'utilisateur ${username} a été validé et activé avec succès.`
+          : `Le compte de l'utilisateur ${username} a été désactivé.`
+      )
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Impossible de modifier le statut du compte.'
+      setError(message)
+    } finally {
+      setUpdatingUserId(null)
+    }
+  }
+
   return (
     <div style={{ display: 'grid', gap: 24, padding: isMobile ? 12 : 24, color: 'var(--text)' }}>
 
       <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, minmax(0, 1fr))' : 'repeat(auto-fit, minmax(180px, 1fr))', gap: 16 }}>
         <StatCard label="Total" value={String(stats.total)} helper="Utilisateurs" icon={<UsersThree size={18} />} tone="var(--primary)" />
         <StatCard label="Actifs" value={String(stats.active)} helper="Comptes validés" icon={<ShieldCheck size={18} />} tone="var(--success)" />
-        <StatCard label="Rôles" value={String(stats.withRole)} helper="Ayant un rôle" icon={<Key size={18} />} tone="var(--primary-hover)" />
+        <StatCard label="En attente" value={String(stats.pending)} helper="À valider" icon={<Clock size={18} />} tone="#d97706" />
 
         {isMobile && (
           <button
@@ -284,7 +316,7 @@ export function UserManagementPage() {
             <h3 style={{ margin: 0 }}>Utilisateurs existants</h3>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'minmax(220px, 1fr) minmax(180px, 220px) auto', gap: 12, alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'minmax(200px, 1fr) minmax(140px, 180px) minmax(140px, 180px) auto', gap: 12, alignItems: 'center' }}>
             <div style={{ width: '100%' }}>
               <input
                 type="search"
@@ -294,10 +326,25 @@ export function UserManagementPage() {
                 style={{
                   ...fieldStyle,
                   width: '100%',
-                  minWidth: isMobile ? 0 : 200,
+                  minWidth: isMobile ? 0 : 180,
                 }}
               />
             </div>
+
+            <select
+              value={statusFilter}
+              onChange={(event) => setStatusFilter(event.target.value as 'all' | 'pending' | 'active')}
+              style={{
+                ...fieldStyle,
+                width: '100%',
+                minWidth: 0,
+                background: 'var(--panel)',
+              }}
+            >
+              <option value="all">Tous les statuts</option>
+              <option value="pending">En attente ({stats.pending})</option>
+              <option value="active">Actifs ({stats.active})</option>
+            </select>
 
             <select
               value={roleFilter}
@@ -358,9 +405,15 @@ export function UserManagementPage() {
                       {user.first_name || 'Prénom'} {user.last_name || 'Nom'}
                     </div>
                   </div>
-                  <span style={{ fontSize: '0.72rem', background: user.is_active ? 'rgba(74, 222, 128, 0.18)' : 'var(--panel-muted)', color: user.is_active ? 'var(--success)' : 'var(--muted)', borderRadius: 999, padding: '5px 8px', fontWeight: 700 }}>
-                    {user.is_active ? 'Actif' : 'Inactif'}
-                  </span>
+                  {user.is_active ? (
+                    <span style={{ fontSize: '0.72rem', background: 'rgba(74, 222, 128, 0.18)', color: 'var(--success)', borderRadius: 999, padding: '4px 8px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                      <CheckCircle size={13} weight="fill" /> Actif
+                    </span>
+                  ) : (
+                    <span style={{ fontSize: '0.72rem', background: 'rgba(245, 158, 11, 0.15)', color: '#d97706', border: '1px solid rgba(245, 158, 11, 0.3)', borderRadius: 999, padding: '4px 8px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                      <Clock size={13} weight="bold" /> En attente
+                    </span>
+                  )}
                 </div>
 
                 <div style={{ display: 'grid', gap: 8 }}>
@@ -384,31 +437,84 @@ export function UserManagementPage() {
                   </div>
                 </div>
 
-                {currentUserId !== user.id && (
-                  <button
-                    type="button"
-                    onClick={() => handleDeleteUser(user.id, user.username)}
-                    disabled={deletingUserId === user.id}
-                    style={{
-                      marginTop: 12,
-                      width: '100%',
-                      background: deletingUserId === user.id ? 'rgba(248, 113, 113, 0.35)' : 'rgba(248, 113, 113, 0.12)',
-                      color: 'var(--danger)',
-                      border: '1px solid rgba(248, 113, 113, 0.35)',
-                      borderRadius: 8,
-                      padding: '9px 10px',
-                      cursor: deletingUserId === user.id ? 'not-allowed' : 'pointer',
-                      fontWeight: 700,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: 6,
-                    }}
-                  >
-                    <Trash size={14} />
-                    {deletingUserId === user.id ? 'Supp...' : 'Supprimer'}
-                  </button>
-                )}
+                <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
+                  {!user.is_active && (
+                    <button
+                      type="button"
+                      onClick={() => handleToggleActive(user.id, user.username, true)}
+                      disabled={updatingUserId === user.id}
+                      style={{
+                        flex: 1,
+                        background: 'var(--primary)',
+                        color: 'var(--on-primary, #fff)',
+                        border: 'none',
+                        borderRadius: 8,
+                        padding: '9px 12px',
+                        cursor: updatingUserId === user.id ? 'not-allowed' : 'pointer',
+                        fontWeight: 700,
+                        fontSize: '0.8rem',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: 6,
+                      }}
+                    >
+                      <Check size={14} weight="bold" />
+                      {updatingUserId === user.id ? 'Validation...' : 'Valider le compte'}
+                    </button>
+                  )}
+
+                  {user.is_active && currentUserId !== user.id && (
+                    <button
+                      type="button"
+                      onClick={() => handleToggleActive(user.id, user.username, false)}
+                      disabled={updatingUserId === user.id}
+                      style={{
+                        flex: 1,
+                        background: 'var(--panel-muted)',
+                        color: 'var(--muted)',
+                        border: '1px solid var(--border)',
+                        borderRadius: 8,
+                        padding: '9px 12px',
+                        cursor: updatingUserId === user.id ? 'not-allowed' : 'pointer',
+                        fontWeight: 600,
+                        fontSize: '0.8rem',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: 5,
+                      }}
+                    >
+                      <XCircle size={14} />
+                      Désactiver
+                    </button>
+                  )}
+
+                  {currentUserId !== user.id && (
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteUser(user.id, user.username)}
+                      disabled={deletingUserId === user.id}
+                      style={{
+                        background: deletingUserId === user.id ? 'rgba(248, 113, 113, 0.35)' : 'rgba(248, 113, 113, 0.12)',
+                        color: 'var(--danger)',
+                        border: '1px solid rgba(248, 113, 113, 0.35)',
+                        borderRadius: 8,
+                        padding: '9px 12px',
+                        cursor: deletingUserId === user.id ? 'not-allowed' : 'pointer',
+                        fontWeight: 700,
+                        fontSize: '0.8rem',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: 6,
+                      }}
+                    >
+                      <Trash size={14} />
+                      {deletingUserId === user.id ? 'Supp...' : 'Supprimer'}
+                    </button>
+                  )}
+                </div>
               </div>
             ))}
           </div>
@@ -421,6 +527,7 @@ export function UserManagementPage() {
                   <th style={tableHeaderStyle}>Email</th>
                   <th style={tableHeaderStyle}>Rôle</th>
                   <th style={tableHeaderStyle}>Statut</th>
+                  <th style={{ ...tableHeaderStyle, textAlign: 'right' }}>Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -448,10 +555,68 @@ export function UserManagementPage() {
                       </div>
                     </td>
                     <td style={tableCellStyle}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-                        <span style={{ fontSize: '0.76rem', background: user.is_active ? 'rgba(74, 222, 128, 0.18)' : 'var(--panel-muted)', color: user.is_active ? 'var(--success)' : 'var(--muted)', borderRadius: 999, padding: '5px 8px', fontWeight: 700 }}>
-                          {user.is_active ? 'Actif' : 'Inactif'}
+                      {user.is_active ? (
+                        <span style={{ fontSize: '0.75rem', background: 'rgba(74, 222, 128, 0.16)', color: 'var(--success, #16a34a)', border: '1px solid rgba(74, 222, 128, 0.3)', borderRadius: 999, padding: '4px 10px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                          <CheckCircle size={13} weight="fill" /> Actif
                         </span>
+                      ) : (
+                        <span style={{ fontSize: '0.75rem', background: 'rgba(245, 158, 11, 0.15)', color: '#d97706', border: '1px solid rgba(245, 158, 11, 0.3)', borderRadius: 999, padding: '4px 10px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                          <Clock size={13} weight="bold" /> En attente
+                        </span>
+                      )}
+                    </td>
+                    <td style={{ ...tableCellStyle, textAlign: 'right' }}>
+                      <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'flex-end', gap: 8, flexWrap: 'wrap' }}>
+                        {!user.is_active && (
+                          <button
+                            type="button"
+                            onClick={() => handleToggleActive(user.id, user.username, true)}
+                            disabled={updatingUserId === user.id}
+                            title="Valider et activer ce compte utilisateur"
+                            style={{
+                              background: 'var(--primary)',
+                              color: 'var(--on-primary, #fff)',
+                              border: 'none',
+                              borderRadius: 8,
+                              padding: '7px 12px',
+                              cursor: updatingUserId === user.id ? 'not-allowed' : 'pointer',
+                              fontWeight: 700,
+                              fontSize: '0.8rem',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: 6,
+                              boxShadow: 'var(--shadow-sm)',
+                            }}
+                          >
+                            <Check size={14} weight="bold" />
+                            {updatingUserId === user.id ? 'Validation...' : 'Valider'}
+                          </button>
+                        )}
+
+                        {user.is_active && currentUserId !== user.id && (
+                          <button
+                            type="button"
+                            onClick={() => handleToggleActive(user.id, user.username, false)}
+                            disabled={updatingUserId === user.id}
+                            title="Désactiver ce compte"
+                            style={{
+                              background: 'var(--panel-muted)',
+                              color: 'var(--muted)',
+                              border: '1px solid var(--border)',
+                              borderRadius: 8,
+                              padding: '7px 10px',
+                              cursor: updatingUserId === user.id ? 'not-allowed' : 'pointer',
+                              fontWeight: 600,
+                              fontSize: '0.8rem',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: 5,
+                            }}
+                          >
+                            <XCircle size={14} />
+                            Désactiver
+                          </button>
+                        )}
 
                         {currentUserId !== user.id && (
                           <button

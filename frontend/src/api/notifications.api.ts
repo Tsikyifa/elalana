@@ -1,4 +1,4 @@
-import { apiGet, apiPost } from './client'
+import { apiDelete, apiGet, apiPost } from './client'
 
 export type NotificationItem = {
   id: number
@@ -32,4 +32,12 @@ export async function markNotificationsRead(): Promise<{ success: boolean; count
 
 export async function markNotificationRead(id: number): Promise<{ success: boolean; count: number }> {
   return apiPost<{ success: boolean; count: number }>('/notifications/mark-read/', { id })
+}
+
+export async function deleteNotification(id: number): Promise<void> {
+  return apiDelete(`/notifications/${id}/`)
+}
+
+export async function clearAllNotifications(): Promise<{ success: boolean; count: number }> {
+  return apiPost<{ success: boolean; count: number }>('/notifications/clear-all/', {})
 }

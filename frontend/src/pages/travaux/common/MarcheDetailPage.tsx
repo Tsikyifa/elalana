@@ -101,8 +101,8 @@ export default function MarcheDetailPage({ marcheId, initialTab = 'detail' }: Ma
   // l'historique de l'onglet Détail.
   const [rapportFocus, setRapportFocus] = useState<string | null>(null)
 
-  const loadMarche = async () => {
-    setLoading(true)
+  const loadMarche = async (silent = false) => {
+    if (!silent) setLoading(true)
     try {
       const m = await fetchMarche(marcheId)
       let hydrated = m
@@ -130,11 +130,13 @@ export default function MarcheDetailPage({ marcheId, initialTab = 'detail' }: Ma
       setNumMarche(hydrated.num_marche ?? null)
       setDescriptionText(hydrated.description ?? null)
     } catch {
-      setMarket(null)
-      setAvancements([])
-      setOrdres([])
+      if (!silent) {
+        setMarket(null)
+        setAvancements([])
+        setOrdres([])
+      }
     } finally {
-      setLoading(false)
+      if (!silent) setLoading(false)
     }
   }
 
@@ -152,11 +154,11 @@ export default function MarcheDetailPage({ marcheId, initialTab = 'detail' }: Ma
         setCanManageProgress(true)
       })
 
-    loadMarche()
+    void loadMarche()
 
-    // Listen for advancement events to refresh data
+    // Listen for advancement events to refresh data silently
     const handleAvancementEvent = () => {
-      loadMarche()
+      void loadMarche(true)
     }
 
     if (typeof window !== 'undefined') {
@@ -165,7 +167,23 @@ export default function MarcheDetailPage({ marcheId, initialTab = 'detail' }: Ma
       window.addEventListener('avancement:deleted', handleAvancementEvent)
     }
 
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'hidden') {
+        void loadMarche(true)
+      }
+    }, 5000)
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState !== 'hidden') {
+        void loadMarche(true)
+      }
+    }
+
+    document.addEventListener('visibilitychange', onVisibilityChange)
+
     return () => {
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
       if (typeof window !== 'undefined') {
         window.removeEventListener('avancement:created', handleAvancementEvent)
         window.removeEventListener('avancement:updated', handleAvancementEvent)

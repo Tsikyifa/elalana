@@ -589,6 +589,41 @@
   gap: 4px;
 }
 
+.notification-panel__clear-all {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.notification-panel__clear-all:hover {
+  text-decoration: underline;
+}
+
+.notification-item__delete {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 3px 5px;
+  border-radius: 4px;
+  opacity: 0.6;
+  transition: opacity 0.2s, color 0.2s, background 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notification-item__delete:hover {
+  opacity: 1;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+}
+
 .notification-panel__empty {
   padding: 14px;
   color: var(--muted);
@@ -2544,6 +2579,60 @@ input[type="submit"]:focus-visible {
 .auth-submit-pill:disabled {
   opacity: 0.72;
   cursor: not-allowed;
+}
+
+/* Bouton soumission statique sans effet hover (ex: Créer mon compte) */
+.auth-submit-pill--no-hover,
+.auth-submit-pill--no-hover:hover,
+.auth-submit-pill--no-hover:focus,
+.auth-submit-pill--no-hover:active,
+[data-theme='dark'] .auth-submit-pill--no-hover,
+[data-theme='dark'] .auth-submit-pill--no-hover:hover,
+[data-theme='dark'] .auth-submit-pill--no-hover:focus,
+[data-theme='dark'] .auth-submit-pill--no-hover:active {
+  transform: none !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28) !important;
+  background: var(--primary) !important;
+  transition: opacity 0.2s ease !important;
+  cursor: pointer;
+}
+
+.auth-submit-pill--no-hover:disabled,
+[data-theme='dark'] .auth-submit-pill--no-hover:disabled {
+  opacity: 0.72 !important;
+  cursor: not-allowed !important;
+}
+
+/* Grille 2 colonnes responsive pour formulaire auth */
+.auth-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .auth-grid-2col {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .auth-input-pill input,
+  .auth-input-pill select {
+    font-size: 16px !important;
+  }
+}
+.auth-panel--register {
+  overflow-y: auto;
+  max-height: 100vh;
+}
+
+@media (max-width: 900px) {
+  .auth-panel--register {
+    max-height: none !important;
+    overflow-y: visible !important;
+    padding: 24px 16px 36px !important;
+    margin-top: -22px !important;
+  }
 }
 
 .auth-panel__footer {

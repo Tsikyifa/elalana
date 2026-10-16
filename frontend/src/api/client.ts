@@ -106,12 +106,14 @@ function buildHeaders(includeCsrf: boolean): HeadersInit {
 }
 
 export async function apiGet<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const separator = path.includes('?') ? '&' : '?'
+  const pathWithCacheBuster = `${path}${separator}_t=${Date.now()}`
+  const response = await fetch(`${API_BASE_URL}${pathWithCacheBuster}`, {
     method: 'GET',
     credentials: 'include',
     headers: {
       ...buildHeaders(false),
-      'Cache-Control': 'no-cache',
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
       'Pragma': 'no-cache',
       ...(init?.headers ?? {}),
     },

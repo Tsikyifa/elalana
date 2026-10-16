@@ -1,6 +1,8 @@
 from django.conf import settings
 from django.contrib.auth import get_user_model, login, logout
-from django.contrib.auth.models import Group
+from django.contrib.auth.models import Group, User
+
+User = get_user_model()
 from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 from django.utils.decorators import method_decorator
@@ -11,13 +13,22 @@ from django.db.models import Prefetch
 # Create your views here.
 # views.py
 
+import logging
+import secrets
+import io
+import csv
+from django.core.mail import send_mail
+
 from .models import (
     Intervenant,
     Doleance,
     EtapePromesse,
-    EtapeTraitement
+    EtapeTraitement,
+    PasswordResetCode,
 )
 from .serializers import *
+
+logger = logging.getLogger(__name__)
 from travaux.models import (
     Localisation, Axe, Bac, Marche, PKMarche, Avancement, MediaAvancement, OS,
     TravauxGlisse, ConventionProgramme, MessageMarche, Notification
@@ -26,7 +37,7 @@ from django.db.models import Sum, Count, Q, Avg
 from django.http import JsonResponse
 
 from rest_framework.views import APIView
-from rest_framework import viewsets, parsers, permissions
+from rest_framework import viewsets, parsers, permissions, mixins
 from rest_framework.authtoken.views import ObtainAuthToken
 from rest_framework.decorators import action
 from rest_framework.authtoken.models import Token
@@ -219,12 +230,26 @@ class CustomAuthToken(ObtainAuthToken):
     permission_classes = [permissions.AllowAny]
 
     def post(self, request, *args, **kwargs):
+        username = str(request.data.get('username') or '').strip()
+        password = str(request.data.get('password') or '')
+
+        # Vérifier si l'utilisateur existe mais est encore inactif (en attente de confirmation admin)
+        User = get_user_model()
+        user_candidate = User.objects.filter(Q(username__iexact=username) | Q(email__iexact=username)).first()
+        if user_candidate and user_candidate.check_password(password):
+            if not user_candidate.is_active:
+                return JsonResponse({
+                    "detail": "Votre compte a bien été créé mais il est en attente de validation par l'administrateur."
+                }, status=403)
+
         serializer = self.serializer_class(data=request.data)
         serializer.is_valid(raise_exception=True)
         user = serializer.validated_data['user']
 
         if not getattr(user, 'is_active', False):
-            raise AuthenticationFailed("Accès refusé : compte inactif")
+            return JsonResponse({
+                "detail": "Votre compte a bien été créé mais il est en attente de validation par l'administrateur."
+            }, status=403)
 
         # Nettoyage de la session précédente
         try:
@@ -358,6 +383,279 @@ class LogoutView(APIView):
         return response
 
 
+@method_decorator(csrf_exempt, name='dispatch')
+class RegisterUserView(APIView):
+    authentication_classes = []
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        username = str(request.data.get('username') or '').strip()
+        password = str(request.data.get('password') or '')
+        email = str(request.data.get('email') or '').strip()
+        first_name = str(request.data.get('first_name') or '').strip()
+        last_name = str(request.data.get('last_name') or '').strip()
+        requested_role = str(request.data.get('role') or 'visiteur').strip()
+
+        if not username:
+            return Response({'detail': "Le nom d'utilisateur est obligatoire."}, status=400)
+
+        if not password or len(password) < 4:
+            return Response({'detail': "Le mot de passe doit comporter au moins 4 caractères."}, status=400)
+
+        User = get_user_model()
+        if User.objects.filter(username__iexact=username).exists():
+            return Response({'detail': "Ce nom d'utilisateur est déjà utilisé."}, status=400)
+
+        if email and User.objects.filter(email__iexact=email).exists():
+            return Response({'detail': "Cette adresse email est déjà associée à un compte."}, status=400)
+
+        user = User.objects.create_user(
+            username=username,
+            email=email,
+            password=password,
+            first_name=first_name,
+            last_name=last_name,
+            is_active=False,  # En attente de validation par l'administrateur
+        )
+
+        canonical_role = canonicalize_role_name(requested_role) or 'visiteur'
+        group, _ = Group.objects.get_or_create(name=canonical_role)
+        user.groups.add(group)
+
+        # Création d'une notification pour les administrateurs
+        for admin_user in User.objects.filter(is_active=True):
+            if admin_user.is_superuser or is_admin_like_user(admin_user):
+                create_notification_for_user(
+                    admin_user,
+                    notification_type='nouvelle_inscription',
+                    title='Nouvelle inscription en attente',
+                    message=f"L'utilisateur {user.username} s'est inscrit et attend votre validation.",
+                    related_model='User',
+                    related_id=str(user.id),
+                )
+
+        return Response({
+            'success': True,
+            'message': "Votre compte a bien été créé ! Il sera activé dès confirmation par l'administrateur.",
+            'user': {
+                'id': user.id,
+                'username': user.username,
+                'is_active': user.is_active,
+            }
+        }, status=201)
+
+
+@method_decorator(never_cache, name='dispatch')
+class RequestPasswordResetView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        email_or_username = (request.data.get('email') or request.data.get('username') or '').strip()
+        if not email_or_username:
+            return Response({'detail': "Veuillez renseigner votre adresse email ou votre nom d'utilisateur."}, status=400)
+
+        user = User.objects.filter(Q(email__iexact=email_or_username) | Q(username__iexact=email_or_username)).first()
+
+        code = None
+        if user and user.email:
+            # Invalider les anciens codes non utilisés pour cet utilisateur
+            PasswordResetCode.objects.filter(user=user, is_used=False).update(is_used=True)
+
+            code = f"{secrets.randbelow(900000) + 100000}"
+            PasswordResetCode.objects.create(user=user, code=code)
+
+            subject = "Code de réinitialisation de mot de passe - e-Lalana"
+
+            # Version texte brut (fallback)
+            message = (
+                f"Bonjour {user.first_name or user.username},\n\n"
+                f"Vous avez demandé la réinitialisation de votre mot de passe pour votre compte e-Lalana.\n\n"
+                f"Voici votre code de vérification à 6 chiffres :\n\n"
+                f"    {code}\n\n"
+                f"Ce code est valable pendant 15 minutes.\n"
+                f"Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer cet email en toute sécurité.\n\n"
+                f"Ministère des Travaux Publics • République de Madagascar\n"
+            )
+
+            # Rendu visuel d'un carré par chiffre pour Gmail
+            boxes_html = "".join([
+                f'<td style="width: 44px; height: 54px; text-align: center; vertical-align: middle; background-color: #f0f7ff; border: 2px solid #2563eb; border-radius: 10px; font-size: 28px; font-weight: 800; color: #1e40af; font-family: Consolas, \'Lucida Console\', Monaco, monospace, sans-serif;">{digit}</td>'
+                + ('<td style="width: 8px;"></td>' if idx < 5 else '')
+                for idx, digit in enumerate(code)
+            ])
+
+            # Version HTML professionnelle compatible Gmail
+            html_message = f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code de réinitialisation</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased;">
+  <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f1f5f9; padding: 32px 12px;">
+    <tr>
+      <td align="center">
+        <table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 520px; background-color: #ffffff; border-radius: 18px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);">
+          <!-- En-tête officiel -->
+          <tr>
+            <td style="background: #0b1320; padding: 32px 24px 28px; text-align: center;">
+              <div style="display: inline-block; padding: 5px 14px; background: rgba(37, 99, 235, 0.2); border: 1px solid rgba(59, 130, 246, 0.4); border-radius: 20px; font-size: 11px; font-weight: 700; color: #93c5fd; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px;">
+                Portail e-Lalana • Sécurité
+              </div>
+              <h1 style="margin: 0 0 8px; font-size: 22px; font-weight: 800; color: #ffffff; letter-spacing: -0.02em;">
+                Réinitialisation de mot de passe
+              </h1>
+              <p style="margin: 0; font-size: 13.5px; color: #94a3b8; line-height: 1.4;">
+                Code de vérification temporaire pour votre compte
+              </p>
+            </td>
+          </tr>
+
+          <!-- Corps du message -->
+          <tr>
+            <td style="padding: 28px 26px 20px;">
+              <p style="margin: 0 0 14px; font-size: 15px; color: #1e293b; line-height: 1.5;">
+                Bonjour <strong style="color: #0f172a;">{user.first_name or user.username}</strong>,
+              </p>
+              <p style="margin: 0 0 20px; font-size: 14px; color: #475569; line-height: 1.55;">
+                Vous avez demandé la réinitialisation de votre mot de passe pour accéder à la plateforme <strong>e-Lalana</strong>. Voici votre code de validation à 6 chiffres :
+              </p>
+
+              <!-- Carrés contenant chaque chiffre du code -->
+              <table align="center" border="0" cellpadding="0" cellspacing="0" style="margin: 24px auto;">
+                <tr>
+                  {boxes_html}
+                </tr>
+              </table>
+
+              <!-- Avertissement de sécurité et validité -->
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; margin: 24px 0 10px;">
+                <tr>
+                  <td style="padding: 14px 16px;">
+                    <p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; color: #0f172a;">
+                      ⏱️ Ce code expire dans 15 minutes
+                    </p>
+                    <p style="margin: 0; font-size: 12.5px; color: #64748b; line-height: 1.45;">
+                      Ne partagez jamais ce code avec un tiers. Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer cet email en toute sérénité : votre mot de passe actuel reste actif et inchangé.
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Pied de page officiel -->
+          <tr>
+            <td style="background-color: #f8fafc; border-top: 1px solid #edf2f7; padding: 20px 24px; text-align: center;">
+              <p style="margin: 0 0 4px; font-size: 12px; font-weight: 700; color: #334155;">
+                Ministère des Travaux Publics • République de Madagascar
+              </p>
+              <p style="margin: 0; font-size: 11px; color: #94a3b8;">
+                Ceci est un message automatique, merci de ne pas y répondre directement.
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>"""
+
+            try:
+                send_mail(
+                    subject=subject,
+                    message=message,
+                    from_email=getattr(settings, 'DEFAULT_FROM_EMAIL', 'e-Lalana <no-reply@elalana.mg>'),
+                    recipient_list=[user.email],
+                    html_message=html_message,
+                    fail_silently=False,
+                )
+            except Exception as e:
+                logger.error("Échec de l'envoi d'email de réinitialisation: %s", e)
+                return Response({
+                    'detail': f"Erreur lors de l'envoi de l'email: {str(e)}",
+                    'error_type': 'email_send_failed'
+                }, status=500)
+
+        masked_email = None
+        if user and user.email:
+            parts = user.email.split('@')
+            if len(parts) == 2:
+                name, domain = parts
+                masked_name = name[:2] + '***' if len(name) > 2 else name + '***'
+                masked_email = f"{masked_name}@{domain}"
+
+        response_data = {
+            'success': True,
+            'message': "Si un compte est associé à ces informations, un code de vérification à 6 chiffres a été envoyé par email.",
+            'masked_email': masked_email,
+        }
+
+        return Response(response_data, status=200)
+
+
+@method_decorator(never_cache, name='dispatch')
+class VerifyPasswordResetCodeView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        email_or_username = (request.data.get('email') or request.data.get('username') or '').strip()
+        code = str(request.data.get('code') or '').strip()
+
+        if not email_or_username or not code:
+            return Response({'detail': "L'identifiant/email et le code à 6 chiffres sont requis."}, status=400)
+
+        user = User.objects.filter(Q(email__iexact=email_or_username) | Q(username__iexact=email_or_username)).first()
+        if not user:
+            return Response({'detail': "Utilisateur introuvable."}, status=404)
+
+        reset_record = PasswordResetCode.objects.filter(user=user, code=code, is_used=False).order_by('-created_at').first()
+        if not reset_record or not reset_record.is_valid():
+            return Response({'detail': "Le code de vérification est invalide ou a expiré (validité : 15 minutes)."}, status=400)
+
+        return Response({
+            'success': True,
+            'message': "Code validé avec succès.",
+        }, status=200)
+
+
+@method_decorator(never_cache, name='dispatch')
+class ConfirmPasswordResetView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        email_or_username = (request.data.get('email') or request.data.get('username') or '').strip()
+        code = str(request.data.get('code') or '').strip()
+        new_password = str(request.data.get('new_password') or '').strip()
+
+        if not email_or_username or not code or not new_password:
+            return Response({'detail': "L'identifiant/email, le code à 6 chiffres et le nouveau mot de passe sont requis."}, status=400)
+
+        if len(new_password) < 4:
+            return Response({'detail': "Le nouveau mot de passe doit comporter au moins 4 caractères."}, status=400)
+
+        user = User.objects.filter(Q(email__iexact=email_or_username) | Q(username__iexact=email_or_username)).first()
+        if not user:
+            return Response({'detail': "Utilisateur ou adresse email introuvable."}, status=404)
+
+        reset_record = PasswordResetCode.objects.filter(user=user, code=code, is_used=False).order_by('-created_at').first()
+        if not reset_record or not reset_record.is_valid():
+            return Response({'detail': "Le code de vérification est invalide ou a expiré (validité : 15 minutes)."}, status=400)
+
+        user.set_password(new_password)
+        user.save()
+
+        reset_record.is_used = True
+        reset_record.save()
+
+        return Response({
+            'success': True,
+            'message': "Votre mot de passe a été modifié avec succès. Vous pouvez maintenant vous connecter.",
+        }, status=200)
+
+
 @method_decorator(never_cache, name='dispatch')
 class CurrentUserView(APIView):
     permission_classes = [permissions.IsAuthenticated]
@@ -410,7 +708,8 @@ class CurrentUserView(APIView):
         return response
 
 
-class NotificationViewSet(viewsets.ReadOnlyModelViewSet):
+@method_decorator(never_cache, name='dispatch')
+class NotificationViewSet(mixins.DestroyModelMixin, viewsets.ReadOnlyModelViewSet):
     permission_classes = [permissions.IsAuthenticated]
     serializer_class = NotificationSerializer
     pagination_class = None
@@ -424,6 +723,18 @@ class NotificationViewSet(viewsets.ReadOnlyModelViewSet):
             if after_dt is not None:
                 queryset = queryset.filter(created_at__gt=after_dt)
         return queryset
+
+    def perform_destroy(self, instance):
+        if instance.user != self.request.user:
+            raise PermissionDenied("Vous ne pouvez supprimer que vos propres notifications.")
+        instance.delete()
+
+    @action(detail=False, methods=['delete', 'post'], url_path='clear-all')
+    def clear_all(self, request):
+        queryset = self.get_queryset()
+        count = queryset.count()
+        queryset.delete()
+        return Response({'success': True, 'count': count})
 
     @action(detail=False, methods=['get'], url_path='unread-count')
     def unread_count(self, request):
@@ -550,6 +861,74 @@ class UserManagementView(APIView):
         response['Pragma'] = 'no-cache'
         response['Expires'] = '0'
         return response
+
+    def patch(self, request, user_id=None):
+        if not (request.user.is_superuser or is_admin_like_user(request.user)):
+            raise PermissionDenied('Accès réservé au superutilisateur ou à l’admin.')
+
+        if user_id is None:
+            return Response({'detail': 'Identifiant utilisateur requis.'}, status=400)
+
+        target_user = get_user_model().objects.filter(pk=user_id).first()
+        if target_user is None:
+            return Response({'detail': 'Utilisateur introuvable.'}, status=404)
+
+        if 'is_active' in request.data:
+            new_is_active = bool(request.data['is_active'])
+            if target_user.pk == request.user.pk and not new_is_active:
+                return Response({'detail': 'Vous ne pouvez pas désactiver votre propre compte.'}, status=400)
+            target_user.is_active = new_is_active
+
+        if 'first_name' in request.data:
+            target_user.first_name = str(request.data['first_name'] or '').strip()
+
+        if 'last_name' in request.data:
+            target_user.last_name = str(request.data['last_name'] or '').strip()
+
+        if 'email' in request.data:
+            target_user.email = str(request.data['email'] or '').strip()
+
+        if 'roles' in request.data or 'role' in request.data:
+            raw_roles = request.data.get('roles') or request.data.get('role') or []
+            if isinstance(raw_roles, str):
+                raw_roles = [raw_roles]
+            canonical_roles = []
+            for r in raw_roles:
+                c = canonicalize_role_name(r)
+                if c and c not in canonical_roles:
+                    canonical_roles.append(c)
+
+            target_user.groups.clear()
+            for r_name in canonical_roles:
+                g, _ = Group.objects.get_or_create(name=r_name)
+                target_user.groups.add(g)
+
+        target_user.save()
+
+        user_roles = []
+        for role_name in target_user.groups.values_list('name', flat=True).order_by('name'):
+            canonical = canonicalize_role_name(role_name)
+            if canonical is not None and canonical not in user_roles:
+                user_roles.append(canonical)
+
+        response = Response({
+            'id': target_user.id,
+            'username': target_user.username,
+            'email': target_user.email,
+            'first_name': target_user.first_name,
+            'last_name': target_user.last_name,
+            'is_active': target_user.is_active,
+            'is_staff': target_user.is_staff,
+            'is_superuser': target_user.is_superuser,
+            'roles': user_roles,
+        })
+        response['Cache-Control'] = 'no-cache, no-store, must-revalidate, private'
+        response['Pragma'] = 'no-cache'
+        response['Expires'] = '0'
+        return response
+
+    def put(self, request, user_id=None):
+        return self.patch(request, user_id=user_id)
 
     def delete(self, request, user_id=None):
         if not request.user.is_superuser:
@@ -1044,6 +1423,275 @@ class AvancementViewSet(viewsets.ModelViewSet):
             )
 
 
+@method_decorator(csrf_exempt, name='dispatch')
+class AvancementTemplateDownloadView(APIView):
+    """GET — Renvoie un fichier Excel (.xlsx) prêt à remplir comme modèle d'import."""
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        import openpyxl
+        from openpyxl.styles import PatternFill, Font, Alignment, Border, Side
+        from openpyxl.utils import get_column_letter
+        from django.http import HttpResponse
+
+        wb = openpyxl.Workbook()
+        ws = wb.active
+        ws.title = "Avancements"
+
+        # --- Styles ---
+        header_fill = PatternFill(start_color="0B1320", end_color="0B1320", fill_type="solid")
+        header_font = Font(bold=True, color="FFFFFF", size=11)
+        header_align = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        example_fill = PatternFill(start_color="EFF6FF", end_color="EFF6FF", fill_type="solid")
+        example_font = Font(italic=True, color="1E40AF", size=10)
+        required_fill = PatternFill(start_color="FEF2F2", end_color="FEF2F2", fill_type="solid")
+        thin_border = Border(
+            left=Side(style='thin', color='D1D5DB'),
+            right=Side(style='thin', color='D1D5DB'),
+            top=Side(style='thin', color='D1D5DB'),
+            bottom=Side(style='thin', color='D1D5DB'),
+        )
+
+        # --- En-têtes ---
+        headers = [
+            ("num_marche", "N° Marché *", 22, True),
+            ("date_avancement", "Date d'avancement *", 20, True),
+            ("avancement_physique", "Avancement physique (%)", 22, False),
+            ("avancement_financier", "Avancement financier (%)", 24, False),
+            ("situation_w", "Situation *", 18, True),
+            ("detail_situation", "Détail situation", 30, False),
+            ("observation", "Observation", 35, False),
+        ]
+
+        for col_idx, (_, label, width, required) in enumerate(headers, start=1):
+            cell = ws.cell(row=1, column=col_idx, value=label)
+            cell.fill = header_fill
+            cell.font = header_font
+            cell.alignment = header_align
+            cell.border = thin_border
+            ws.column_dimensions[get_column_letter(col_idx)].width = width
+            if required:
+                # Marquer les colonnes obligatoires en rouge pâle
+                ws.cell(row=2, column=col_idx).fill = required_fill
+
+        ws.row_dimensions[1].height = 36
+
+        # --- Ligne d'exemple ---
+        example_row = [
+            "MTP-2024-001",
+            "2024-10-01",
+            "45.50",
+            "38.00",
+            "En_cours",
+            "Travaux en cours de réalisation",
+            "Aucune observation particulière",
+        ]
+        for col_idx, value in enumerate(example_row, start=1):
+            cell = ws.cell(row=2, column=col_idx, value=value)
+            cell.fill = example_fill
+            cell.font = example_font
+            cell.alignment = Alignment(horizontal="center", vertical="center")
+            cell.border = thin_border
+
+        ws.row_dimensions[2].height = 22
+
+        # --- Feuille d'aide ---
+        ws_help = wb.create_sheet(title="Aide")
+        ws_help.column_dimensions['A'].width = 30
+        ws_help.column_dimensions['B'].width = 60
+
+        help_title_font = Font(bold=True, size=13, color="0B1320")
+        help_header_font = Font(bold=True, size=11, color="1D4ED8")
+        help_fill = PatternFill(start_color="EFF6FF", end_color="EFF6FF", fill_type="solid")
+
+        ws_help['A1'] = "Guide d'utilisation — Modèle d'import des avancements"
+        ws_help['A1'].font = help_title_font
+        ws_help.merge_cells('A1:B1')
+
+        help_rows = [
+            ("Champ", "Description / Valeurs acceptées"),
+            ("num_marche *", "Numéro de marché exact tel qu'il figure dans le système (ex: MTP-2024-001)"),
+            ("date_avancement *", "Format : AAAA-MM-JJ (ex: 2024-10-15)"),
+            ("avancement_physique", "Pourcentage entre 0 et 100 (ex: 45.50). Laisser vide si inconnu."),
+            ("avancement_financier", "Pourcentage entre 0 et 100 (ex: 38.00). Laisser vide si inconnu."),
+            ("situation_w *", "Valeur exacte parmi : En_cours | Arrete | Acheve | Résilié"),
+            ("detail_situation", "Texte libre (optionnel)"),
+            ("observation", "Texte libre (optionnel)"),
+            ("", ""),
+            ("Remarques", "• Les colonnes marquées * sont obligatoires."),
+            ("", "• La ligne 2 (en bleu) est un exemple à supprimer avant import."),
+            ("", "• Ne pas modifier les en-têtes de la colonne (ligne 1)."),
+            ("", "• Un rapport d'erreurs sera affiché après l'import."),
+        ]
+
+        for r_idx, (col_a, col_b) in enumerate(help_rows, start=2):
+            cell_a = ws_help.cell(row=r_idx, column=1, value=col_a)
+            cell_b = ws_help.cell(row=r_idx, column=2, value=col_b)
+            if r_idx == 2:
+                cell_a.font = help_header_font
+                cell_b.font = help_header_font
+                cell_a.fill = help_fill
+                cell_b.fill = help_fill
+
+        buffer = io.BytesIO()
+        wb.save(buffer)
+        buffer.seek(0)
+
+        response = HttpResponse(
+            buffer.getvalue(),
+            content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        )
+        response['Content-Disposition'] = 'attachment; filename="modele_import_avancements.xlsx"'
+        return response
+
+
+@method_decorator(csrf_exempt, name='dispatch')
+class AvancementImportView(APIView):
+    """POST — Importe des avancements depuis un fichier Excel (.xlsx) ou CSV."""
+    permission_classes = [permissions.IsAuthenticated]
+    parser_classes = [parsers.MultiPartParser, parsers.FormParser]
+
+    VALID_SITUATIONS = {'En_cours', 'Arrete', 'Acheve', 'Résilié'}
+
+    def post(self, request):
+        fichier = request.FILES.get('file')
+        if not fichier:
+            return Response({'detail': 'Aucun fichier fourni.'}, status=400)
+
+        name = fichier.name.lower()
+        try:
+            if name.endswith('.xlsx') or name.endswith('.xls'):
+                rows = self._parse_xlsx(fichier)
+            elif name.endswith('.csv'):
+                rows = self._parse_csv(fichier)
+            else:
+                return Response({'detail': 'Format non supporté. Utilisez .xlsx ou .csv.'}, status=400)
+        except Exception as exc:
+            return Response({'detail': f'Erreur lors de la lecture du fichier : {exc}'}, status=400)
+
+        created = []
+        errors = []
+
+        for line_num, row in enumerate(rows, start=2):  # ligne 2 = première ligne de données
+            # Ignorer les lignes vides
+            if not any(str(v).strip() for v in row.values()):
+                continue
+
+            row_errors = []
+
+            # --- num_marche ---
+            num_marche = str(row.get('num_marche') or '').strip()
+            if not num_marche:
+                row_errors.append("num_marche manquant")
+                marche = None
+            else:
+                marche = Marche.objects.filter(num_marche__iexact=num_marche).first()
+                if not marche:
+                    row_errors.append(f"Marché introuvable : '{num_marche}'")
+
+            # --- date_avancement ---
+            raw_date = str(row.get('date_avancement') or '').strip()
+            date_avancement = None
+            if not raw_date:
+                row_errors.append("date_avancement manquante")
+            else:
+                from datetime import date as date_type, datetime
+                # Essayer plusieurs formats
+                for fmt in ('%Y-%m-%d', '%d/%m/%Y', '%d-%m-%Y', '%Y/%m/%d'):
+                    try:
+                        date_avancement = datetime.strptime(raw_date, fmt).date()
+                        break
+                    except ValueError:
+                        pass
+                # Si openpyxl a déjà parsé en date/datetime
+                if date_avancement is None and hasattr(raw_date, 'date'):
+                    date_avancement = raw_date.date()
+                if date_avancement is None:
+                    row_errors.append(f"Format de date invalide : '{raw_date}' (attendu : AAAA-MM-JJ)")
+
+            # --- avancement_physique ---
+            avancement_physique = None
+            raw_phys = str(row.get('avancement_physique') or '').strip()
+            if raw_phys:
+                try:
+                    val = float(raw_phys.replace(',', '.'))
+                    if not (0 <= val <= 100):
+                        row_errors.append(f"avancement_physique hors plage [0-100] : {val}")
+                    else:
+                        avancement_physique = val
+                except ValueError:
+                    row_errors.append(f"avancement_physique invalide : '{raw_phys}'")
+
+            # --- avancement_financier ---
+            avancement_financier = None
+            raw_fin = str(row.get('avancement_financier') or '').strip()
+            if raw_fin:
+                try:
+                    val = float(raw_fin.replace(',', '.'))
+                    if not (0 <= val <= 100):
+                        row_errors.append(f"avancement_financier hors plage [0-100] : {val}")
+                    else:
+                        avancement_financier = val
+                except ValueError:
+                    row_errors.append(f"avancement_financier invalide : '{raw_fin}'")
+
+            # --- situation_w ---
+            situation_w = str(row.get('situation_w') or '').strip()
+            if not situation_w:
+                row_errors.append("situation_w manquante")
+            elif situation_w not in self.VALID_SITUATIONS:
+                row_errors.append(f"situation_w invalide : '{situation_w}'. Valeurs acceptées : {', '.join(sorted(self.VALID_SITUATIONS))}")
+
+            if row_errors:
+                errors.append({'ligne': line_num, 'erreurs': row_errors})
+                continue
+
+            # --- Création ---
+            try:
+                avancement = Avancement.objects.create(
+                    marche=marche,
+                    date_avancement=date_avancement,
+                    avancement_physique=avancement_physique,
+                    avancement_financier=avancement_financier,
+                    situation_w=situation_w,
+                    detail_situation=str(row.get('detail_situation') or '').strip() or None,
+                    observation=str(row.get('observation') or '').strip() or None,
+                )
+                created.append({
+                    'ligne': line_num,
+                    'marche': num_marche,
+                    'date': str(date_avancement),
+                    'id': avancement.id,
+                })
+            except Exception as exc:
+                errors.append({'ligne': line_num, 'erreurs': [str(exc)]})
+
+        return Response({
+            'success': True,
+            'created_count': len(created),
+            'error_count': len(errors),
+            'created': created,
+            'errors': errors,
+        }, status=201 if created else 200)
+
+    def _parse_xlsx(self, fichier):
+        import openpyxl
+        wb = openpyxl.load_workbook(fichier, data_only=True)
+        ws = wb.active
+        rows_iter = ws.iter_rows(values_only=True)
+        headers = [str(h).strip() if h is not None else '' for h in next(rows_iter)]
+        result = []
+        for row_values in rows_iter:
+            result.append({headers[i]: row_values[i] for i in range(len(headers))})
+        return result
+
+    def _parse_csv(self, fichier):
+        text = fichier.read().decode('utf-8-sig')
+        reader = csv.DictReader(io.StringIO(text))
+        return list(reader)
+
+
+@method_decorator(never_cache, name='dispatch')
 class MessageMarcheViewSet(viewsets.ModelViewSet):
     permission_classes = [permissions.IsAuthenticated]
     serializer_class = MessageMarcheSerializer

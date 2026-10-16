@@ -76,6 +76,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "apitp.middleware.DisableApiCacheMiddleware",
 ]
 
 ROOT_URLCONF = "TPAPP.urls"
@@ -280,3 +281,34 @@ CSRF_TRUSTED_ORIGINS = [
     'http://localhost:8000',
     'http://127.0.0.1:8000',
 ]
+
+# -------------------------------------------------------------------
+# Configuration Email pour l'envoi d'emails (Brevo API / SMTP fallback)
+# -------------------------------------------------------------------
+# Utilise Brevo API par défaut, fallback sur SMTP si BREVO_API_KEY n'est pas défini
+BREVO_API_KEY = os.getenv('BREVO_API_KEY', '')
+try:
+    if BREVO_API_KEY:
+        EMAIL_BACKEND = 'apitp.brevo_backend.BrevoAPIBackend'
+    else:
+        EMAIL_BACKEND = os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.smtp.EmailBackend')
+        EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp.gmail.com')
+        EMAIL_PORT = int(os.getenv('EMAIL_PORT', 465))
+        EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', 'False').strip().lower() in {'1', 'true', 'yes', 'on'}
+        EMAIL_USE_SSL = os.getenv('EMAIL_USE_SSL', 'True').strip().lower() in {'1', 'true', 'yes', 'on'}
+        EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
+        EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
+except Exception as e:
+    # Fallback sur SMTP si erreur de configuration Brevo
+    import logging
+    logger = logging.getLogger(__name__)
+    logger.warning(f"Erreur configuration Brevo, fallback sur SMTP: {e}")
+    EMAIL_BACKEND = os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.smtp.EmailBackend')
+    EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp.gmail.com')
+    EMAIL_PORT = int(os.getenv('EMAIL_PORT', 465))
+    EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', 'False').strip().lower() in {'1', 'true', 'yes', 'on'}
+    EMAIL_USE_SSL = os.getenv('EMAIL_USE_SSL', 'True').strip().lower() in {'1', 'true', 'yes', 'on'}
+    EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
+    EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
+
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'e-Lalana <no-reply@elalana.mg>')

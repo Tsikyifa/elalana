@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Layout } from './components/layout/Layout'
 import { Login } from './pages/auth/Login'
+import { Register } from './pages/auth/Register'
+import { ForgotPassword } from './pages/auth/ForgotPassword'
 import { AppRoutes } from './routes/AppRoutes'
 import {
   DEFAULT_PAGE,
   LOGIN_PAGE,
+  REGISTER_PAGE,
+  FORGOT_PASSWORD_PAGE,
   buildHash,
   readRoute,
   type AppPage,
@@ -177,14 +181,22 @@ function App() {
     if (session === 'checking') return
 
     if (session === 'anonymous') {
-      if (route.page !== LOGIN_PAGE) {
+      if (
+        route.page !== LOGIN_PAGE &&
+        route.page !== REGISTER_PAGE &&
+        route.page !== FORGOT_PASSWORD_PAGE
+      ) {
         pendingRoute.current = route
         navigate({ page: LOGIN_PAGE, tab: null })
       }
       return
     }
 
-    if (route.page === LOGIN_PAGE) {
+    if (
+      route.page === LOGIN_PAGE ||
+      route.page === REGISTER_PAGE ||
+      route.page === FORGOT_PASSWORD_PAGE
+    ) {
       const target = pendingRoute.current
       pendingRoute.current = null
       navigate(target ?? { page: DEFAULT_PAGE, tab: null })
@@ -229,9 +241,32 @@ function App() {
 
   if (session === 'checking') return null
 
-  if (session === 'anonymous' || route.page === LOGIN_PAGE) {
+  if (
+    session === 'anonymous' ||
+    route.page === LOGIN_PAGE ||
+    route.page === REGISTER_PAGE ||
+    route.page === FORGOT_PASSWORD_PAGE
+  ) {
+    if (route.page === FORGOT_PASSWORD_PAGE) {
+      return (
+        <ForgotPassword
+          onNavigateLogin={() => navigate({ page: LOGIN_PAGE, tab: null })}
+        />
+      )
+    }
+
+    if (route.page === REGISTER_PAGE) {
+      return (
+        <Register
+          onNavigateLogin={() => navigate({ page: LOGIN_PAGE, tab: null })}
+        />
+      )
+    }
+
     return (
       <Login
+        onNavigateRegister={() => navigate({ page: REGISTER_PAGE, tab: null })}
+        onNavigateForgotPassword={() => navigate({ page: FORGOT_PASSWORD_PAGE, tab: null })}
         onLogin={async () => {
           // Le POST /auth/login/ a déjà été fait par Login.tsx.
           // On nettoie l'ancien état et on recharge le nouveau user.

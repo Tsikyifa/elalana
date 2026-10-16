@@ -6,6 +6,8 @@ import {
   ChartBar,
   ChatText,
   CheckCircle,
+  CloudArrowUp,
+  DownloadSimple,
   Eye,
   FileText,
   MagnifyingGlass,
@@ -190,8 +192,8 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
     setIsEditMode(saved)
   }, [isProgressOnlyManager, canManageProgress])
 
-  const loadData = useCallback(async () => {
-    setLoading(true)
+  const loadData = useCallback(async (silent = false) => {
+    if (!silent) setLoading(true)
     try {
       const results = await Promise.allSettled([fetchDashboardStats(), fetchMarches()])
 
@@ -207,11 +209,11 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
       }
 
       // Show alert only if both calls failed
-      if (statsRes.status === 'rejected' && marchesRes.status === 'rejected') {
+      if (!silent && statsRes.status === 'rejected' && marchesRes.status === 'rejected') {
         alert('Erreur lors du chargement des données. Veuillez réessayer.')
       }
     } finally {
-      setLoading(false)
+      if (!silent) setLoading(false)
     }
   }, [])
 
@@ -221,20 +223,39 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
 
   // Listen for external create/update events and persist edit-mode
   useEffect(() => {
-    const handler = () => loadData()
+    const handler = () => void loadData(true)
     if (typeof window !== 'undefined') {
       window.addEventListener('marche:created', handler)
       window.addEventListener('avancement:deleted', handler)
       window.addEventListener('avancement:created', handler)
+      window.addEventListener('avancement:updated', handler)
     }
+
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'hidden' && !isEditMode) {
+        void loadData(true)
+      }
+    }, 10000)
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState !== 'hidden' && !isEditMode) {
+        void loadData(true)
+      }
+    }
+
+    document.addEventListener('visibilitychange', onVisibilityChange)
+
     return () => {
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
       if (typeof window !== 'undefined') {
         window.removeEventListener('marche:created', handler)
         window.removeEventListener('avancement:deleted', handler)
         window.removeEventListener('avancement:created', handler)
+        window.removeEventListener('avancement:updated', handler)
       }
     }
-  }, [loadData])
+  }, [loadData, isEditMode])
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -1190,6 +1211,126 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
                                           </>
                                         )}
                                       </button>
+
+                                      {/* ── Bouton Importer (pré-remplit les champs depuis CSV) ── */}
+                                      {(() => {
+                                        const importRef = { current: null as HTMLInputElement | null }
+                                        const handleImportCSV = async (file: File) => {
+                                          try {
+                                            const text = await file.text()
+                                            const lines = text.split(/\r?\n/).filter(Boolean)
+                                            if (lines.length < 2) return
+                                            const headers = lines[0].split(/[,;]/).map((h) => h.trim().replace(/^"|"$/g, ''))
+                                            const values = lines[1].split(/[,;]/).map((v) => v.trim().replace(/^"|"$/g, ''))
+                                            const data: Record<string, string> = {}
+                                            headers.forEach((h, i) => { data[h] = values[i] ?? '' })
+
+                                            if (data['avancement_physique'] !== undefined && data['avancement_physique'] !== '') {
+                                              setDraftProgress((prev) => ({
+                                                ...prev,
+                                                [row.id]: {
+                                                  physique: parseFloat(data['avancement_physique'].replace(',', '.')) || prev[row.id]?.physique || 0,
+                                                  financier: data['avancement_financier'] !== undefined && data['avancement_financier'] !== ''
+                                                    ? parseFloat(data['avancement_financier'].replace(',', '.')) || prev[row.id]?.financier || 0
+                                                    : prev[row.id]?.financier ?? 0,
+                                                },
+                                              }))
+                                            }
+                                            if (data['date_avancement']) {
+                                              const raw = data['date_avancement']
+                                              let normalized = raw
+                                              const m = raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/)
+                                              if (m) normalized = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`
+                                              setDraftDate((prev) => ({ ...prev, [row.id]: normalized }))
+                                            }
+                                            if (data['detail_situation']) {
+                                              setDraftDetailSituation((prev) => ({ ...prev, [row.id]: data['detail_situation'] }))
+                                            }
+                                            if (data['observation']) {
+                                              setDraftObservation((prev) => ({ ...prev, [row.id]: data['observation'] }))
+                                            }
+                                          } catch {
+                                            alert('Impossible de lire le fichier CSV.')
+                                          }
+                                        }
+                                        return (
+                                          <>
+                                            <input
+                                              type="file"
+                                              accept=".csv"
+                                              style={{ display: 'none' }}
+                                              ref={(el) => { importRef.current = el }}
+                                              onChange={(e) => {
+                                                const f = e.target.files?.[0]
+                                                if (f) void handleImportCSV(f)
+                                                e.target.value = ''
+                                              }}
+                                            />
+                                            <button
+                                              type="button"
+                                              title="Pré-remplir depuis un fichier CSV"
+                                              style={{
+                                                display: 'inline-flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                                gap: 4,
+                                                background: 'rgba(59, 130, 246, 0.1)',
+                                                color: '#60a5fa',
+                                                border: '1px solid rgba(59, 130, 246, 0.3)',
+                                                borderRadius: 8,
+                                                padding: '6px 10px',
+                                                fontSize: 12,
+                                                fontWeight: 600,
+                                                cursor: 'pointer',
+                                                transition: 'all 0.15s ease',
+                                              }}
+                                              onClick={() => importRef.current?.click()}
+                                            >
+                                              <CloudArrowUp size={13} weight="bold" />
+                                              <span>Importer</span>
+                                            </button>
+
+                                            {/* Bouton téléchargement du modèle CSV */}
+                                            <button
+                                              type="button"
+                                              title="Télécharger le modèle CSV à remplir"
+                                              style={{
+                                                display: 'inline-flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                                gap: 4,
+                                                background: 'rgba(16, 185, 129, 0.08)',
+                                                color: '#10b981',
+                                                border: '1px solid rgba(16, 185, 129, 0.28)',
+                                                borderRadius: 8,
+                                                padding: '6px 10px',
+                                                fontSize: 12,
+                                                fontWeight: 600,
+                                                cursor: 'pointer',
+                                                transition: 'all 0.15s ease',
+                                              }}
+                                              onClick={() => {
+                                                const today = new Date().toISOString().slice(0, 10)
+                                                const csvContent = [
+                                                  'date_avancement,avancement_physique,avancement_financier,situation_w,detail_situation,observation',
+                                                  `${today},0,0,En_cours,Travaux en cours de réalisation,Aucune observation particulière`,
+                                                ].join('\n')
+                                                const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' })
+                                                const url = URL.createObjectURL(blob)
+                                                const a = document.createElement('a')
+                                                a.href = url
+                                                a.download = `modele_avancement_${row.id.slice(0, 8)}.csv`
+                                                a.click()
+                                                URL.revokeObjectURL(url)
+                                              }}
+                                            >
+                                              <DownloadSimple size={13} weight="bold" />
+                                              <span>Modèle</span>
+                                            </button>
+                                          </>
+                                        )
+                                      })()}
+
                                       <button
                                         type="button"
                                         style={{
@@ -1511,6 +1652,7 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
           </div>
         </div>
       )}
+
     </div>
   )
 }
