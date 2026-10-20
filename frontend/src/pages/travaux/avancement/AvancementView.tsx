@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import * as XLSX from 'xlsx'
 import {
   ArrowsOut,
   CalendarBlank,
@@ -10,6 +11,7 @@ import {
   DownloadSimple,
   Eye,
   FileText,
+  FileXls,
   MagnifyingGlass,
   NotePencil,
   Paperclip,
@@ -111,6 +113,8 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
     title: string
     value: string
   } | null>(null)
+  const [importMenuOpen, setImportMenuOpen] = useState<Record<string, boolean>>({})
+  const [templateMenuOpen, setTemplateMenuOpen] = useState<Record<string, boolean>>({})
   const [columnWidths, setColumnWidths] = useState<Record<string, number>>({
     index: 52,
     objet: 180,
@@ -245,9 +249,18 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
 
     document.addEventListener('visibilitychange', onVisibilityChange)
 
+    // Close dropdown menus when clicking outside
+    const handleClickOutside = () => {
+      setImportMenuOpen({})
+      setTemplateMenuOpen({})
+    }
+
+    document.addEventListener('click', handleClickOutside)
+
     return () => {
       window.clearInterval(timer)
       document.removeEventListener('visibilitychange', onVisibilityChange)
+      document.removeEventListener('click', handleClickOutside)
       if (typeof window !== 'undefined') {
         window.removeEventListener('marche:created', handler)
         window.removeEventListener('avancement:deleted', handler)
@@ -1212,9 +1225,10 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
                                         )}
                                       </button>
 
-                                      {/* ── Bouton Importer (pré-remplit les champs depuis CSV) ── */}
+                                      {/* ── Boutons Importer et Modèle avec menus déroulants Excel/CSV ── */}
                                       {(() => {
                                         const importRef = { current: null as HTMLInputElement | null }
+
                                         const handleImportCSV = async (file: File) => {
                                           try {
                                             const text = await file.text()
@@ -1253,80 +1267,285 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
                                             alert('Impossible de lire le fichier CSV.')
                                           }
                                         }
+
+                                        const handleImportExcel = async (file: File) => {
+                                          try {
+                                            const data = await file.arrayBuffer()
+                                            const workbook = XLSX.read(data, { type: 'array' })
+                                            const sheetName = workbook.SheetNames[0]
+                                            const worksheet = workbook.Sheets[sheetName]
+                                            const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 }) as any[][]
+                                            if (jsonData.length < 2) return
+                                            const headers = jsonData[0].map((h: any) => String(h).trim())
+                                            const values = jsonData[1].map((v: any) => v !== undefined ? String(v).trim() : '')
+                                            const dataMap: Record<string, string> = {}
+                                            headers.forEach((h, i) => { dataMap[h] = values[i] ?? '' })
+
+                                            if (dataMap['avancement_physique'] !== undefined && dataMap['avancement_physique'] !== '') {
+                                              setDraftProgress((prev) => ({
+                                                ...prev,
+                                                [row.id]: {
+                                                  physique: parseFloat(dataMap['avancement_physique'].replace(',', '.')) || prev[row.id]?.physique || 0,
+                                                  financier: dataMap['avancement_financier'] !== undefined && dataMap['avancement_financier'] !== ''
+                                                    ? parseFloat(dataMap['avancement_financier'].replace(',', '.')) || prev[row.id]?.financier || 0
+                                                    : prev[row.id]?.financier ?? 0,
+                                                },
+                                              }))
+                                            }
+                                            if (dataMap['date_avancement']) {
+                                              const raw = dataMap['date_avancement']
+                                              let normalized = raw
+                                              const m = raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/)
+                                              if (m) normalized = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`
+                                              setDraftDate((prev) => ({ ...prev, [row.id]: normalized }))
+                                            }
+                                            if (dataMap['detail_situation']) {
+                                              setDraftDetailSituation((prev) => ({ ...prev, [row.id]: dataMap['detail_situation'] }))
+                                            }
+                                            if (dataMap['observation']) {
+                                              setDraftObservation((prev) => ({ ...prev, [row.id]: dataMap['observation'] }))
+                                            }
+                                          } catch {
+                                            alert('Impossible de lire le fichier Excel.')
+                                          }
+                                        }
+
+                                        const downloadCSVTemplate = () => {
+                                          const today = new Date().toISOString().slice(0, 10)
+                                          const csvContent = [
+                                            'date_avancement,avancement_physique,avancement_financier,situation_w,detail_situation,observation',
+                                            `${today},0,0,En_cours,Travaux en cours de réalisation,Aucune observation particulière`,
+                                          ].join('\n')
+                                          const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' })
+                                          const url = URL.createObjectURL(blob)
+                                          const a = document.createElement('a')
+                                          a.href = url
+                                          a.download = `modele_avancement_${row.id.slice(0, 8)}.csv`
+                                          a.click()
+                                          URL.revokeObjectURL(url)
+                                        }
+
+                                        const downloadExcelTemplate = () => {
+                                          const today = new Date().toISOString().slice(0, 10)
+                                          const headers = ['date_avancement', 'avancement_physique', 'avancement_financier', 'situation_w', 'detail_situation', 'observation']
+                                          const example = [today, 0, 0, 'En_cours', 'Travaux en cours de réalisation', 'Aucune observation particulière']
+                                          const worksheet = XLSX.utils.aoa_to_sheet([headers, example])
+                                          const workbook = XLSX.utils.book_new()
+                                          XLSX.utils.book_append_sheet(workbook, worksheet, 'Avancement')
+                                          XLSX.writeFile(workbook, `modele_avancement_${row.id.slice(0, 8)}.xlsx`)
+                                        }
+
                                         return (
                                           <>
                                             <input
                                               type="file"
-                                              accept=".csv"
+                                              accept=".csv,.xlsx,.xls"
                                               style={{ display: 'none' }}
                                               ref={(el) => { importRef.current = el }}
                                               onChange={(e) => {
                                                 const f = e.target.files?.[0]
-                                                if (f) void handleImportCSV(f)
+                                                if (f) {
+                                                  if (f.name.endsWith('.csv')) {
+                                                    void handleImportCSV(f)
+                                                  } else {
+                                                    void handleImportExcel(f)
+                                                  }
+                                                }
                                                 e.target.value = ''
                                               }}
                                             />
-                                            <button
-                                              type="button"
-                                              title="Pré-remplir depuis un fichier CSV"
-                                              style={{
-                                                display: 'inline-flex',
-                                                alignItems: 'center',
-                                                justifyContent: 'center',
-                                                gap: 4,
-                                                background: 'rgba(59, 130, 246, 0.1)',
-                                                color: '#60a5fa',
-                                                border: '1px solid rgba(59, 130, 246, 0.3)',
-                                                borderRadius: 8,
-                                                padding: '6px 10px',
-                                                fontSize: 12,
-                                                fontWeight: 600,
-                                                cursor: 'pointer',
-                                                transition: 'all 0.15s ease',
-                                              }}
-                                              onClick={() => importRef.current?.click()}
-                                            >
-                                              <CloudArrowUp size={13} weight="bold" />
-                                              <span>Importer</span>
-                                            </button>
 
-                                            {/* Bouton téléchargement du modèle CSV */}
-                                            <button
-                                              type="button"
-                                              title="Télécharger le modèle CSV à remplir"
-                                              style={{
-                                                display: 'inline-flex',
-                                                alignItems: 'center',
-                                                justifyContent: 'center',
-                                                gap: 4,
-                                                background: 'rgba(16, 185, 129, 0.08)',
-                                                color: '#10b981',
-                                                border: '1px solid rgba(16, 185, 129, 0.28)',
-                                                borderRadius: 8,
-                                                padding: '6px 10px',
-                                                fontSize: 12,
-                                                fontWeight: 600,
-                                                cursor: 'pointer',
-                                                transition: 'all 0.15s ease',
-                                              }}
-                                              onClick={() => {
-                                                const today = new Date().toISOString().slice(0, 10)
-                                                const csvContent = [
-                                                  'date_avancement,avancement_physique,avancement_financier,situation_w,detail_situation,observation',
-                                                  `${today},0,0,En_cours,Travaux en cours de réalisation,Aucune observation particulière`,
-                                                ].join('\n')
-                                                const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' })
-                                                const url = URL.createObjectURL(blob)
-                                                const a = document.createElement('a')
-                                                a.href = url
-                                                a.download = `modele_avancement_${row.id.slice(0, 8)}.csv`
-                                                a.click()
-                                                URL.revokeObjectURL(url)
-                                              }}
-                                            >
-                                              <DownloadSimple size={13} weight="bold" />
-                                              <span>Modèle</span>
-                                            </button>
+                                            {/* Bouton Importer avec menu */}
+                                            <div style={{ position: 'relative', display: 'inline-block' }}>
+                                              <button
+                                                type="button"
+                                                title="Pré-remplir depuis un fichier"
+                                                style={{
+                                                  display: 'inline-flex',
+                                                  alignItems: 'center',
+                                                  justifyContent: 'center',
+                                                  gap: 4,
+                                                  background: 'rgba(59, 130, 246, 0.1)',
+                                                  color: '#60a5fa',
+                                                  border: '1px solid rgba(59, 130, 246, 0.3)',
+                                                  borderRadius: 8,
+                                                  padding: '6px 10px',
+                                                  fontSize: 12,
+                                                  fontWeight: 600,
+                                                  cursor: 'pointer',
+                                                  transition: 'all 0.15s ease',
+                                                }}
+                                                onClick={() => setImportMenuOpen((prev) => ({ ...prev, [row.id]: !prev[row.id] }))}
+                                              >
+                                                <CloudArrowUp size={13} weight="bold" />
+                                                <span>Importer</span>
+                                              </button>
+
+                                              {importMenuOpen[row.id] && (
+                                                <div
+                                                  style={{
+                                                    position: 'absolute',
+                                                    top: '100%',
+                                                    left: 0,
+                                                    marginTop: 4,
+                                                    background: 'var(--panel)',
+                                                    border: '1px solid var(--border)',
+                                                    borderRadius: 8,
+                                                    boxShadow: 'var(--shadow-md)',
+                                                    zIndex: 100,
+                                                    minWidth: 120,
+                                                  }}
+                                                  onClick={(e) => e.stopPropagation()}
+                                                >
+                                                  <button
+                                                    type="button"
+                                                    style={{
+                                                      display: 'flex',
+                                                      alignItems: 'center',
+                                                      gap: 8,
+                                                      width: '100%',
+                                                      padding: '8px 12px',
+                                                      background: 'none',
+                                                      border: 'none',
+                                                      borderRadius: 0,
+                                                      color: 'var(--text)',
+                                                      fontSize: 12,
+                                                      fontWeight: 600,
+                                                      cursor: 'pointer',
+                                                      textAlign: 'left',
+                                                    }}
+                                                    onClick={() => {
+                                                      setImportMenuOpen((prev) => ({ ...prev, [row.id]: false }))
+                                                      importRef.current?.click()
+                                                    }}
+                                                  >
+                                                    <FileText size={14} />
+                                                    <span>CSV</span>
+                                                  </button>
+                                                  <button
+                                                    type="button"
+                                                    style={{
+                                                      display: 'flex',
+                                                      alignItems: 'center',
+                                                      gap: 8,
+                                                      width: '100%',
+                                                      padding: '8px 12px',
+                                                      background: 'none',
+                                                      border: 'none',
+                                                      borderRadius: 0,
+                                                      color: 'var(--text)',
+                                                      fontSize: 12,
+                                                      fontWeight: 600,
+                                                      cursor: 'pointer',
+                                                      textAlign: 'left',
+                                                    }}
+                                                    onClick={() => {
+                                                      setImportMenuOpen((prev) => ({ ...prev, [row.id]: false }))
+                                                      importRef.current?.click()
+                                                    }}
+                                                  >
+                                                    <FileXls size={14} />
+                                                    <span>Excel</span>
+                                                  </button>
+                                                </div>
+                                              )}
+                                            </div>
+
+                                            {/* Bouton Modèle avec menu */}
+                                            <div style={{ position: 'relative', display: 'inline-block' }}>
+                                              <button
+                                                type="button"
+                                                title="Télécharger le modèle à remplir"
+                                                style={{
+                                                  display: 'inline-flex',
+                                                  alignItems: 'center',
+                                                  justifyContent: 'center',
+                                                  gap: 4,
+                                                  background: 'rgba(16, 185, 129, 0.08)',
+                                                  color: '#10b981',
+                                                  border: '1px solid rgba(16, 185, 129, 0.28)',
+                                                  borderRadius: 8,
+                                                  padding: '6px 10px',
+                                                  fontSize: 12,
+                                                  fontWeight: 600,
+                                                  cursor: 'pointer',
+                                                  transition: 'all 0.15s ease',
+                                                }}
+                                                onClick={() => setTemplateMenuOpen((prev) => ({ ...prev, [row.id]: !prev[row.id] }))}
+                                              >
+                                                <DownloadSimple size={13} weight="bold" />
+                                                <span>Modèle</span>
+                                              </button>
+
+                                              {templateMenuOpen[row.id] && (
+                                                <div
+                                                  style={{
+                                                    position: 'absolute',
+                                                    top: '100%',
+                                                    left: 0,
+                                                    marginTop: 4,
+                                                    background: 'var(--panel)',
+                                                    border: '1px solid var(--border)',
+                                                    borderRadius: 8,
+                                                    boxShadow: 'var(--shadow-md)',
+                                                    zIndex: 100,
+                                                    minWidth: 120,
+                                                  }}
+                                                  onClick={(e) => e.stopPropagation()}
+                                                >
+                                                  <button
+                                                    type="button"
+                                                    style={{
+                                                      display: 'flex',
+                                                      alignItems: 'center',
+                                                      gap: 8,
+                                                      width: '100%',
+                                                      padding: '8px 12px',
+                                                      background: 'none',
+                                                      border: 'none',
+                                                      borderRadius: 0,
+                                                      color: 'var(--text)',
+                                                      fontSize: 12,
+                                                      fontWeight: 600,
+                                                      cursor: 'pointer',
+                                                      textAlign: 'left',
+                                                    }}
+                                                    onClick={() => {
+                                                      setTemplateMenuOpen((prev) => ({ ...prev, [row.id]: false }))
+                                                      downloadCSVTemplate()
+                                                    }}
+                                                  >
+                                                    <FileText size={14} />
+                                                    <span>CSV</span>
+                                                  </button>
+                                                  <button
+                                                    type="button"
+                                                    style={{
+                                                      display: 'flex',
+                                                      alignItems: 'center',
+                                                      gap: 8,
+                                                      width: '100%',
+                                                      padding: '8px 12px',
+                                                      background: 'none',
+                                                      border: 'none',
+                                                      borderRadius: 0,
+                                                      color: 'var(--text)',
+                                                      fontSize: 12,
+                                                      fontWeight: 600,
+                                                      cursor: 'pointer',
+                                                      textAlign: 'left',
+                                                    }}
+                                                    onClick={() => {
+                                                      setTemplateMenuOpen((prev) => ({ ...prev, [row.id]: false }))
+                                                      downloadExcelTemplate()
+                                                    }}
+                                                  >
+                                                    <FileXls size={14} />
+                                                    <span>Excel</span>
+                                                  </button>
+                                                </div>
+                                              )}
+                                            </div>
                                           </>
                                         )
                                       })()}

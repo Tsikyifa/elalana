@@ -31,10 +31,16 @@ from apitp.views import (
     VerifyPasswordResetCodeView,
     ConfirmPasswordResetView,
 )
+from travaux.views import ArchiveViewSet
+from rest_framework.routers import DefaultRouter
 
 from dj_rest_auth.views import LoginView
 from dj_rest_auth.registration.views import RegisterView
 from rest_framework_simplejwt.views import TokenRefreshView
+
+# Router pour les archives
+archive_router = DefaultRouter()
+archive_router.register(r'archives', ArchiveViewSet, basename='archive')
 
 def redirect_to_admin(request) : 
     return HttpResponseRedirect('/admin/')
@@ -53,6 +59,7 @@ urlpatterns = [
     #########
     path("admin/", admin.site.urls),
     path("api/",include('apitp.urls')),
+    path("api/", include(archive_router.urls)),
 
     path("travaux/",include('travaux.urls')),
      # 🔥 AJOUT IMPORTANT

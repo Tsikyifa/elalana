@@ -13,9 +13,10 @@ type LayoutProps = {
   canManageUsers?: boolean
   userRoles?: string[]
   userDisplayName?: string
+  isSuperuser?: boolean
 }
 
-export function Layout({ children, activePage, onPageChange, onLogout, canManageUsers = false, userRoles = [], userDisplayName }: LayoutProps) {
+export function Layout({ children, activePage, onPageChange, onLogout, canManageUsers = false, userRoles = [], userDisplayName, isSuperuser = false }: LayoutProps) {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
   const isMobile = useMediaQuery(MOBILE_QUERY)
 
@@ -47,6 +48,7 @@ export function Layout({ children, activePage, onPageChange, onLogout, canManage
         canManageUsers={canManageUsers}
         userRoles={userRoles}
         userDisplayName={userDisplayName}
+        isSuperuser={isSuperuser}
       />
       <div className="layout-content">
         <Header
@@ -54,6 +56,8 @@ export function Layout({ children, activePage, onPageChange, onLogout, canManage
           onLogout={onLogout}
           mobileSidebarOpen={mobileSidebarOpen}
           onToggleMobileSidebar={() => setMobileSidebarOpen((s) => !s)}
+          isAdmin={userRoles.includes('admin')}
+          isSuperuser={isSuperuser}
         />
         <main>{children}</main>
       </div>

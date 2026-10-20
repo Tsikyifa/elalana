@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import * as XLSX from 'xlsx'
+import jsPDF from 'jspdf'
+import autoTable from 'jspdf-autotable'
 import type { AppPage } from '../../App'
-import { Bell, SignOut, List, Check, X } from '@phosphor-icons/react'
+import { Bell, SignOut, List, Check, X, DownloadSimple, FileXls, FilePdf } from '@phosphor-icons/react'
 import {
   fetchNotifications,
   fetchUnreadNotificationsCount,
@@ -10,6 +13,8 @@ import {
   clearAllNotifications,
   type NotificationItem,
 } from '../../api/notifications.api'
+import { fetchMarches, fetchBacs, fetchConventionProgramme } from '../../api/travaux.api'
+import { fetchUserManagement } from '../../api/users.api'
 import { ProfileMenu } from './ProfileMenu'
 import { buildHash } from '../../routes/hashRoute'
 
@@ -31,12 +36,23 @@ type HeaderProps = {
   onLogout?: () => void
   mobileSidebarOpen?: boolean
   onToggleMobileSidebar?: () => void
+  isAdmin?: boolean
+  isSuperuser?: boolean
 }
 
-export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobileSidebar }: HeaderProps) {
+export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobileSidebar, isAdmin = false, isSuperuser = false }: HeaderProps) {
   const [notifications, setNotifications] = useState<NotificationItem[]>([])
   const [unreadCount, setUnreadCount] = useState(0)
   const [isOpen, setIsOpen] = useState(false)
+  const [exportMenuOpen, setExportMenuOpen] = useState(false)
+  const [exportFormat, setExportFormat] = useState<'excel' | 'pdf' | null>(null)
+  const [selectedExports, setSelectedExports] = useState({
+    marches: false,
+    bacs: false,
+    conventions: false,
+    utilisateurs: false,
+  })
+  const [isExporting, setIsExporting] = useState(false)
 
   const seenNotificationIdsRef = useRef<Set<number>>(new Set())
   const isInitialLoadRef = useRef(true)
@@ -92,10 +108,19 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
 
     document.addEventListener('visibilitychange', onVisibilityChange)
 
+    // Close dropdown menus when clicking outside
+    const handleClickOutside = () => {
+      setExportMenuOpen(false)
+      setIsOpen(false)
+    }
+
+    document.addEventListener('click', handleClickOutside)
+
     return () => {
       cancelled = true
       window.clearInterval(timer)
       document.removeEventListener('visibilitychange', onVisibilityChange)
+      document.removeEventListener('click', handleClickOutside)
     }
   }, [])
 
@@ -163,6 +188,193 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
     setIsOpen(false)
   }
 
+  const handleExport = async () => {
+    if (!exportFormat) return
+
+    const hasSelection = Object.values(selectedExports).some(Boolean)
+    if (!hasSelection) {
+      alert('Veuillez sélectionner au moins une donnée à exporter.')
+      return
+    }
+
+    setIsExporting(true)
+    try {
+      const data: any = {}
+
+      if (selectedExports.marches) {
+        const marches = await fetchMarches()
+        data.marches = marches.map((m: any) => {
+          const delai = m.delai_nombre && m.delai_unit ? `${m.delai_nombre} ${m.delai_unit}` : ''
+          const troncons = m.segments_pk && m.segments_pk.length > 0
+            ? m.segments_pk.map((s: any) => `${s.pk_debut} au ${s.pk_fin}`).join(', ')
+            : ''
+          return {
+            'N° Marché': m.num_marche || '',
+            'Description': m.description || m.resume || '',
+            'Axe': m.axe_detail?.designation || m.axe || '',
+            'Longueur': m.axe_detail?.longueur_total || m.longueur_totale || '',
+            'Région': m.region || '',
+            'Titulaire': m.titulaire || '',
+            'Chef de projet': m.axe_detail?.attache_suivi_display || '',
+            'Financement': m.financement_display || m.financement || '',
+            'Tiers / Maître d\'œuvre': m.tiers || '',
+            'Marché anticipé': m.est_anticipe ? 'Oui' : 'Non',
+            'Étape actuelle': m.etape_actuelle_display || '',
+            'Responsable': m.responsable || '',
+            'Date OS': m.os_com || '',
+            'Délai contractuel': delai,
+            'Montant total': m.montant || '',
+            'Détails financement': m.detail_financement || '',
+            'Tronçons': troncons,
+          }
+        })
+      }
+
+      if (selectedExports.bacs) {
+        const bacs = await fetchBacs()
+        data.bacs = bacs.map((b: any) => ({
+          'ID': b.id || '',
+          'Axe': b.axe_detail?.designation || b.axe || '',
+          'Région': b.region_display || b.region || '',
+          'Localité': b.localite || '',
+          'PK Bac': b.pk_bac || '',
+          'Rivière': b.riviere || '',
+          'Propulsion': b.propulsion || '',
+          'Portance': b.portance || '',
+          'Capacité': b.nbr_capacite || '',
+          'Longueur travers': b.longueur_travers || '',
+          'Constructeur': b.constructeur || '',
+          'Gestionnaire': b.gestionnaire || '',
+          'Chef bac': b.chef_bac || '',
+          'État bac': b.etat_bac_display || b.etat_bac || '',
+          'Détail état': b.detail_etat_bac || '',
+          'Observation': b.observation || '',
+          'Année entretien': b.annee_entretien || '',
+          'Année acquisition': b.annee_acquisition || '',
+          'Besoin entretien': b.besoin_entretien_bac || '',
+          'État financement': b.etat_financement_display || '',
+          'Année exercice': b.annee_exercice || '',
+          'Projet en cours': b.projet_en_cours || '',
+          'Projet en perspective': b.projet_en_perspective || '',
+        }))
+      }
+
+      if (selectedExports.conventions) {
+        const conventions = await fetchConventionProgramme()
+        data.conventions = conventions.map((c: any) => ({
+          'ID': c.id || '',
+          'Axe': c.axe_detail?.designation || c.axe || '',
+          'Section': c.section || '',
+          'Région': c.region_display || c.region || '',
+          'Année': c.annee || '',
+          'PK Début': c.pk_debut || '',
+          'Localité début': c.localite_deb || '',
+          'PK Fin': c.pk_fin || '',
+          'Localité fin': c.localite_fin || '',
+          'Longueur': c.longueur || '',
+          'Longueur traitée': c.longueur_traite || '',
+          'Nature surface': c.nature_surface_display || c.nature_surface || '',
+          'Montant minima': c.montant_minima || '',
+          'Montant souhaité': c.montant_souhaite || '',
+        }))
+      }
+
+      if (selectedExports.utilisateurs) {
+        const usersData = await fetchUserManagement()
+        data.utilisateurs = usersData.users.map((u: any) => ({
+          'ID': u.id || '',
+          'Nom d\'utilisateur': u.username || '',
+          'Email': u.email || '',
+          'Téléphone': u.phone_number || '',
+          'Prénom': u.first_name || '',
+          'Nom': u.last_name || '',
+          'Actif': u.is_active ? 'Oui' : 'Non',
+          'Staff': u.is_staff ? 'Oui' : 'Non',
+          'Superadmin': u.is_superuser ? 'Oui' : 'Non',
+          'Rôles': u.roles ? u.roles.join(', ') : '',
+        }))
+      }
+
+      const timestamp = new Date().toISOString().slice(0, 10)
+
+      if (exportFormat === 'excel') {
+        const workbook = XLSX.utils.book_new()
+
+        Object.entries(data).forEach(([key, items]) => {
+          if (Array.isArray(items) && items.length > 0) {
+            const worksheet = XLSX.utils.json_to_sheet(items)
+            XLSX.utils.book_append_sheet(workbook, worksheet, key.charAt(0).toUpperCase() + key.slice(1))
+          }
+        })
+
+        XLSX.writeFile(workbook, `export_donnees_${timestamp}.xlsx`)
+      } else if (exportFormat === 'pdf') {
+        const doc = new jsPDF('l') // Mode paysage pour plus de largeur
+
+        // Titres spécifiques pour chaque type de données
+        const titles: Record<string, string> = {
+          marches: 'Données de marché',
+          bacs: 'Données des bacs de traversée',
+          conventions: 'Données des conventions programme',
+          utilisateurs: 'Données des utilisateurs',
+        }
+
+        let startY = 25
+
+        Object.entries(data).forEach(([key, items]) => {
+          if (Array.isArray(items) && items.length > 0) {
+            // Titre de section centré
+            doc.setFontSize(16)
+            doc.setFont('helvetica', 'bold')
+            doc.setTextColor(31, 41, 55) // Couleur primaire du projet (#1f2937)
+            const title = titles[key] || key.charAt(0).toUpperCase() + key.slice(1)
+            const titleWidth = doc.getTextWidth(title)
+            const pageWidth = doc.internal.pageSize.getWidth()
+            const xPosition = (pageWidth - titleWidth) / 2
+            doc.text(title, xPosition, startY)
+            startY += 10
+
+            const headers = Object.keys(items[0])
+            const rows = items.map((item: any) => Object.values(item))
+
+            autoTable(doc, {
+              startY: startY,
+              head: [headers],
+              body: rows,
+              theme: 'grid',
+              styles: {
+                fontSize: 6,
+                cellPadding: 2,
+                lineWidth: 0.1,
+                lineColor: [200, 200, 200],
+              },
+              headStyles: {
+                fillColor: [31, 41, 55], // Couleur primaire du projet (#1f2937)
+                fontSize: 7,
+                fontStyle: 'bold',
+                textColor: [255, 255, 255], // Texte blanc
+              },
+            })
+
+            // Mettre à jour startY en ajoutant une estimation basée sur le nombre de lignes
+            startY += Math.max(items.length * 8 + 20, 40)
+          }
+        })
+
+        doc.save(`export_donnees_${timestamp}.pdf`)
+      }
+
+      setExportMenuOpen(false)
+      setExportFormat(null)
+      setSelectedExports({ marches: false, bacs: false, conventions: false, utilisateurs: false })
+    } catch (error) {
+      console.error('Export error:', error)
+      alert('Erreur lors de l\'export des données.')
+    } finally {
+      setIsExporting(false)
+    }
+  }
+
   return (
     <header className="app-header sticky-top">
       <button
@@ -181,12 +393,180 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
       </div>
 
       <div className="app-header__right d-flex align-items-center gap-3" style={{ position: 'relative' }}>
+        {/* Bouton Export - Admin seulement */}
+        {(isAdmin || isSuperuser) && (
+          <div style={{ position: 'relative' }}>
+            <button
+              type="button"
+              className="app-header__notify"
+              aria-label="Exporter les données"
+              onClick={(e) => {
+                e.stopPropagation()
+                setExportMenuOpen(!exportMenuOpen)
+              }}
+              title="Exporter les données"
+            >
+              <DownloadSimple size={18} />
+            </button>
+
+          {exportMenuOpen && (
+            <div
+              className="notification-panel"
+              style={{ width: 320, right: 0, left: 'auto', zIndex: 2000 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="notification-panel__header">
+                <strong>Exporter les données</strong>
+                <button
+                  type="button"
+                  className="notification-panel__clear-all"
+                  onClick={() => setExportMenuOpen(false)}
+                  title="Fermer"
+                >
+                  <X size={12} weight="bold" />
+                </button>
+              </div>
+
+              <div style={{ padding: '12px 16px' }}>
+                {/* Sélection des données */}
+                <div style={{ marginBottom: 12 }}>
+                  <label style={{ fontSize: 12, fontWeight: 600, color: 'var(--text)', marginBottom: 8, display: 'block' }}>
+                    Données à exporter :
+                  </label>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, cursor: 'pointer' }}>
+                      <input
+                        type="checkbox"
+                        checked={selectedExports.marches}
+                        onChange={(e) => setSelectedExports((prev) => ({ ...prev, marches: e.target.checked }))}
+                      />
+                      <span>Marchés</span>
+                    </label>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, cursor: 'pointer' }}>
+                      <input
+                        type="checkbox"
+                        checked={selectedExports.bacs}
+                        onChange={(e) => setSelectedExports((prev) => ({ ...prev, bacs: e.target.checked }))}
+                      />
+                      <span>Bacs de traversée</span>
+                    </label>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, cursor: 'pointer' }}>
+                      <input
+                        type="checkbox"
+                        checked={selectedExports.conventions}
+                        onChange={(e) => setSelectedExports((prev) => ({ ...prev, conventions: e.target.checked }))}
+                      />
+                      <span>Conventions</span>
+                    </label>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, cursor: 'pointer' }}>
+                      <input
+                        type="checkbox"
+                        checked={selectedExports.utilisateurs}
+                        onChange={(e) => setSelectedExports((prev) => ({ ...prev, utilisateurs: e.target.checked }))}
+                      />
+                      <span>Utilisateurs</span>
+                    </label>
+                  </div>
+                </div>
+
+                {/* Format d'export */}
+                <div style={{ marginBottom: 12 }}>
+                  <label style={{ fontSize: 12, fontWeight: 600, color: 'var(--text)', marginBottom: 8, display: 'block' }}>
+                    Format d'export :
+                  </label>
+                  <div style={{ display: 'flex', gap: 8 }}>
+                    <button
+                      type="button"
+                      onClick={() => setExportFormat('excel')}
+                      style={{
+                        flex: 1,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: 6,
+                        padding: '8px 12px',
+                        background: exportFormat === 'excel' ? 'rgba(59, 130, 246, 0.15)' : 'rgba(255,255,255,0.05)',
+                        border: `1px solid ${exportFormat === 'excel' ? 'rgba(59, 130, 246, 0.4)' : 'var(--border)'}`,
+                        borderRadius: 8,
+                        color: exportFormat === 'excel' ? '#60a5fa' : 'var(--text)',
+                        fontSize: 12,
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      <FileXls size={16} />
+                      <span>Excel</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setExportFormat('pdf')}
+                      style={{
+                        flex: 1,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: 6,
+                        padding: '8px 12px',
+                        background: exportFormat === 'pdf' ? 'rgba(59, 130, 246, 0.15)' : 'rgba(255,255,255,0.05)',
+                        border: `1px solid ${exportFormat === 'pdf' ? 'rgba(59, 130, 246, 0.4)' : 'var(--border)'}`,
+                        borderRadius: 8,
+                        color: exportFormat === 'pdf' ? '#60a5fa' : 'var(--text)',
+                        fontSize: 12,
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      <FilePdf size={16} />
+                      <span>PDF</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Bouton d'export */}
+                <button
+                  type="button"
+                  onClick={handleExport}
+                  disabled={!exportFormat || isExporting}
+                  style={{
+                    width: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 8,
+                    padding: '10px 16px',
+                    background: !exportFormat || isExporting ? 'var(--border)' : 'var(--primary)',
+                    border: 'none',
+                    borderRadius: 8,
+                    color: '#fff',
+                    fontSize: 12,
+                    fontWeight: 700,
+                    cursor: !exportFormat || isExporting ? 'not-allowed' : 'pointer',
+                  }}
+                >
+                  {isExporting ? (
+                    <>
+                      <span>Export en cours...</span>
+                    </>
+                  ) : (
+                    <>
+                      <DownloadSimple size={16} weight="bold" />
+                      <span>Exporter</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          )}
+          </div>
+        )}
+
         <div style={{ position: 'relative' }}>
           <button
             type="button"
             className="app-header__notify"
             aria-label="Notifications"
-            onClick={() => {
+            onClick={(e) => {
+              e.stopPropagation()
               if (window.innerWidth <= 900) {
                 window.location.hash = buildHash({ page: 'notifications', tab: null })
                 return
@@ -201,7 +581,7 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
           )}
 
           {isOpen && (
-            <div className="notification-panel" aria-live="polite">
+            <div className="notification-panel" aria-live="polite" onClick={(e) => e.stopPropagation()}>
               <div className="notification-panel__header">
                 <strong>Notifications</strong>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>

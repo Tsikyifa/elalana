@@ -4,8 +4,8 @@ from rest_framework.response import Response
 from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
 
-from .models import Marche, PKMarche, Localisation, Avancement, Axe, OS, Annuaire, Bac, ConventionProgramme, TravauxGlisse
-from .serializers import MarcheListSerializer
+from .models import Marche, PKMarche, Localisation, Avancement, Axe, OS, Annuaire, Bac, ConventionProgramme, TravauxGlisse, Archive
+from .serializers import MarcheListSerializer, ArchiveSerializer
 from .filters import MarcheReportingFilter
 from .mixins import ChefAxeRequiredMixin, ChefMarcheRequiredMixin, SuiviPermissionMixin, AdminOrChefAxeMixin, filter_queryset_for_user
 from .forms import MarcheForm, PKMarcheFormSet, AvancementForm, MediaFormSet,AxeForm, PKDistrictFormSet, OSForm,PKDistrict, BacForm, CPForm, TravauxGlisseFormSet
@@ -15,9 +15,10 @@ from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Prefetch, Q, Count, Sum, Avg
 from django.http import HttpResponse, FileResponse, HttpResponseRedirect
-from django.views.generic import UpdateView, CreateView, DetailView, DeleteView, ListView, TemplateView
+from django.views.generic import UpdateView, CreateView, DetailView, DeleteView, ListView, TemplateView, View
 from django.urls import reverse_lazy
 from django.db import transaction
+from django.contrib import messages
 
 from openpyxl import Workbook
 from openpyxl.utils import get_column_letter
@@ -1319,4 +1320,52 @@ def export_suivi_marches_excel(request):
     wb.save(response)
 
 
-    return response
+# ===============================
+# API ViewSets pour les Archives
+# ===============================
+
+from rest_framework import viewsets, status
+from rest_framework.decorators import action
+from rest_framework.response import Response
+
+
+class ArchiveViewSet(viewsets.ModelViewSet):
+    """
+    ViewSet API pour les archives
+    """
+    queryset = Archive.objects.all()
+    serializer_class = ArchiveSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        model_filter = self.request.query_params.get('model')
+        if model_filter:
+            queryset = queryset.filter(model_name=model_filter)
+        return queryset
+
+    @action(detail=True, methods=['post'])
+    def restore(self, request, pk=None):
+        """
+        Restaure un objet archivé
+        """
+        archive = self.get_object()
+
+        if archive.restored:
+            return Response(
+                {'error': 'Cet objet a déjà été restauré'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        try:
+            restored_obj = archive.restore(restored_by=request.user)
+            serializer = ArchiveSerializer(archive)
+            return Response({
+                'message': f"L'objet {archive.model_name} a été restauré avec succès",
+                'archive': serializer.data
+            })
+        except Exception as e:
+            return Response(
+                {'error': f"Erreur lors de la restauration: {str(e)}"},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )

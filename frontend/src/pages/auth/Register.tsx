@@ -9,6 +9,7 @@ import {
   IdentificationCard,
   Info,
   Lock,
+  Phone,
   ShieldCheck,
   SpinnerGap,
   User,
@@ -28,6 +29,7 @@ export function Register({ onNavigateLogin }: RegisterProps) {
   const [email, setEmail] = useState('')
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
+  const [phoneNumber, setPhoneNumber] = useState('')
   const [role, setRole] = useState('visiteur')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -55,9 +57,22 @@ export function Register({ onNavigateLogin }: RegisterProps) {
     const trimmedUsername = username.trim()
     const trimmedEmail = email.trim()
     const trimmedPassword = password.trim()
+    const trimmedPhoneNumber = phoneNumber.trim()
 
     if (!trimmedUsername) {
       setError("Veuillez saisir un nom d'utilisateur.")
+      return
+    }
+
+    if (!trimmedPhoneNumber) {
+      setError("Veuillez saisir votre numéro de téléphone.")
+      return
+    }
+
+    // Validation basique du format du numéro (doit commencer par + et avoir 10-15 chiffres)
+    const phoneRegex = /^\+[0-9]{10,15}$/
+    if (!phoneRegex.test(trimmedPhoneNumber)) {
+      setError("Le numéro de téléphone doit être au format international (ex: +26134000000).")
       return
     }
 
@@ -81,6 +96,7 @@ export function Register({ onNavigateLogin }: RegisterProps) {
         email: trimmedEmail || undefined,
         first_name: firstName.trim() || undefined,
         last_name: lastName.trim() || undefined,
+        phone_number: trimmedPhoneNumber,
         role,
         password: trimmedPassword,
       })
@@ -288,6 +304,39 @@ export function Register({ onNavigateLogin }: RegisterProps) {
                         autoComplete="email"
                       />
                     </div>
+                  </div>
+                </div>
+
+                {/* Numéro de téléphone */}
+                <div className="auth-field-wrapper">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                    <label
+                      htmlFor="reg-phone"
+                      style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--muted)' }}
+                    >
+                      Numéro de téléphone <span style={{ color: '#ef4444' }}>*</span>
+                    </label>
+                    <span style={{ fontSize: '0.72rem', color: '#60a5fa', fontWeight: 600 }}>
+                      Pour recevoir les SMS
+                    </span>
+                  </div>
+                  <div className="auth-input-pill" style={{ height: 46 }}>
+                    <span className="auth-input-icon">
+                      <Phone size={17} weight="bold" />
+                    </span>
+                    <input
+                      id="reg-phone"
+                      name="phone_number"
+                      type="tel"
+                      value={phoneNumber}
+                      onChange={(e) => setPhoneNumber(e.target.value)}
+                      placeholder="+26134000000"
+                      autoComplete="tel"
+                      required
+                    />
+                  </div>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--muted)', marginTop: 4 }}>
+                    Format international : +26134000000
                   </div>
                 </div>
 

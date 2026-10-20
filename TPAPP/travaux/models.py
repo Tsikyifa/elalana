@@ -975,4 +975,105 @@ class MessageMarche(models.Model):
     def __str__(self):
         nom = self.auteur.username if self.auteur else 'Utilisateur supprimé'
         return f"{nom} — {self.marche.num_marche or self.marche.pk}"
-    
+
+
+class Archive(models.Model):
+    """
+    Stocke les données archivées avant suppression
+    """
+    MODEL_CHOICES = [
+        ('Marche', 'Marché'),
+        ('Avancement', 'Avancement'),
+        ('OS', 'Ordre de Service'),
+        ('MediaAvancement', 'Média d\'Avancement'),
+        ('Notification', 'Notification'),
+    ]
+
+    model_name = models.CharField(max_length=50, choices=MODEL_CHOICES)
+    model_id = models.CharField(max_length=255)  # Peut être UUID ou int
+    data = models.JSONField()  # Données sérialisées de l'objet
+    archived_at = models.DateTimeField(auto_now_add=True)
+    archived_by = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='archives_created'
+    )
+    reason = models.TextField(blank=True, help_text="Raison de l'archivage")
+    restored = models.BooleanField(default=False, help_text="Si l'objet a été restauré")
+    restored_at = models.DateTimeField(null=True, blank=True)
+    restored_by = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='archives_restored'
+    )
+
+    class Meta:
+        ordering = ['-archived_at']
+        verbose_name = "Archive"
+        verbose_name_plural = "Archives"
+        indexes = [
+            models.Index(fields=['model_name', 'model_id']),
+            models.Index(fields=['archived_at']),
+            models.Index(fields=['restored']),
+        ]
+
+    def __str__(self):
+        return f"{self.model_name} #{self.model_id} (archivé le {self.archived_at.strftime('%d/%m/%Y')})"
+
+    def restore(self, restored_by=None):
+        """
+        Restaure l'objet archivé
+        """
+        from django.utils import timezone
+
+        model_map = {
+            'Marche': Marche,
+            'Avancement': Avancement,
+            'OS': OS,
+            'MediaAvancement': MediaAvancement,
+            'Notification': Notification,
+        }
+
+        model_class = model_map.get(self.model_name)
+        if not model_class:
+            raise ValueError(f"Modèle {self.model_name} introuvable")
+
+        # Préparer les données pour la restauration
+        data = self.data.copy()
+        
+        # Reconstruire les foreign keys
+        for field in model_class._meta.fields:
+            if field.is_relation and field.many_to_one:
+                field_name = field.name
+                if field_name in data:
+                    fk_id = data[field_name]
+                    if fk_id is not None:
+                        try:
+                            # Récupérer l'instance du modèle lié
+                            related_model = field.related_model
+                            if isinstance(fk_id, str):
+                                # Pour les UUID
+                                data[field_name] = related_model.objects.get(pk=fk_id)
+                            else:
+                                # Pour les entiers
+                                data[field_name] = related_model.objects.get(pk=fk_id)
+                        except related_model.DoesNotExist:
+                            # Si l'objet lié n'existe plus, mettre à None
+                            data[field_name] = None
+
+        # Créer une nouvelle instance avec les données archivées
+        obj = model_class(**data)
+        obj.save()
+
+        # Marquer comme restauré
+        self.restored = True
+        self.restored_at = timezone.now()
+        self.restored_by = restored_by
+        self.save()
+
+        return obj
+

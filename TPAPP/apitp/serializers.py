@@ -7,7 +7,8 @@ from .models import (
     EtapeTraitement,
     PieceJointe,
     EtapePromesse,
-    Promesse
+    Promesse,
+    UserProfile
 )
 from travaux.models import (
     Localisation, Axe, Bac, Marche, PKMarche, Avancement, MediaAvancement, OS,
@@ -30,6 +31,42 @@ class IntervenantSerializer(serializers.ModelSerializer):
     class Meta:
         model = Intervenant
         fields = '__all__'
+
+
+class UserProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = UserProfile
+        fields = ['phone_number']
+
+
+class UserSerializer(serializers.ModelSerializer):
+    profile = UserProfileSerializer(read_only=True)
+    phone_number = serializers.CharField(source='profile.phone_number', required=False, allow_blank=True, allow_null=True)
+
+    class Meta:
+        model = get_user_model()
+        fields = ['id', 'username', 'email', 'first_name', 'last_name', 'profile', 'phone_number']
+        read_only_fields = ['id', 'username']
+
+    def update(self, instance, validated_data):
+        profile_data = validated_data.pop('profile', {})
+        phone_number = validated_data.pop('phone_number', None)
+
+        # Update user fields
+        for attr, value in validated_data.items():
+            setattr(instance, attr, value)
+        instance.save()
+
+        # Update or create profile
+        profile = getattr(instance, 'profile', None)
+        if not profile:
+            profile = UserProfile.objects.create(user=instance)
+
+        if phone_number is not None:
+            profile.phone_number = phone_number
+            profile.save()
+
+        return instance
 
 
 class EtapeTraitementSerializer(serializers.ModelSerializer):

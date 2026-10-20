@@ -9,6 +9,7 @@ export type UserAccount = {
   id: number
   username: string
   email?: string
+  phone_number?: string
   first_name?: string
   last_name?: string
   is_active: boolean
@@ -27,6 +28,7 @@ export type CurrentUserResponse = {
     id: number
     username: string
     email?: string
+    phone_number?: string
     first_name?: string
     last_name: string
     is_staff: boolean
@@ -49,6 +51,7 @@ export function fetchUserManagement(signal?: AbortSignal) {
 export function createUserManagement(payload: {
   username: string
   email?: string
+  phone_number?: string
   password: string
   first_name?: string
   last_name?: string

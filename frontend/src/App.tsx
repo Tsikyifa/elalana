@@ -319,11 +319,13 @@ function App() {
               .join(' ') || currentUser.username
           : 'Utilisateur'
       }
+      isSuperuser={currentUser?.is_superuser ?? false}
     >
       <AppRoutes
         route={route}
         onNavigate={navigate}
         userRoles={currentUser?.roles ?? []}
+        isSuperuser={currentUser?.is_superuser ?? false}
       />
     </Layout>
   )

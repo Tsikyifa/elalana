@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import type { AppPage } from '../../App'
-import { AnchorSimple, BookOpen, Briefcase, ChartBar, House, MapTrifold, UsersThree } from '@phosphor-icons/react'
+import { AnchorSimple, Archive as ArchiveIcon, BookOpen, Briefcase, ChartBar, House, MapTrifold, UsersThree } from '@phosphor-icons/react'
 import { PanelLeft } from 'lucide-react'
 import { MOBILE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery'
 import { ProfileMenu } from './ProfileMenu'
@@ -20,6 +20,12 @@ const userItem: { key: AppPage; label: string; icon: typeof House } = {
   icon: UsersThree,
 }
 
+const adminItem: { key: AppPage; label: string; icon: typeof House } = {
+  key: 'archives',
+  label: 'Archives',
+  icon: ArchiveIcon,
+}
+
 const shortcuts: Array<{ key: AppPage; label: string }> = [
   { key: 'travaux', label: 'Suivi' },
   { key: 'bac', label: 'Bacs' },
@@ -34,11 +40,12 @@ type SidebarProps = {
   canManageUsers?: boolean
   userRoles?: string[]
   userDisplayName?: string
+  isSuperuser?: boolean
 }
 
-function getVisibleMenuItems(userRoles: string[] = [], canManageUsers: boolean) {
+function getVisibleMenuItems(userRoles: string[] = [], canManageUsers: boolean, isSuperuser: boolean = false) {
   const isProjectManager = userRoles.includes('chef_de_projet')
-  const isAdmin = userRoles.includes('admin') || userRoles.includes('superadmin')
+  const isAdmin = userRoles.includes('admin') || userRoles.includes('superadmin') || isSuperuser
 
   if (isProjectManager && !isAdmin) {
     return [
@@ -49,7 +56,8 @@ function getVisibleMenuItems(userRoles: string[] = [], canManageUsers: boolean) 
   }
 
   const baseItems = canManageUsers ? [...itemsBase, userItem] : itemsBase
-  return baseItems
+  const adminItems = isAdmin ? [adminItem] : []
+  return [...baseItems, ...adminItems]
 }
 
 function getRoleLabel(userRoles: string[] = []) {
@@ -65,12 +73,12 @@ function getRoleLabel(userRoles: string[] = []) {
   return matchingRole ? roleMap[matchingRole] : 'Utilisateur'
 }
 
-export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, canManageUsers = false, userRoles = [], userDisplayName }: SidebarProps) {
+export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, canManageUsers = false, userRoles = [], userDisplayName, isSuperuser = false }: SidebarProps) {
   const [collapsed, setCollapsed] = useState(false)
   const isMobile = useMediaQuery(MOBILE_QUERY)
   const isMobileOpen = Boolean(mobileOpen)
   const [brandHovered, setBrandHovered] = useState(false)
-  const items = getVisibleMenuItems(userRoles, canManageUsers)
+  const items = getVisibleMenuItems(userRoles, canManageUsers, isSuperuser)
   const profileRoleLabel = getRoleLabel(userRoles)
   const profileName = userDisplayName?.trim() || 'Utilisateur'
   const profileInitials = profileName

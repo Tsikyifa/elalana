@@ -1,23 +1,23 @@
-from django.urls import path
+from django.urls import path, include
 from .views import (
     # Authentification & Stats
-    CustomAuthToken, 
+    CustomAuthToken,
     StatistiqueDecisionnelleView,
-    
+
     # Rapports & Travaux
-    TravauxGlisseReportingView, 
+    TravauxGlisseReportingView,
     OSCreateView,
-    
+
     # Gestion des Bacs
-    BacListView, 
-    BacCreateView, 
-    BacUpdateView, 
+    BacListView,
+    BacCreateView,
+    BacUpdateView,
     BacDeleteView,
-    
+
     # Convention Programme (CP)
-    CPListView, 
-    CPCreateView, 
-    CPUpdateView, 
+    CPListView,
+    CPCreateView,
+    CPUpdateView,
     CPDeleteView
 )
 from . import views

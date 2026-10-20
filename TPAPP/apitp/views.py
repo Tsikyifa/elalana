@@ -121,7 +121,7 @@ def create_notification_for_user(user, *, notification_type, title, message, rel
     if user is None or not getattr(user, 'is_authenticated', False):
         return None
 
-    return Notification.objects.create(
+    notification = Notification.objects.create(
         user=user,
         type=notification_type,
         title=title,
@@ -129,6 +129,31 @@ def create_notification_for_user(user, *, notification_type, title, message, rel
         related_model=related_model,
         related_id=str(related_id) if related_id is not None else None,
     )
+
+    # Envoyer un SMS pour les notifications importantes si l'utilisateur a un numéro
+    try:
+        from apitp.brevo_sms import send_sms
+        from apitp.models import UserProfile
+
+        # Notifications importantes qui méritent un SMS
+        important_notifications = [
+            'marche_assigne',
+            'nouvelle_inscription',
+            'avancement_nouveau',
+            'message_nouveau',
+        ]
+
+        if notification_type in important_notifications:
+            profile = getattr(user, 'profile', None)
+            if profile and profile.phone_number:
+                # Raccourcir le message pour SMS (max 160 caractères)
+                sms_message = f"[e-Lalana] {title}: {message[:100]}"
+                send_sms(profile.phone_number, sms_message)
+    except Exception as e:
+        logger.warning(f"Échec de l'envoi de SMS de notification: {e}")
+        # Ne pas bloquer si le SMS échoue
+
+    return notification
 
 
 def get_market_notification_recipients(marche, source_user=None):
@@ -394,10 +419,20 @@ class RegisterUserView(APIView):
         email = str(request.data.get('email') or '').strip()
         first_name = str(request.data.get('first_name') or '').strip()
         last_name = str(request.data.get('last_name') or '').strip()
+        phone_number = str(request.data.get('phone_number') or '').strip()
         requested_role = str(request.data.get('role') or 'visiteur').strip()
 
         if not username:
             return Response({'detail': "Le nom d'utilisateur est obligatoire."}, status=400)
+
+        if not phone_number:
+            return Response({'detail': "Le numéro de téléphone est obligatoire."}, status=400)
+
+        # Validation du format du numéro de téléphone
+        import re
+        phone_regex = r'^\+[0-9]{10,15}$'
+        if not re.match(phone_regex, phone_number):
+            return Response({'detail': "Le numéro de téléphone doit être au format international (ex: +26134000000)."}, status=400)
 
         if not password or len(password) < 4:
             return Response({'detail': "Le mot de passe doit comporter au moins 4 caractères."}, status=400)
@@ -416,6 +451,13 @@ class RegisterUserView(APIView):
             first_name=first_name,
             last_name=last_name,
             is_active=False,  # En attente de validation par l'administrateur
+        )
+
+        # Enregistrer le numéro de téléphone
+        from .models import UserProfile
+        UserProfile.objects.update_or_create(
+            user=user,
+            defaults={'phone_number': phone_number}
         )
 
         canonical_role = canonicalize_role_name(requested_role) or 'visiteur'

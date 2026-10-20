@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Marche, Avancement, Axe
+from .models import Marche, Avancement, Axe, Archive
 
 class AvancementMiniSerializer(serializers.ModelSerializer):
     avancement_temporel = serializers.ReadOnlyField() # La @property du modèle
@@ -30,3 +30,29 @@ class MarcheListSerializer(serializers.ModelSerializer):
         if last_av:
             return AvancementMiniSerializer(last_av).data
         return {"avancement_physique": 0, "avancement_financier": 0, "avancement_temporel": 0}
+
+
+class ArchiveSerializer(serializers.ModelSerializer):
+    """
+    Serializer pour le modèle Archive
+    """
+    archived_by_username = serializers.CharField(source='archived_by.username', read_only=True)
+    restored_by_username = serializers.CharField(source='restored_by.username', read_only=True, allow_null=True)
+
+    class Meta:
+        model = Archive
+        fields = [
+            'id',
+            'model_name',
+            'model_id',
+            'data',
+            'archived_at',
+            'archived_by',
+            'archived_by_username',
+            'reason',
+            'restored',
+            'restored_at',
+            'restored_by',
+            'restored_by_username',
+        ]
+        read_only_fields = ['archived_at', 'restored_at']

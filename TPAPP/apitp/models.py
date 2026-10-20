@@ -146,3 +146,11 @@ class PasswordResetCode(models.Model):
 
     def __str__(self):
         return f"Code for {self.user.username} ({self.code})"
+
+
+class UserProfile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
+    phone_number = models.CharField(max_length=20, blank=True, null=True, verbose_name="Numéro de téléphone")
+
+    def __str__(self):
+        return f"Profile de {self.user.username}"

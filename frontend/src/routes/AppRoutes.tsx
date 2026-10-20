@@ -7,27 +7,34 @@ import { CartographieView } from '../pages/cartographie/CartographieView'
 import MarcheDetailPage from '../pages/travaux/common/MarcheDetailPage'
 import { UserManagementPage } from '../pages/users/UserManagementPage'
 import { NotificationsPage } from '../pages/notifications/NotificationsPage'
+import { ArchivesPage } from '../pages/archives/ArchivesPage'
 import type { Route } from './hashRoute'
 
 type AppRoutesProps = {
   route: Route
   onNavigate: (route: Route) => void
   userRoles?: string[]
+  isSuperuser?: boolean
 }
 
-function isPageAllowedForUser(page: Route['page'], userRoles: string[] = []) {
+function isPageAllowedForUser(page: Route['page'], userRoles: string[] = [], isSuperuser: boolean = false) {
   const isProjectManager = userRoles.includes('chef_de_projet')
-  const isAdmin = userRoles.includes('admin') || userRoles.includes('superadmin')
+  const isAdmin = userRoles.includes('admin') || userRoles.includes('superadmin') || isSuperuser
 
   if (isProjectManager && !isAdmin) {
     return ['dashboard', 'travaux', 'cartographie', 'notifications'].includes(page)
   }
 
+  // Archives are only for admins
+  if (page === 'archives' && !isAdmin) {
+    return false
+  }
+
   return true
 }
 
-export function AppRoutes({ route, userRoles = [] }: AppRoutesProps) {
-  if (!isPageAllowedForUser(route.page, userRoles)) {
+export function AppRoutes({ route, userRoles = [], isSuperuser = false }: AppRoutesProps) {
+  if (!isPageAllowedForUser(route.page, userRoles, isSuperuser)) {
     return <Dashboard userRoles={userRoles} />
   }
 
@@ -51,6 +58,8 @@ export function AppRoutes({ route, userRoles = [] }: AppRoutesProps) {
       return <UserManagementPage />
     case 'notifications':
       return <NotificationsPage />
+    case 'archives':
+      return <ArchivesPage />
     default:
       return <Dashboard />
   }

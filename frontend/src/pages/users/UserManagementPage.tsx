@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react'
-import { Plus, ShieldCheck, Trash, UserPlus, UsersThree, Check, CheckCircle, Clock, XCircle } from '@phosphor-icons/react'
+import { Plus, ShieldCheck, Trash, UserPlus, UsersThree, Check, CheckCircle, Clock, XCircle, Phone } from '@phosphor-icons/react'
 import { createUserManagement, deleteUserManagement, fetchCurrentUser, fetchUserManagement, updateUserManagement } from '../../api/users.api'
 import type { UserAccount, UserRoleOption } from '../../api/users.api'
 
@@ -42,6 +42,7 @@ const normalizeRoleName = (roleName?: string | null) => {
 const EMPTY_FORM = {
   username: '',
   email: '',
+  phone_number: '',
   password: '',
   first_name: '',
   last_name: '',
@@ -423,6 +424,11 @@ export function UserManagementPage() {
                   </div>
 
                   <div>
+                    <div style={{ fontSize: '0.72rem', color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 4 }}>Téléphone</div>
+                    <div style={{ color: 'var(--text)' }}>{user.phone_number || '—'}</div>
+                  </div>
+
+                  <div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 4 }}>Rôle</div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                       {(user.roles.length ? user.roles : ['Aucun rôle']).map((role) => {
@@ -525,6 +531,7 @@ export function UserManagementPage() {
                 <tr style={{ background: 'var(--panel-soft)', textAlign: 'left' }}>
                   <th style={tableHeaderStyle}>Utilisateur</th>
                   <th style={tableHeaderStyle}>Email</th>
+                  <th style={tableHeaderStyle}>Téléphone</th>
                   <th style={tableHeaderStyle}>Rôle</th>
                   <th style={tableHeaderStyle}>Statut</th>
                   <th style={{ ...tableHeaderStyle, textAlign: 'right' }}>Actions</th>
@@ -542,6 +549,7 @@ export function UserManagementPage() {
                       </div>
                     </td>
                     <td style={tableCellStyle}>{user.email || '—'}</td>
+                    <td style={tableCellStyle}>{user.phone_number || '—'}</td>
                     <td style={tableCellStyle}>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                         {(user.roles.length ? user.roles : ['Aucun rôle']).map((role) => {
@@ -684,6 +692,11 @@ export function UserManagementPage() {
                 <label style={{ display: 'grid', gap: 6 }}>
                   <span style={{ fontWeight: 600 }}>Email</span>
                   <input type="email" value={form.email} onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))} style={fieldStyle} />
+                </label>
+
+                <label style={{ display: 'grid', gap: 6 }}>
+                  <span style={{ fontWeight: 600 }}>Téléphone <span style={{ color: '#ef4444' }}>*</span></span>
+                  <input type="tel" value={form.phone_number} onChange={(e) => setForm((prev) => ({ ...prev, phone_number: e.target.value }))} placeholder="+26134000000" required style={fieldStyle} />
                 </label>
               </div>
 
