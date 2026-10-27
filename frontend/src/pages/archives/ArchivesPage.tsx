@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Archive as ArchiveIcon, ArrowCounterClockwise, Trash, ArrowClockwise, Funnel, CheckCircle } from '@phosphor-icons/react'
+import { Archive as ArchiveIcon, ArrowCounterClockwise, Trash, Funnel, CheckCircle } from '@phosphor-icons/react'
 import { archivesApi, type Archive } from '../../api/archives.api'
 import '../../styles/components.css'
 
@@ -111,42 +111,6 @@ export function ArchivesPage() {
 
   return (
     <div style={{ padding: '0 18px 18px' }}>
-      {/* Header */}
-      <div className="app-header" style={{ margin: '0 0 16px' }}>
-        <div className="app-header__left">
-          <div className="app-header__eyebrow">Historique</div>
-          <h2>Archives</h2>
-        </div>
-        <div className="app-header__right">
-          <button
-            onClick={loadArchives}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '10px 16px',
-              background: 'var(--primary)',
-              color: 'var(--on-primary)',
-              border: '1px solid var(--border)',
-              borderRadius: '12px',
-              fontSize: '0.85rem',
-              fontWeight: '600',
-              cursor: 'pointer',
-              transition: 'background 0.2s ease, border-color 0.2s ease',
-            }}
-            onMouseOver={(e) => {
-              e.currentTarget.style.background = 'var(--primary-hover)'
-            }}
-            onMouseOut={(e) => {
-              e.currentTarget.style.background = 'var(--primary)'
-            }}
-          >
-            <ArrowClockwise size={18} />
-            Actualiser
-          </button>
-        </div>
-      </div>
-
       {/* Alerts */}
       {error && (
         <div style={{

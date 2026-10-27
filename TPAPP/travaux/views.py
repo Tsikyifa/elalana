@@ -1327,6 +1327,7 @@ def export_suivi_marches_excel(request):
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from rest_framework.parsers import MultiPartParser, FormParser
 
 
 class ArchiveViewSet(viewsets.ModelViewSet):
@@ -1367,5 +1368,155 @@ class ArchiveViewSet(viewsets.ModelViewSet):
         except Exception as e:
             return Response(
                 {'error': f"Erreur lors de la restauration: {str(e)}"},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+
+
+class RouteImportViewSet(viewsets.ViewSet):
+    """
+    ViewSet API pour l'import des routes
+    """
+    permission_classes = [IsAuthenticated]
+    parser_classes = [MultiPartParser, FormParser]
+
+    @action(detail=False, methods=['post'])
+    def import_excel(self, request):
+        """
+        Importer les routes depuis un fichier Excel
+        """
+        file = request.FILES.get('file')
+        if not file:
+            return Response(
+                {'error': 'Aucun fichier fourni'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        try:
+            import pandas as pd
+            from io import BytesIO
+
+            # Lire le fichier Excel
+            content = file.read()
+            df = pd.read_excel(BytesIO(content), sheet_name='Sheet1')
+            
+            # Nettoyer les données
+            df = df.dropna(subset=['Route', 'Section', 'Debut', 'Fin'])
+            df = df[df['Route'].notna()]
+            df = df[df['Section'].notna()]
+            
+            # Extraire toutes les routes uniques d'abord
+            all_routes = df['Route'].dropna().unique()
+            
+            # Créer tous les axes à partir des routes uniques
+            created_axes = 0
+            for route in all_routes:
+                route = str(route).strip()
+                if not route or route.lower() == 'route':
+                    continue
+                
+                if 'RNP' in route:
+                    type_axe = 'RN'
+                elif 'RNS' in route:
+                    type_axe = 'RN'
+                elif 'RNT' in route:
+                    type_axe = 'RN'
+                elif 'RPA' in route:
+                    type_axe = 'RR'
+                elif 'RPD' in route:
+                    type_axe = 'RR'
+                elif 'RPF' in route:
+                    type_axe = 'RC'
+                elif 'RPM' in route:
+                    type_axe = 'AU'
+                elif 'RPT' in route:
+                    type_axe = 'AU'
+                elif 'RPU' in route:
+                    type_axe = 'AU'
+                else:
+                    type_axe = 'AU'
+                
+                axe, created = Axe.objects.get_or_create(
+                    designation=route,
+                    defaults={
+                        'type_axe': type_axe,
+                        'longueur_total': 0,
+                        'pk_debut_district': None,
+                        'pk_fin_district': None
+                    }
+                )
+                if created:
+                    created_axes += 1
+            
+            # Filtrer les lignes où PK Debut est textuel (en-têtes) pour la création des PK
+            df = df[df['PK Debut'].apply(lambda x: isinstance(x, (int, float)))]
+            
+            created_pk = 0
+            errors = []
+            
+            for _, row in df.iterrows():
+                try:
+                    route = str(row['Route']).strip()
+                    section = str(row['Section']).strip()
+                    debut = str(row['Debut']).strip()
+                    fin = str(row['Fin']).strip()
+                    pk_debut = float(row['PK Debut']) if pd.notna(row['PK Debut']) else 0
+                    pk_fin = float(row['PK Fin']) if pd.notna(row['PK Fin']) else 0
+                    longueur = float(row['Longueur (km)']) if pd.notna(row['Longueur (km)']) else 0
+                    surface = str(row['Surface']).strip() if pd.notna(row['Surface']) else None
+                    province = str(row['Province']).strip() if pd.notna(row['Province']) else ''
+                    district = str(row['District']).strip() if pd.notna(row['District']) else ''
+                    region = str(row['Région']).strip() if pd.notna(row['Région']) else ''
+                    
+                    # Créer ou récupérer la localisation
+                    localisation = None
+                    if district and region:
+                        try:
+                            localisation, _ = Localisation.objects.get_or_create(
+                                district=district,
+                                region=region,
+                                defaults={'province': province}
+                            )
+                        except Exception as e:
+                            errors.append(f"Erreur localisation {district}: {str(e)}")
+                    
+                    # Récupérer l'axe existant (déjà créé au début)
+                    axe = Axe.objects.filter(designation=route).first()
+                    if not axe:
+                        errors.append(f"Axe non trouvé pour route: {route}")
+                        continue
+                    
+                    # Créer ou mettre à jour le PKDistrict
+                    try:
+                        PKDistrict.objects.create(
+                            axe=axe,
+                            district=localisation,
+                            pk_debut=pk_debut,
+                            deb=debut,
+                            pk_fin=pk_fin,
+                            fin=fin,
+                            section=section,
+                            surface=surface
+                        )
+                        created_pk += 1
+                    except Exception as e:
+                        # Si le PK existe déjà, ignorer
+                        if 'unique_pk_debut_par_axe' in str(e):
+                            continue
+                        else:
+                            errors.append(f"Erreur PK: {str(e)}")
+                    
+                except Exception as e:
+                    errors.append(f"Erreur ligne {_}: {str(e)}")
+            
+            return Response({
+                'message': 'Import terminé avec succès',
+                'created_axes': created_axes,
+                'created_pk': created_pk,
+                'errors': errors[:10]  # Limiter à 10 erreurs
+            })
+            
+        except Exception as e:
+            return Response(
+                {'error': f"Erreur lors de l'import: {str(e)}"},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )

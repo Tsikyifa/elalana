@@ -13,6 +13,7 @@ import {
 } from '@phosphor-icons/react'
 import { createMessage, deleteMessage, fetchMessages } from '../../../api/travaux.api'
 import { fetchCurrentUser } from '../../../api/users.api'
+import { getMediaUrl } from '../../../api/client'
 import type { MessageMarcheItem } from '../../../types/travaux'
 import MessageRowActions from './actions/MessageRowActions'
 
@@ -33,6 +34,14 @@ const formatFileSize = (bytes?: number | null) => {
   if (bytes < 1024) return `${bytes} o`
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} Ko`
   return `${(bytes / (1024 * 1024)).toFixed(1)} Mo`
+}
+
+const EXTENSIONS_IMAGE = ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.heic']
+
+const isImageByExtension = (filename?: string | null | undefined): boolean => {
+  if (!filename) return false
+  const lower = filename.toLowerCase()
+  return EXTENSIONS_IMAGE.some(ext => lower.endsWith(ext))
 }
 
 const initiales = (nom: string) =>
@@ -458,20 +467,23 @@ export default function DiscussionTab({ marcheId }: DiscussionTabProps) {
                       <div className={`discussion-bubble is-me ${firstInGroup ? 'first' : ''} ${lastInGroup ? 'last' : ''}`}>
                         {m.fichier_url && (
                           <div className="discussion-bubble-attachment">
-                            {m.est_image ? (
+                            {m.est_image || isImageByExtension(m.fichier_nom) ? (
                               <img
-                                src={m.fichier_url}
+                                src={getMediaUrl(m.fichier_url) || undefined}
                                 alt={m.fichier_nom ?? 'Photo'}
                                 className="discussion-attachment-image"
                                 onClick={() => {
-                                  setLightboxUrl(m.fichier_url!)
-                                  setLightboxNom(m.fichier_nom ?? 'Photo')
+                                  const url = getMediaUrl(m.fichier_url)
+                                  if (url) {
+                                    setLightboxUrl(url)
+                                    setLightboxNom(m.fichier_nom ?? 'Photo')
+                                  }
                                 }}
                                 title="Agrandir la photo"
                               />
                             ) : (
                               <a
-                                href={m.fichier_url}
+                                href={getMediaUrl(m.fichier_url) || undefined}
                                 target="_blank"
                                 rel="noreferrer noopener"
                                 className="discussion-attachment-file"
@@ -533,20 +545,23 @@ export default function DiscussionTab({ marcheId }: DiscussionTabProps) {
                     <div className={`discussion-bubble ${firstInGroup ? 'first' : ''} ${lastInGroup ? 'last' : ''}`}>
                       {m.fichier_url && (
                         <div className="discussion-bubble-attachment">
-                          {m.est_image ? (
+                          {m.est_image || isImageByExtension(m.fichier_nom) ? (
                             <img
-                              src={m.fichier_url}
+                              src={getMediaUrl(m.fichier_url) || undefined}
                               alt={m.fichier_nom ?? 'Photo'}
                               className="discussion-attachment-image"
                               onClick={() => {
-                                setLightboxUrl(m.fichier_url!)
-                                setLightboxNom(m.fichier_nom ?? 'Photo')
+                                const url = getMediaUrl(m.fichier_url)
+                                if (url) {
+                                  setLightboxUrl(url)
+                                  setLightboxNom(m.fichier_nom ?? 'Photo')
+                                }
                               }}
                               title="Agrandir la photo"
                             />
                           ) : (
                             <a
-                              href={m.fichier_url}
+                              href={getMediaUrl(m.fichier_url) || undefined}
                               target="_blank"
                               rel="noreferrer noopener"
                               className="discussion-attachment-file"

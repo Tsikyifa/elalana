@@ -3380,9 +3380,10 @@ input[type="submit"]:focus-visible {
 
 /* ---- Onglet Rapport : compte rendu des relevés d'avancement ---- */
 
-/* Jauge d'avancement. Remplissage neutre et unique pour les trois jauges :
-   c'est la longueur de la barre et le pourcentage affiché qui portent
-   l'information, pas la couleur. */
+/* Jauge d'avancement avec coloration selon le délai contractuel :
+   - Vert : progression alignée avec le temps (>= avancement_temporel) ou délai normal (< 80%)
+   - Orange : retard modéré (progression < avancement_temporel mais écart < 20%) ou délai critique (> 80%)
+   - Rouge : retard important (progression < avancement_temporel - 20% ou délai dépassé > 100%) */
 .rapport-jauge {
   padding: 12px 14px;
   border: 1px solid var(--border);
@@ -3401,7 +3402,7 @@ input[type="submit"]:focus-visible {
   height: 100%;
   border-radius: inherit;
   background: var(--muted);
-  transition: width 0.3s ease;
+  transition: width 0.3s ease, background-color 0.3s ease;
 }
 
 /* Champ de texte libre (situation détaillée, observations) : une carte
@@ -3695,6 +3696,8 @@ input[type="submit"]:focus-visible {
 
 .rapport-lightbox__image {
   display: block;
+  width: auto;
+  height: auto;
   max-width: 100%;
   /* `dvh` suit la barre d'outils mobile ; `vh` reste le repli. */
   max-height: calc(100vh - 104px);
@@ -3744,6 +3747,25 @@ input[type="submit"]:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+.rapport-lightbox__download {
+  margin-left: 12px;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  background: var(--panel);
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+
+.rapport-lightbox__download:hover {
+  background: var(--hover);
+}
+
 /* ---- Onglet Rapport : écrans étroits ----
    Les deux colonnes de la carte (indicateurs / pièces jointes) sont déjà
    empilées par la grille Bootstrap. Reste l'aperçu photo : les flèches
@@ -3783,6 +3805,7 @@ input[type="submit"]:focus-visible {
     max-width: 100%;
     justify-content: center;
     text-align: center;
+    flex-wrap: wrap;
   }
 }
 
@@ -3811,6 +3834,10 @@ input[type="submit"]:focus-visible {
 
   .rapport-lightbox__nav--precedent { left: 20px; }
   .rapport-lightbox__nav--suivant { right: 20px; }
+
+  .rapport-lightbox__figure .rapport-pill {
+    flex-wrap: wrap;
+  }
 
   /* Vignettes : deux par ligne plutôt qu'une seule, plein cadre. */
   .rapport-medias {
@@ -4633,6 +4660,8 @@ input[type="submit"]:focus-visible {
   align-items: center;
 }
 .discussion-lightbox-img {
+  width: auto;
+  height: auto;
   max-width: 100%;
   max-height: 80vh;
   border-radius: 8px;

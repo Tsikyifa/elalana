@@ -908,6 +908,7 @@ class Notification(models.Model):
         ('marche_assigne', 'Marché assigné'),
         ('message_nouveau', 'Nouveau message'),
         ('avancement_nouveau', 'Nouvel avancement'),
+        ('marche_en_retard', 'Marché en retard'),
         ('systeme', 'Système'),
     ]
 

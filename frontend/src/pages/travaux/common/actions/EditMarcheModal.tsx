@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { CalendarBlank, CurrencyCircleDollar, MagnifyingGlass, MapPin, Stack } from '@phosphor-icons/react'
 import type { PpmRow } from '../../ppm/types'
 import type { MarcheItem } from '../../../../types/travaux'
-import { updateMarche } from '../../../../api/travaux.api'
+import { updateMarche, fetchAxes } from '../../../../api/travaux.api'
 import { fetchCurrentUser, fetchUserManagement } from '../../../../api/users.api'
+import type { AxeOption } from '../../../../types/travaux'
 
 type EditMarcheModalProps = {
   market: PpmRow
@@ -14,6 +15,9 @@ export default function EditMarcheModal({ market, onClose }: EditMarcheModalProp
   const [projectManagers, setProjectManagers] = useState<Array<{ id: number; username: string; first_name?: string; last_name?: string }>>([])
   const [selectedProjectManager, setSelectedProjectManager] = useState('')
   const [isAdminUser, setIsAdminUser] = useState(false)
+  const [axesList, setAxesList] = useState<AxeOption[]>([])
+  const [axeSearch, setAxeSearch] = useState(market.axe || '')
+  const [showAxeDropdown, setShowAxeDropdown] = useState(false)
 
   useEffect(() => {
     void Promise.all([fetchCurrentUser(), fetchUserManagement()])
@@ -36,13 +40,33 @@ export default function EditMarcheModal({ market, onClose }: EditMarcheModalProp
       })
   }, [selectedProjectManager])
 
+  useEffect(() => {
+    fetchAxes()
+      .then((data) => {
+        setAxesList(data)
+      })
+      .catch(() => {})
+  }, [])
+
+  // Fermer le dropdown d'axe quand on clique ailleurs
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      const target = event.target as HTMLElement
+      if (!target.closest('.marche-input-group')) {
+        setShowAxeDropdown(false)
+      }
+    }
+    document.addEventListener('click', handleClickOutside)
+    return () => document.removeEventListener('click', handleClickOutside)
+  }, [])
+
   return (
     <form className="panel-body marche-form" onSubmit={async (e) => {
       e.preventDefault();
       try {
         const isUuid = (value?: string | null) => !!value && /^[0-9a-fA-F-]{36}$/.test(value.trim())
-        const axeSelect = document.getElementById('ppm-axe') as HTMLSelectElement | null
-        const selectedAxeValue = axeSelect?.value?.trim() ?? ''
+        const axeInput = document.getElementById('ppm-axe') as HTMLInputElement | null
+        const selectedAxeValue = axeInput?.dataset?.axeId?.trim() ?? market.axe_id
         const safeAxeValue = isUuid(selectedAxeValue) ? selectedAxeValue : market.axe_id
 
         // Collect form data
@@ -152,15 +176,61 @@ const marcheData: Partial<MarcheItem> & { chef_de_projet?: number } = {
 
         <div className="col-md-4">
           <label className="form-label fw-bold small" htmlFor="ppm-axe">AXE ROUTIER CONCERNÉ</label>
-          <div className="input-group marche-input-group">
+          <div className="input-group marche-input-group" style={{ position: 'relative' }}>
             <span className="input-group-text">
               <MapPin size={16} weight="bold" aria-hidden="true" />
             </span>
-            <select id="ppm-axe" className="filter-select" defaultValue={market.axe}>
-              <option value="RN1">RN1 - Antananarivo-Tamatave</option>
-              <option value="RN5">RN5 - Exemple 2</option>
-              <option value="RN10">RN10 - Exemple 3</option>
-            </select>
+            <input
+              id="ppm-axe"
+              className="filter-select"
+              placeholder="Rechercher un axe (ex: RNP2, RNS1)"
+              value={axeSearch}
+              data-axe-id={market.axe_id}
+              onChange={(e) => {
+                setAxeSearch(e.target.value)
+                setShowAxeDropdown(true)
+              }}
+              onFocus={() => setShowAxeDropdown(true)}
+            />
+            {showAxeDropdown && (
+              <div style={{
+                position: 'absolute',
+                top: '100%',
+                left: 0,
+                right: 0,
+                backgroundColor: 'var(--panel)',
+                border: '1px solid var(--border)',
+                borderRadius: '0 0 4px 4px',
+                maxHeight: '200px',
+                overflowY: 'auto',
+                zIndex: 1000,
+                boxShadow: 'var(--shadow-md)'
+              }}>
+                {axesList
+                  .filter((a) => a.designation.toLowerCase().includes(axeSearch.toLowerCase()))
+                  .map((a) => (
+                    <div
+                      key={a.id}
+                      onClick={() => {
+                        setAxeSearch(a.designation)
+                        const axeInput = document.getElementById('ppm-axe') as HTMLInputElement
+                        if (axeInput) axeInput.dataset.axeId = a.id
+                        setShowAxeDropdown(false)
+                      }}
+                      style={{
+                        padding: '8px 12px',
+                        cursor: 'pointer',
+                        borderBottom: '1px solid var(--border)',
+                        color: 'var(--text)'
+                      }}
+                      onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--hover)'}
+                      onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--panel)'}
+                    >
+                      {a.designation} {a.type_axe_display ? `(${a.type_axe_display})` : ''}
+                    </div>
+                  ))}
+              </div>
+            )}
           </div>
         </div>
 

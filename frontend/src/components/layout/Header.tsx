@@ -3,7 +3,7 @@ import * as XLSX from 'xlsx'
 import jsPDF from 'jspdf'
 import autoTable from 'jspdf-autotable'
 import type { AppPage } from '../../App'
-import { Bell, SignOut, List, Check, X, DownloadSimple, FileXls, FilePdf } from '@phosphor-icons/react'
+import { Bell, SignOut, List, Check, X, DownloadSimple, FileXls, FilePdf, WarningCircle } from '@phosphor-icons/react'
 import {
   fetchNotifications,
   fetchUnreadNotificationsCount,
@@ -29,6 +29,7 @@ const pageTitles: Record<AppPage, string> = {
   cp: 'Conventions programme',
   users: 'Gestion des utilisateurs',
   notifications: 'Notifications',
+  archives : 'Archives'
 }
 
 type HeaderProps = {
@@ -53,6 +54,7 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
     utilisateurs: false,
   })
   const [isExporting, setIsExporting] = useState(false)
+  const [retardModal, setRetardModal] = useState<NotificationItem | null>(null)
 
   const seenNotificationIdsRef = useRef<Set<number>>(new Set())
   const isInitialLoadRef = useRef(true)
@@ -81,6 +83,8 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
                   window.dispatchEvent(new CustomEvent('avancement:created', { detail: item }))
                 } else if (item.type === 'message_nouveau') {
                   window.dispatchEvent(new CustomEvent('message:created', { detail: item }))
+                } else if (item.type === 'marche_en_retard') {
+                  window.dispatchEvent(new CustomEvent('marche:retard', { detail: item }))
                 }
               }
             }
@@ -108,6 +112,13 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
 
     document.addEventListener('visibilitychange', onVisibilityChange)
 
+    // Écouter les événements de retard de marché
+    const handleMarcheRetard = (event: CustomEvent) => {
+      const notification = event.detail as NotificationItem
+      setRetardModal(notification)
+    }
+    window.addEventListener('marche:retard', handleMarcheRetard as EventListener)
+
     // Close dropdown menus when clicking outside
     const handleClickOutside = () => {
       setExportMenuOpen(false)
@@ -121,6 +132,7 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
       window.clearInterval(timer)
       document.removeEventListener('visibilitychange', onVisibilityChange)
       document.removeEventListener('click', handleClickOutside)
+      window.removeEventListener('marche:retard', handleMarcheRetard as EventListener)
     }
   }, [])
 
@@ -649,6 +661,100 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
           </button>
         </div>
       </div>
+
+      {/* Modal de notification de retard */}
+      {retardModal && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.5)',
+            backdropFilter: 'blur(4px)',
+            zIndex: 99999,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 16,
+          }}
+          onClick={() => setRetardModal(null)}
+        >
+          <div
+            style={{
+              background: 'var(--panel)',
+              border: '1px solid var(--border)',
+              borderRadius: 16,
+              padding: 24,
+              maxWidth: 400,
+              width: '100%',
+              boxShadow: 'var(--shadow-md)',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+              <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'rgba(239, 68, 68, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <WarningCircle size={24} weight="fill" style={{ color: '#ef4444' }} />
+              </div>
+              <div>
+                <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--text-strong)' }}>
+                  Marché en retard
+                </h3>
+                <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>
+                  {new Date(retardModal.created_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}
+                </div>
+              </div>
+            </div>
+
+            <div style={{ marginBottom: 20 }}>
+              <div style={{ fontWeight: 600, fontSize: 14, color: 'var(--text-strong)', marginBottom: 8 }}>
+                {retardModal.title}
+              </div>
+              <div style={{ fontSize: 13, color: 'var(--text-2)', lineHeight: 1.5 }}>
+                {retardModal.message}
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+              <button
+                type="button"
+                onClick={() => setRetardModal(null)}
+                style={{
+                  padding: '8px 16px',
+                  background: 'var(--border)',
+                  border: 'none',
+                  borderRadius: 8,
+                  color: 'var(--text)',
+                  fontSize: 13,
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                Fermer
+              </button>
+              {retardModal.related_model === 'Marche' && retardModal.related_id && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    window.location.hash = buildHash({ page: 'travaux', detailId: retardModal.related_id, detailTab: 'rapport' })
+                    setRetardModal(null)
+                  }}
+                  style={{
+                    padding: '8px 16px',
+                    background: '#ef4444',
+                    border: 'none',
+                    borderRadius: 8,
+                    color: '#fff',
+                    fontSize: 13,
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                  }}
+                >
+                  Voir le marché
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   )
 }

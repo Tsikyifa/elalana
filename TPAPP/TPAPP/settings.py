@@ -163,6 +163,8 @@ CORS_ALLOWED_ORIGINS = [
     "https://elalana.mg",
 ]
 
+CORS_URLS_REGEX = r'^/(api|media|static)/.*$'
+
 CORS_ALLOW_METHODS = [
     "GET",
     "POST",

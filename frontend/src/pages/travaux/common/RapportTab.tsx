@@ -13,6 +13,7 @@ import {
 } from '@phosphor-icons/react'
 import type { AvancementItem, MediaAvancementItem } from '../../../types/travaux'
 import EtiquetteSituation from './EtiquetteSituation'
+import { getMediaUrl } from '../../../api/client'
 
 const formatDate = (s?: string | null) => {
   if (!s) return '—'
@@ -31,6 +32,14 @@ const extractFileName = (url?: string | null): string => {
   }
 }
 
+const EXTENSIONS_IMAGE = ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.heic']
+
+const isImageByExtension = (filename?: string | null): boolean => {
+  if (!filename) return false
+  const lower = filename.toLowerCase()
+  return EXTENSIONS_IMAGE.some(ext => lower.endsWith(ext))
+}
+
 const CARD = { border: '1px solid var(--border)' } as const
 // Jeton plutôt que la valeur littérale : la même règle vaut pour les deux thèmes.
 const CARD_SEPARATOR = { borderBottom: '1px solid var(--border)' } as const
@@ -45,22 +54,57 @@ const RELEVES_PAR_PALIER = 1
 const ECART_SIGNIFICATIF = 20
 
 /**
- * Jauge de progression, volontairement neutre : la longueur et le pourcentage
- * chiffré suffisent à lire le niveau, une échelle de couleurs ajouterait du
- * bruit sans rien dire de plus.
+ * Jauge de progression avec coloration selon le délai contractuel :
+ * - Vert : progression alignée avec le temps (>= avancement_temporel)
+ * - Orange : retard modéré (progression < avancement_temporel mais écart < 20%)
+ * - Rouge : retard important (progression < avancement_temporel - 20% ou délai dépassé)
  */
-function Jauge({ label, valeur }: { label: string; valeur: number }) {
+function Jauge({ label, valeur, avancementTemporel, isDélai }: { label: string; valeur: number; avancementTemporel?: number; isDélai?: boolean }) {
   const borne = Math.min(Math.max(valeur, 0), 100)
+  const temporel = avancementTemporel ?? 0
+
+  // Déterminer la couleur selon l'écart avec le délai contractuel
+  let color = '#10b981' // Vert par défaut
+  let textColor = 'var(--text-strong)'
+
+  if (isDélai) {
+    // Pour le délai consommé : rouge si dépassé (> 100%)
+    if (valeur > 100) {
+      color = '#ef4444'
+      textColor = '#ef4444'
+    } else if (valeur > 80) {
+      color = '#f59e0b'
+      textColor = '#f59e0b'
+    }
+  } else {
+    // Pour avancement physique/financier : comparer au temps
+    const ecart = temporel - valeur
+
+    if (temporel > 100) {
+      // Délai contractuel dépassé
+      color = '#ef4444'
+      textColor = '#ef4444'
+    } else if (ecart > 20) {
+      // Retard important (> 20% d'écart)
+      color = '#ef4444'
+      textColor = '#ef4444'
+    } else if (ecart > 0) {
+      // Retard modéré (progression inférieure au temps)
+      color = '#f59e0b'
+      textColor = '#f59e0b'
+    }
+  }
+
   return (
     <div className="rapport-jauge">
       <div className="d-flex justify-content-between align-items-baseline mb-2">
         <small className="text-muted fw-bold text-uppercase" style={{ fontSize: '0.68rem' }}>{label}</small>
-        <span className="fw-bold" style={{ color: 'var(--text-strong)' }}>{valeur.toFixed(1)}%</span>
+        <span className="fw-bold" style={{ color: textColor }}>{valeur.toFixed(1)}%</span>
       </div>
       <div className="rapport-jauge__track">
         <div
           className="rapport-jauge__fill"
-          style={{ width: `${borne}%` }}
+          style={{ width: `${borne}%`, backgroundColor: color }}
           role="progressbar"
           aria-valuenow={Math.round(valeur)}
           aria-valuemin={0}
@@ -110,8 +154,8 @@ function PiecesJointes({ medias }: { medias?: MediaAvancementItem[] }) {
   // Index de la photo ouverte en aperçu ; `null` quand la modale est fermée.
   const [apercu, setApercu] = useState<number | null>(null)
 
-  const images = (medias ?? []).filter((m) => m.est_image && m.fichier_url)
-  const autres = (medias ?? []).filter((m) => !m.est_image && m.fichier_url)
+  const images = (medias ?? []).filter((m) => (m.est_image || isImageByExtension(m.fichier_url)) && m.fichier_url)
+  const autres = (medias ?? []).filter((m) => !(m.est_image || isImageByExtension(m.fichier_url)) && m.fichier_url)
   const nombre = images.length
   const photo = apercu === null ? undefined : images[apercu]
   // Position affichée dans la modale, à partir de 1.
@@ -165,7 +209,7 @@ function PiecesJointes({ medias }: { medias?: MediaAvancementItem[] }) {
               >
                 <img
                   className="rapport-media__image"
-                  src={m.fichier_url ?? ''}
+                  src={getMediaUrl(m.fichier_url) ?? ''}
                   alt={m.legende || 'Photo du relevé'}
                   loading="lazy"
                 />
@@ -187,9 +231,10 @@ function PiecesJointes({ medias }: { medias?: MediaAvancementItem[] }) {
         <div className="d-flex flex-column align-items-start gap-2" style={{ marginTop: images.length > 0 ? 12 : 0 }}>
           {autres.map((m) => {
             const fileName = extractFileName(m.fichier_url || m.fichier)
+            const mediaUrl = getMediaUrl(m.fichier_url)
             const handleDownload = async (e: React.MouseEvent<HTMLButtonElement>) => {
               e.preventDefault()
-              const url = m.fichier_url ?? '#'
+              const url = mediaUrl ?? '#'
               if (!url || url === '#') return
               
               try {
@@ -219,7 +264,7 @@ function PiecesJointes({ medias }: { medias?: MediaAvancementItem[] }) {
                   <Paperclip size={14} weight="bold" aria-hidden="true" style={{ flexShrink: 0, color: 'var(--muted)' }} />
                   <div className="d-flex flex-column flex-grow-1 min-width-0">
                     <a
-                      href={m.fichier_url ?? '#'}
+                      href={mediaUrl ?? '#'}
                       target="_blank"
                       rel="noreferrer"
                       className="text-truncate"
@@ -282,7 +327,7 @@ function PiecesJointes({ medias }: { medias?: MediaAvancementItem[] }) {
           <figure className="rapport-lightbox__figure" onClick={(event) => event.stopPropagation()}>
             <img
               className="rapport-lightbox__image"
-              src={photo.fichier_url ?? ''}
+              src={getMediaUrl(photo.fichier_url) ?? ''}
               alt={photo.legende || 'Photo du relevé'}
             />
             <figcaption className="rapport-pill">
@@ -290,6 +335,33 @@ function PiecesJointes({ medias }: { medias?: MediaAvancementItem[] }) {
               {nombre > 1 && (
                 <span className="rapport-lightbox__compteur">{position} / {nombre}</span>
               )}
+              <button
+                type="button"
+                className="rapport-lightbox__download"
+                title="Télécharger l'image"
+                onClick={async (e) => {
+                  e.stopPropagation()
+                  const url = getMediaUrl(photo.fichier_url)
+                  if (!url) return
+                  const fileName = extractFileName(photo.fichier_url)
+                  try {
+                    const response = await fetch(url)
+                    const blob = await response.blob()
+                    const blobUrl = window.URL.createObjectURL(blob)
+                    const link = document.createElement('a')
+                    link.href = blobUrl
+                    link.download = fileName
+                    document.body.appendChild(link)
+                    link.click()
+                    document.body.removeChild(link)
+                    window.URL.revokeObjectURL(blobUrl)
+                  } catch {
+                    window.open(url, '_blank')
+                  }
+                }}
+              >
+                <Download size={18} weight="bold" />
+              </button>
             </figcaption>
           </figure>
 
@@ -431,9 +503,9 @@ export default function RapportTab({ avancements, focusId = null, onVoirHistoriq
                     Indicateurs
                   </small>
                   <div className="d-flex flex-column gap-2 mb-3">
-                    <Jauge label="Avancement physique" valeur={Number(av.avancement_physique ?? 0)} />
-                    <Jauge label="Avancement financier" valeur={Number(av.avancement_financier ?? 0)} />
-                    <Jauge label="Délai consommé" valeur={Number(av.avancement_temporel ?? 0)} />
+                    <Jauge label="Avancement physique" valeur={Number(av.avancement_physique ?? 0)} avancementTemporel={Number(av.avancement_temporel ?? 0)} />
+                    <Jauge label="Avancement financier" valeur={Number(av.avancement_financier ?? 0)} avancementTemporel={Number(av.avancement_temporel ?? 0)} />
+                    <Jauge label="Délai consommé" valeur={Number(av.avancement_temporel ?? 0)} avancementTemporel={Number(av.avancement_temporel ?? 0)} isDélai />
                   </div>
 
                   <AlerteEcart

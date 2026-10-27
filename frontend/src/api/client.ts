@@ -1,6 +1,25 @@
 export const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000/api'
 
 /**
+ * Construit l'URL absolue pour un fichier média (image, PDF, etc.)
+ * L'API retourne des URLs relatives (ex: /media/...), cette fonction
+ * les convertit en URLs absolues en utilisant API_BASE_URL.
+ */
+export function getMediaUrl(relativeUrl: string | null | undefined): string | null {
+  if (!relativeUrl) return null
+  // Si l'URL est déjà absolue (commence par http:// ou https://), la retourner telle quelle
+  if (relativeUrl.startsWith('http://') || relativeUrl.startsWith('https://')) {
+    return relativeUrl
+  }
+  // Construire l'URL absolue à partir de API_BASE_URL
+  // API_BASE_URL = http://localhost:8000/api
+  // L'URL relative = /media/fichier.png
+  // Résultat = http://localhost:8000/media/fichier.png
+  const baseUrl = API_BASE_URL.replace(/\/api$/, '')
+  return `${baseUrl}${relativeUrl.startsWith('/') ? '' : '/'}${relativeUrl}`
+}
+
+/**
  * Erreur API porteuse du statut et, le cas échéant, des erreurs par champ
  * renvoyées par DRF (`{"region": ["Ce champ est obligatoire."]}`).
  */

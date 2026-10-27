@@ -18,7 +18,10 @@ from .views import (
     CPListView,
     CPCreateView,
     CPUpdateView,
-    CPDeleteView
+    CPDeleteView,
+
+    # API ViewSets
+    ArchiveViewSet,
 )
 from . import views
 from django.views.generic import TemplateView, RedirectView

@@ -1,7 +1,8 @@
 """
 Signaux pour archiver automatiquement les objets avant suppression
+et pour créer des notifications de retard
 """
-from django.db.models.signals import pre_delete
+from django.db.models.signals import pre_delete, post_save
 from django.dispatch import receiver
 
 
@@ -131,3 +132,62 @@ def archive_on_delete(sender, instance, **kwargs):
             traceback.print_exc()
             # Ne pas bloquer la suppression si l'archivage échoue
             pass
+
+
+@receiver(post_save, sender='travaux.Avancement')
+def notify_marche_en_retard(sender, instance, created, **kwargs):
+    """
+    Crée une notification quand un marché passe en retard
+    """
+    from travaux.models import Notification, Marche
+    from django.contrib.auth import get_user_model
+    from django.contrib.auth.models import Group
+
+    # Vérifier si l'avancement indique un retard
+    if not instance.est_en_retard:
+        return
+
+    # Récupérer le marché
+    try:
+        marche = instance.marche
+    except:
+        return
+
+    # Récupérer les utilisateurs à notifier (admin et chef de projet)
+    User = get_user_model()
+    admin_group = Group.objects.filter(name='admin').first()
+    chef_projet_group = Group.objects.filter(name='chef_de_projet').first()
+
+    users_to_notify = set()
+
+    # Ajouter les admins
+    if admin_group:
+        users_to_notify.update(admin_group.user_set.all())
+
+    # Ajouter le chef de projet assigné au marché
+    if marche.chef_de_projet:
+        users_to_notify.add(marche.chef_de_projet)
+
+    # Vérifier si une notification de retard existe déjà pour ce marché
+    existing_notif = Notification.objects.filter(
+        type='marche_en_retard',
+        related_model='Marche',
+        related_id=str(marche.id),
+        is_read=False
+    ).exists()
+
+    if existing_notif:
+        return  # Ne pas créer de doublon
+
+    # Créer la notification pour chaque utilisateur
+    for user in users_to_notify:
+        Notification.objects.create(
+            user=user,
+            type='marche_en_retard',
+            title=f'Marché en retard : {marche.resume or marche.num_marche}',
+            message=f'Le marché "{marche.resume or marche.num_marche}" est en retard. '
+                    f'Temps consommé : {instance.avancement_temporel}%, '
+                    f'Avancement physique : {instance.avancement_physique}%.',
+            related_model='Marche',
+            related_id=str(marche.id),
+        )

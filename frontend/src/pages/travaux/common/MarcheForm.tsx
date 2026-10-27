@@ -73,17 +73,16 @@ export default function MarcheForm({
   const [isAdminUser, setIsAdminUser] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const [axeSearch, setAxeSearch] = useState('')
+  const [showAxeDropdown, setShowAxeDropdown] = useState(false)
 
   useEffect(() => {
     fetchAxes()
       .then((data) => {
         setAxesList(data)
-        if (data.length > 0 && !axe) {
-          setAxe(data[0].id)
-        }
       })
       .catch(() => {})
-  }, [axe])
+  }, [])
 
   useEffect(() => {
     void Promise.all([fetchCurrentUser(), fetchUserManagement()])
@@ -105,6 +104,18 @@ export default function MarcheForm({
         setIsAdminUser(false)
       })
   }, [selectedProjectManager])
+
+  // Fermer le dropdown d'axe quand on clique ailleurs
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      const target = event.target as HTMLElement
+      if (!target.closest('.marche-input-group')) {
+        setShowAxeDropdown(false)
+      }
+    }
+    document.addEventListener('click', handleClickOutside)
+    return () => document.removeEventListener('click', handleClickOutside)
+  }, [])
 
   function addSegment() {
     setSegments((s) => [
@@ -280,18 +291,59 @@ export default function MarcheForm({
 
               <div className="col-md-4">
                 <label className="form-label fw-bold small">AXE ROUTIER CONCERNÉ</label>
-                <div className="input-group marche-input-group">
+                <div className="input-group marche-input-group" style={{ position: 'relative' }}>
                   <span className="input-group-text">
                     <MapPin size={16} weight="bold" aria-hidden="true" />
                   </span>
-                  <select className="filter-select" value={axe} onChange={(e) => setAxe(e.target.value)} required>
-                    <option value="">-- Choisir un axe --</option>
-                    {axesList.map((a) => (
-                      <option key={a.id} value={a.id}>
-                        {a.designation} {a.type_axe_display ? `(${a.type_axe_display})` : ''}
-                      </option>
-                    ))}
-                  </select>
+                  <input
+                    className="filter-select"
+                    placeholder="Rechercher un axe (ex: RNP2, RNS1)"
+                    value={axeSearch}
+                    onChange={(e) => {
+                      setAxeSearch(e.target.value)
+                      setShowAxeDropdown(true)
+                    }}
+                    onFocus={() => setShowAxeDropdown(true)}
+                    required
+                  />
+                  {showAxeDropdown && (
+                    <div style={{
+                      position: 'absolute',
+                      top: '100%',
+                      left: 0,
+                      right: 0,
+                      backgroundColor: 'var(--panel)',
+                      border: '1px solid var(--border)',
+                      borderRadius: '0 0 4px 4px',
+                      maxHeight: '200px',
+                      overflowY: 'auto',
+                      zIndex: 1000,
+                      boxShadow: 'var(--shadow-md)'
+                    }}>
+                      {axesList
+                        .filter((a) => a.designation.toLowerCase().includes(axeSearch.toLowerCase()))
+                        .map((a) => (
+                          <div
+                            key={a.id}
+                            onClick={() => {
+                              setAxe(a.id)
+                              setAxeSearch(a.designation)
+                              setShowAxeDropdown(false)
+                            }}
+                            style={{
+                              padding: '8px 12px',
+                              cursor: 'pointer',
+                              borderBottom: '1px solid var(--border)',
+                              color: 'var(--text)'
+                            }}
+                            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--hover)'}
+                            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--panel)'}
+                          >
+                            {a.designation} {a.type_axe_display ? `(${a.type_axe_display})` : ''}
+                          </div>
+                        ))}
+                    </div>
+                  )}
                 </div>
               </div>
 

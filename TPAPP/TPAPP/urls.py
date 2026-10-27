@@ -16,12 +16,13 @@ Including another URLconf
 """
 
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import path, include, re_path
 from django.http import HttpResponseRedirect
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib.auth import views as auth_views
 from django.shortcuts import redirect
+from django.views.static import serve
 from travaux.views import accueil
 from apitp.views import (
     CustomAuthToken,
@@ -31,7 +32,7 @@ from apitp.views import (
     VerifyPasswordResetCodeView,
     ConfirmPasswordResetView,
 )
-from travaux.views import ArchiveViewSet
+from travaux.views import ArchiveViewSet, RouteImportViewSet
 from rest_framework.routers import DefaultRouter
 
 from dj_rest_auth.views import LoginView
@@ -41,6 +42,10 @@ from rest_framework_simplejwt.views import TokenRefreshView
 # Router pour les archives
 archive_router = DefaultRouter()
 archive_router.register(r'archives', ArchiveViewSet, basename='archive')
+
+# Router pour les routes
+route_router = DefaultRouter()
+route_router.register(r'routes', RouteImportViewSet, basename='route')
 
 def redirect_to_admin(request) : 
     return HttpResponseRedirect('/admin/')
@@ -60,6 +65,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/",include('apitp.urls')),
     path("api/", include(archive_router.urls)),
+    path("api/", include(route_router.urls)),
 
     path("travaux/",include('travaux.urls')),
      # 🔥 AJOUT IMPORTANT
@@ -71,5 +77,9 @@ urlpatterns = [
 ]
 
 
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# Force Django to serve media and static files in production (cPanel blocks .htaccess Alias)
+urlpatterns += [
+    re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
+    re_path(r'^static/(?P<path>.*)$', serve, {'document_root': settings.STATIC_ROOT}),
+]
+

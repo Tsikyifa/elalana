@@ -7,6 +7,8 @@ export function TravauxList() {
   const [showForm, setShowForm] = useState(false)
   const [canCreateMarche, setCanCreateMarche] = useState(true)
   const [canManageProgress, setCanManageProgress] = useState(true)
+  const [isAdmin, setIsAdmin] = useState(false)
+  const [isSuperuser, setIsSuperuser] = useState(false)
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -26,10 +28,14 @@ export function TravauxList() {
         const isReadOnlyViewer = roles.some((role) => ['visiteur', 'ministre', 'viewer', 'audience_ministre'].includes(role))
         setCanCreateMarche(!(isProjectManager || isReadOnlyViewer))
         setCanManageProgress(!isReadOnlyViewer)
+        setIsAdmin(roles.includes('admin'))
+        setIsSuperuser(response.user.is_superuser || false)
       })
       .catch(() => {
         setCanCreateMarche(true)
         setCanManageProgress(true)
+        setIsAdmin(false)
+        setIsSuperuser(false)
       })
   }, [])
 
@@ -46,6 +52,8 @@ export function TravauxList() {
         onNewMarche={() => setShowForm(true)}
         canCreateMarche={canCreateMarche}
         canManageProgress={canManageProgress}
+        isAdmin={isAdmin}
+        isSuperuser={isSuperuser}
       />
       {showForm && <MarcheForm onClose={() => setShowForm(false)} onSuccess={handleSuccess} />}
     </section>

@@ -1,0 +1,1388 @@
+0,0,0,0,0,0,0,Edition :,oct-03,,,Légende :,Cellule orange = rattachement incertain (à vérifier)
+0,0,0,0,0,0,0,Update,juin-10,,,Rattachement établi à partir des points de début/fin de chaque section (référentiel officiel Région/District/Commune/Fokontany).,
+Route,Section,Debut,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,,,District,Région
+RNP2,RNP_2_01_1,Antananarivo (Gare Soarano),Car vers Pont Ankadifotsy,0.000,1.000,1.000,RB,Antananarivo,,,Antananarivo Renivohitra,Analamanga
+RNP2,RNP_2_01_2,Car vers Pont Ankadifotsy,Rond Point Rasalama,1.000,1.500,0.500,RB,Antananarivo,,,Antananarivo Renivohitra,Analamanga
+RNP2,RNP_2_01_3,Rond Point Rasalama,Avaradoha: car betongolo,1.500,2.700,1.200,RB,Antananarivo,,,Antananarivo Renivohitra,Analamanga
+RNP2,RNP_2_01_4,Avaradoha: car betongolo,Ampasampito: car metéo,2.700,3.100,0.400,RB,Antananarivo,,,Antananarivo Renivohitra,Analamanga
+RNP2,RNP_2_02_1,Ampasampito: car metéo,Ambohimangakely: car RP_5T - (Ambohimanambola),3.100,10.600,7.500,RB,Antananarivo,,,Antananarivo Avaradrano,Analamanga
+RNP2,RNP_2_02_2,Ambohimangakely: car RP_5T - (Ambohimanambola),car RP_3T - (Ambohimalaza),10.600,16.100,5.500,RB,Antananarivo,,,Antananarivo Avaradrano,Analamanga
+RNP2,RNP_2_03_1,car RP_3T - (Ambohimalaza),car RP_15T_01 (Fieferana),16.100,21.000,4.900,RB,Antananarivo,,,Antananarivo Avaradrano,Analamanga
+RNP2,RNP_2_03_2,car RP_15T_01 (Fieferana),PK23 : car RP_65T_01 (Manakavaly),21.000,22.900,1.900,RB,Antananarivo,,,Antananarivo Avaradrano,Analamanga
+RNP2,RNP_2_03_3,PK23 : car RP_65T_01 (Manakavaly),Maharidaza: car RP_64T Anjepy > Ambatomena,22.900,33.100,10.200,RB,Antananarivo,,,Manjakandriana,Analamanga
+RNP2,RNP_2_03_4,Maharidaza: car RP_64T Anjepy > Ambatomena,Ambohimahandry: car RP_63T (Ambohibary ),33.100,43.200,10.100,RB,Antananarivo,,,Manjakandriana,Analamanga
+RNP2,RNP_2_03_5,Ambohimahandry: car RP_63T (Ambohibary ),Manjakandriana: car RP_61T (Mantasoa),43.200,47.400,4.200,RB,Antananarivo,,,Manjakandriana,Analamanga
+RNP2,RNP_2_04_1,Manjakandriana: car RP_61T (Mantasoa),Ambatolaona:car RP_62T( Mantasoa),47.400,58.000,10.600,RB,Antananarivo,,,Manjakandriana,Analamanga
+RNP2,RNP_2_04_2,Ambatolaona:car RP_62T( Mantasoa),Ambodiamontana :limite Provinces 01/05,58.000,73.134,15.134,RB,Antananarivo,,,Manjakandriana,Analamanga
+RNP2,RNP_2_05_1,Ambodiamontana :limite Provinces 01/05,Anjiro: car RP_1A (Marovitsika),73.134,80.000,6.866,RB,Toamasina,,,Moramanga,Alaotra-Mangoro
+RNP2,RNP_2_05_2_a,Anjiro: car RP_1A (Marovitsika),Pont Mangoro: riv MANGORO,80.000,94.200,14.200,RB,Toamasina,,,Moramanga,Alaotra-Mangoro
+RNP2,RNP_2_05_2_b,Pont Mangoro: riv MANGORO,Moramanga: car RP_225A (Mandrifafana ),94.200,110.700,16.500,RB,Toamasina,,,Moramanga,Alaotra-Mangoro
+RNP2,RNP_2_05_3,Moramanga: car RP_225A (Mandrifafana ),Moramanga: car RNS_44 Ambatondrazaka) / RNT_23A,110.700,111.350,0.650,RB,Toamasina,,,Moramanga,Alaotra-Mangoro
+RNP2,RNP_2_06_1,Moramanga:car RNS_44 Ambatondrazaka) / RNT_23A,Car: Andasibe,111.350,136.167,24.817,RB,Toamasina,,,Moramanga,Alaotra-Mangoro
+RNP2,RNP_2_06_2,Car: Andasibe,Beforona,136.167,158.565,22.398,RB,Toamasina,,,Moramanga,Alaotra-Mangoro
+RNP2,RNP_2_06_3,Beforona,Antongombato: limite subdi 33/31,158.565,191.000,32.435,RB,Toamasina,,,Moramanga,Alaotra-Mangoro
+RNP2,RNP_2_07_a,Antongombato: limite subdi 33/31,Antsapanana: Car RN11A (vatomandry),191.000,218.186,27.186,RB,Toamasina,,,Brickaville,Atsinanana
+RNP2,RNP_2_07_b_1,Antsapanana: Car RN11A (vatomandry),car RP_9A (Mahatsara-Brickaville),218.186,222.000,3.814,RB,Toamasina,,,Brickaville,Atsinanana
+RNP2,RNP_2_07_b_2,car RP_9A (Mahatsara-Brickaville),car RP_10A (Anivorano),222.000,245.000,23.000,RB,Toamasina,,,Brickaville,Atsinanana
+RNP2,RNP_2_07_b_3,car RP_10A (Anivorano),Brickaville: Passage à niveau,245.000,247.700,2.700,RB,Toamasina,,,Brickaville,Atsinanana
+RNP2,RNP_2_08_1,Brickaville:Passage à niveau,Pont Brickaville: riv RIANILA (car RP_9A (Mahatsara)),247.700,248.500,0.800,RB,Toamasina,,,Brickaville,Atsinanana
+RNP2,RNP_2_08_2,Pont Brickaville: riv RIANILA (car RP_9A (Mahatsara)),Brickaville:car RP_15A (Ambila Lemaitso),248.500,250.000,1.500,RB,Toamasina,,,Brickaville,Atsinanana
+RNP2,RNP_2_08_3,Brickaville:car RP_15A (Ambila Lemaitso),Limite subdi 31/28,250.000,281.000,31.000,RB,Toamasina,,,Brickaville,Atsinanana
+RNP2,RNP_2_09_1,Limite subdi 31/28,car RP_11A (Ambinaninony ),281.000,283.500,2.500,RB,Toamasina,,,Brickaville,Atsinanana
+RNP2,RNP_2_09_2_a,car RP_11A (Ambinaninony ),Pont,283.500,319.000,35.500,RB,Toamasina,,,Brickaville / Toamasina II,Atsinanana
+RNP2,RNP_2_09_2_b,Pont,Pont: riv Fanandrahana,319.000,327.200,8.200,RB,Toamasina,,,Toamasina II,Atsinanana
+RNP2,RNP_2_09_2_c,Pont : riv Fanandrahana,Camp militaire,327.200,345.800,18.600,RB,Toamasina,,,Toamasina II,Atsinanana
+RNP2,RNP_2_10,Camp militaire,Toamasina (car N5),345.800,348.922,3.122,RB,Toamasina,,,Toamasina I,Atsinanana
+RNP2,RNP_2_11_a,Toamasina (car N5),Pont Toamasina: riv IVONDRO,348.922,349.447,0.525,RB,Toamasina,,,Toamasina I,Atsinanana
+RNP2,RNP_2_11_b,Pont Toamasina: riv IVONDRO,Port Toamasina,349.447,352.729,3.282,RB,Toamasina,,,Toamasina I,Atsinanana
+RNP4,RNP_4_01_1,Antananarivo (Gare Soarano),Antanimena : Rond point,0.000,0.900,0.900,RB,Antananarivo,,,Antananarivo Renivohitra,Analamanga
+RNP4,RNP_4_01_2,Antanimena : Rond point,Ankazomanga: car  Antohomadinika -  67 ha,0.900,1.200,0.300,RB,Antananarivo,,,Antananarivo Renivohitra,Analamanga
+RNP4,RNP_4_01_3,Ankazomanga: car  Antohomadinika -  67 ha,Ambohimanarina: car Alarobia - Route des Hydrocarbures,1.200,3.800,2.600,RB,Antananarivo,,,Antananarivo Renivohitra,Analamanga
+RNP4,RNP_4_01_4,Ambohimanarina: car Alarobia - Route des Hydrocarbures,Andranomena: car RN58A ( route digue),3.800,9.000,5.200,RB,Antananarivo,,,Antananarivo Renivohitra,Analamanga
+RNP4,RNP_4_02_1,Andranomena: car RN58A ( route digue),Ambohibao : car RP_35T (Piscine provinciale),9.000,10.400,1.400,RB,Antananarivo,,,Antananarivo Renivohitra / Ambohidratrimo,Analamanga
+RNP4,RNP_4_02_2,Ambohibao : car RP_35T (Piscine provinciale),Talatamaty : car RNS_52 (Aéroport Ivato),10.400,11.800,1.400,RB,Antananarivo,,,Ambohidratrimo,Analamanga
+RNP4,RNP_4_02_3,Talatamaty : car RNS_52 (Aéroport Ivato),Ambohidratrimo: car RP_33T (_|_ Bretelle sur Ivato),11.800,16.000,4.200,RB,Antananarivo,,,Ambohidratrimo,Analamanga
+0,0,0,0,0,0,0,0,0,,,,
+'ARM/DG/DT/DEGR,1/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,,,,
+0,0,0,0,0,0,0,0,0,,,,
+Route,Section,Debut,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,,,District,Région
+RNP4,RNP_4_02_4,Ambohidratrimo: car RP_33T (_|_ Bretelle sur Ivato),Ambohidratrimo : car RP_32T,16.000,16.500,0.500,RB,Antananarivo,,,Ambohidratrimo,Analamanga
+RNP4,RNP_4_03_1,Ambohidratrimo : car RP_32T,Mahitsikely: car RP_31T (Iarinarivo),16.500,21.200,4.700,RB,Antananarivo,,,Ambohidratrimo,Analamanga
+RNP4,RNP_4_03_2,Mahitsikely: car RP_31T (Iarinarivo),Andakana :car RP_37T,21.200,23.900,2.700,RB,Antananarivo,,,Ambohidratrimo,Analamanga
+RNP4,RNP_4_03_3,Andakana :car RP_37T,Mahitsy :car RP_31T (Iarinarivo),23.900,31.900,8.000,RB,Antananarivo,,,Ambohidratrimo,Analamanga
+RNP4,RNP_4_04_1,Mahitsy :car RP_31T (Iarinarivo),Ampanotokana: car RNT_36 (Miantso),31.900,35.618,3.718,RB,Antananarivo,,,Ambohidratrimo,Analamanga
+RNP4,RNP_4_04_2,Ampanotokana: car RNT_36 (Miantso),Andranovelona: Limite Subdi 01/06,35.618,48.000,12.382,RB,Antananarivo,,,Ambohidratrimo,Analamanga
+RNP4,RNP_4_05_1,Andranovelona: Limite Subdi 01/06,Car RP_44T (Fihaonana ),48.000,52.300,4.300,RB,Antananarivo,,,Ankazobe,Analamanga
+RNP4,RNP_4_05_2,Car RP_44T (Fihaonana ),Car RP_43T (Fihaonana),52.300,55.900,3.600,RB,Antananarivo,,,Ankazobe,Analamanga
+RNP4,RNP_4_05_3,Car RP_43T (Fihaonana),Car RP_42T (Mahavelona),55.900,58.000,2.100,RB,Antananarivo,,,Ankazobe,Analamanga
+RNP4,RNP_4_05_4,Car RP_42T (Mahavelona),Car RP_44T (Fihaonana),58.000,64.200,6.200,RB,Antananarivo,,,Ankazobe,Analamanga
+RNP4,RNP_4_05_5,Car RP_44T (Fihaonana),Car RP_46T (Antotohazo),64.200,82.400,18.200,RB,Antananarivo,,,Ankazobe,Analamanga
+RNP4,RNP_4_05_6,Car RP_46T (Antotohazo),Car RP_42T (Ambohitromby),82.400,88.900,6.500,RB,Antananarivo,,,Ankazobe,Analamanga
+RNP4,RNP_4_05_7_a,Car RP_42T (Ambohitromby),Pont: riv Andranobe,88.900,93.500,4.600,RB,Antananarivo,,,Ankazobe,Analamanga
+RNP4,RNP_4_05_7_b,Pont: riv Andranobe,Ankazobe: car RP_38T (Talata Angavo),93.500,96.000,2.500,RB,Antananarivo,,,Ankazobe,Analamanga
+RNP4,RNP_4_06_1,Ankazobe: car RP_38T (Talata Angavo),Car RP_40T (Maharidaza),96.000,114.200,18.200,RB,Antananarivo,,,Ankazobe,Analamanga
+RNP4,RNP_4_06_2_a,Car RP_40T (Maharidaza),Pont: riv Manankazo,114.200,121.500,7.300,RB,Antananarivo,,,Ankazobe,Analamanga
+RNP4,RNP_4_06_2_b,Pont: riv Manankazo,Manerinerina: car RP_41T,121.500,146.000,24.500,RB,Antananarivo,,,Ankazobe,Analamanga
+RNP4,RNP_4_06_3,Manerinerina: car RP_41T,Ankarabe: car RP_38T (Kiangara),146.000,171.000,25.000,RB,Antananarivo,,,Ankazobe,Analamanga
+RNP4,RNP_4_06_4,Ankarabe: car RP_38T (Kiangara),Limite Provinces 01/04,171.000,180.000,9.000,RB,Antananarivo,,,Ankazobe,Analamanga
+RNP4,RNP_4_07_1_a,Limite Provinces 01/04,Pont : riv Mamokomita,180.000,201.900,21.900,RB,Mahajanga,,,Maevatanana,Betsiboka
+RNP4,RNP_4_07_1_b_1,Pont : riv Mamokomita,Pont Kamolandy: riv Kamolandy,201.900,227.600,25.700,RB,Mahajanga,,,Maevatanana,Betsiboka
+RNP4,RNP_4_07_1_b_2,Pont Kamolandy: riv Kamolandy,Antsiafabositra,227.600,259.700,32.100,RB,Mahajanga,,,Maevatanana,Betsiboka
+RNP4,RNP_4_07_1_b_3,Antsiafabositra,Andranobevava,259.700,291.000,31.300,RB,Mahajanga,,,Maevatanana,Betsiboka
+RNP4,RNP_4_07_1_b_4,Andranobevava,Car RNT_8C (Mahazoma),291.000,307.207,16.207,RB,Mahajanga,,,Maevatanana,Betsiboka
+RNP4,RNP_4_07_2,Car RNT_8C (Mahazoma),Maevatanana,307.207,313.873,6.666,RB,Mahajanga,,,Maevatanana,Betsiboka
+RNP4,RNP_4_08_a,Maevatanana,Pont BETSIBOKA : riv BETSIBOKA,313.873,336.700,22.827,RB,Mahajanga,,,Maevatanana,Betsiboka
+RNP4,RNP_4_08_b_1,Pont BETSIBOKA : riv BETSIBOKA,Ambalanjanakomby,336.700,374.674,37.974,RB,Mahajanga,,,Maevatanana,Betsiboka
+RNP4,RNP_4_08_b_2,Ambalanjanakomby,Limite subdi 22/27(PK402):car RNT_33A (Ambohibolo),374.674,402.400,27.726,RB,Mahajanga,,,Maevatanana,Betsiboka
+RNP4,RNP_4_09_a,Limite subdi 22/27(PK402):car RNT_33A (Ambohibolo),Pont KAMORO: riv KAMORO,402.400,405.900,3.500,RB,Mahajanga,,,Ambato Boeni,Boeny
+RNP4,RNP_4_09_b,Pont KAMORO: riv KAMORO,Ambondromamy: car RNP_6 (Antsiranana),405.900,409.868,3.968,RB,Mahajanga,,,Ambato Boeni,Boeny
+RNP4,RNP_4_10_1,Ambondromamy: car RNP_6 (Antsiranana),Andranofasika: car RNT_33B (Ambatoboëny),409.868,436.952,27.084,RB,Mahajanga,,,Ambato Boeni,Boeny
+RNP4,RNP_4_10_2,Andranofasika: car RNT_33B (Ambatoboëny),Limite Sub 27/21 (PK459),436.952,459.000,22.048,RB,Mahajanga,,,Ambato Boeni,Boeny
+RNP4,RNP_4_11_1,Limite Sub 27/21 (PK459),Amboromalandy: car RP_120M (Ambalabe),459.000,481.500,22.500,RB,Mahajanga,,,Mahajanga II,Boeny
+RNP4,RNP_4_11_2,Amboromalandy: car RP_120M (Ambalabe),Car RNT_8B (Marovoay),481.500,487.409,5.909,RB,Mahajanga,,,Mahajanga II,Boeny
+RNP4,RNP_4_12_a_1,Car RNT_8B (Marovoay),Car RP_102M (_|_ Ambalakida),487.409,544.500,57.091,RB,Mahajanga,,,Mahajanga II,Boeny
+RNP4,RNP_4_12_a_2,Car RP_102M (_|_ Ambalakida),car RIP 101 Boanamary,544.500,550.000,5.500,RB,Mahajanga,,,Mahajanga II,Boeny
+RNP4,RNP_4_12_b,car RIP 101 Boanamary,Usine SOTEMA,550.000,564.000,14.000,RB,Mahajanga,,,Mahajanga II / Mahajanga I,Boeny
+RNP4,RNP_4_13,Usine SOTEMA,Jardin Kayala,564.000,568.000,4.000,RB,Mahajanga,,,Mahajanga I,Boeny
+RNP4,RNP_4_14,Jardin Kayala,Port Mahajanga,568.000,570.330,2.330,RB,Mahajanga,,,Mahajanga I,Boeny
+RNP6s,RNP_6s_01_a,car RN4 (Ambondromamy),Pont: riv Mahajamba,0.000,30.100,30.100,RB,Mahajanga,,,Ambato Boeni,Boeny
+RNP6s,RNP_6s_01_b,Pont: riv Mahajamba,Ankaraobato (Mahasoa),30.100,32.000,1.900,RB,Mahajanga,,,Ambato Boeni,Boeny
+RNP6s,RNP_6s_02,Ankaraobato (Mahasoa),Mampikony: car RP_116D,32.000,81.000,49.000,RB,Mahajanga,,,Ambato Boeni / Mampikony,Boeny / Sofia
+RNP6s,RNP_6s_03_a,Mampikony: car RP_116D,Pont : riv Mampikony,81.000,126.000,45.000,RB,Mahajanga,,,Mampikony,Sofia
+RNP6s,RNP_6s_03_b,Pont : riv Mampikony,Port Bergé : car RP_116M (Marovato),126.000,157.000,31.000,RT,Mahajanga,,,Mampikony / Port-Bergé,Sofia
+RNP6s,RNP_6s_04_a,Port Bergé : car RP_116M (Marovato),Pont SOFIA: riv SOFIA,157.000,178.100,21.100,RB,Mahajanga,,,Port-Bergé,Sofia
+0,0,0,0,0,0,0,0,0,,,,
+'ARM/DG/DT/DEGR,2/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,,,,
+0,0,0,0,0,0,0,0,0,,,,
+Route,Section,Debut,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,,,District,Région
+RNP6s,RNP_6s_04_b,Pont SOFIA: riv SOFIA,Pont: riv Marozano,178.100,234.100,56.000,RB,Mahajanga,,,Port-Bergé,Sofia
+RNP6s,RNP_6s_04_c,Pont: riv Marozano,Limite subdi 24/23,234.100,236.200,2.100,RB,Mahajanga,,,Port-Bergé,Sofia
+RNP6s,RNP_6s_05_1_a,Limite subdi 24/23,Pont : riv Doroa,236.200,253.000,16.800,RB,Mahajanga,,,Antsohihy,Sofia
+RNP6s,RNP_6s_05_1_b,Pont : riv Doroa,Pont : riv Doroa (2ème croisement),253.000,264.000,11.000,RB,Mahajanga,,,Antsohihy,Sofia
+RNP6s,RNP_6s_05_2_a,Pont : riv Doroa (2ème croisement),Car RNT_31A,264.000,264.600,0.600,RB,Mahajanga,,,Antsohihy,Sofia
+RNP6s,RNP_6s_05_2_b,Car RNT_31A,Pont: riv Tsinjomorona,264.600,265.800,1.200,RB,Mahajanga,,,Antsohihy,Sofia
+RNP6s,RNP_6s_05_2_c,Pont: riv Tsinjomorona,Entréé Antsohihy,265.800,279.000,13.200,RB,Mahajanga,,,Antsohihy,Sofia
+RNP6s,RNP_6s_06_1,Entréé Antsohihy,Car RNS_32 (Befandriana Nord),279.000,286.600,7.600,RB,Mahajanga,,,Antsohihy,Sofia
+RNP6s,RNP_6s_06_2,Car RNS_32 (Befandriana Nord),car RN31 (Ankazobetsihay),286.600,295.000,8.400,RB,Mahajanga,,,Antsohihy,Sofia
+RNP6s,RNP_6s_07_1,car RN31 (Ankazobetsihay),Pont : riv Angavokely,295.000,314.600,19.600,RB,Mahajanga,,,Antsohihy,Sofia
+RNP6s,RNP_6s_07_2,Pont : riv Angavokely,Andranosamonta Limite SPTP 04/02: car RP_110M Andranosamonta,314.600,358.000,43.400,RB,Mahajanga,,,Antsohihy,Sofia
+RNP6s,RNP_6s_08_a,Andranosamonta Limite SPTP 04/02: car RP_110M Andranosamonta,Pont : riv Manongarivo,358.000,360.700,2.700,RB,Antsiranana,,,Ambanja,Diana
+RNP6s,RNP_6s_08_b,Pont : riv Manongarivo,Pont: riv Andranomalaza,360.700,388.900,28.200,RB,Antsiranana,,,Ambanja,Diana
+RNP6s,RNP_6s_08_c,Pont: riv Andranomalaza,Djangoa (PK diego 260+300): car RP_124D (Tsiroanimandidy),388.900,448.400,59.500,RB,Antsiranana,,,Ambanja,Diana
+RNP6n,RNP_6n_34,Djangoa (PK diego 260+300): car RP_124D (Tsiroanimandidy),"Matsaborimamelona (Pkdiego 242,300)",448.400,466.400,18.000,RB,Antsiranana,,,Ambanja,Diana
+RNP6n,RNP_6n_33,"Matsaborimamelona (Pkdiego 242,300)",Pont: SAMBIRANO,466.400,469.400,3.000,RB,Antsiranana,,,Ambanja,Diana
+RNP6n,RNP_6n_32,Pont: SAMBIRANO,Ambanja: car RP_13D,469.400,469.700,0.300,RB,Antsiranana,,,Ambanja,Diana
+RNP6n,RNP_6n_31,Ambanja: car RP_13D,Ambalavelona: car RNS_30 (Antsahapano),469.700,477.700,8.000,RB,Antsiranana,,,Ambanja,Diana
+RNP6n,RNP_6n_30,Ambalavelona: car RNS_30 (Antsahapano),Ambaliha: car RP_16D (Antafiambotry),477.700,494.200,16.500,RB,Antsiranana,,,Ambanja,Diana
+RNP6n,RNP_6n_29,Ambaliha: car RP_16D (Antafiambotry),Pont: riv Ambazoana,494.200,510.200,16.000,RB,Antsiranana,,,Ambanja,Diana
+RNP6n,RNP_6n_28,Pont: riv Ambazoana,Car RP_123D (Antanimandry),510.200,535.600,25.400,RB,Antsiranana,,,Ambanja,Diana
+RNP6n,RNP_6n_27,Car RP_123D (Antanimandry),Pont: riv IFASY,535.600,538.400,2.800,RB,Antsiranana,,,Ambanja,Diana
+RNP6n,RNP_6n_26,Pont: riv IFASY,Car RP_21D (Anaborano Ifasy),538.400,540.400,2.000,RB,Antsiranana,,,Ambanja,Diana
+RNP6n,RNP_6n_25,Car RP_21D (Anaborano Ifasy),Limite subdi 09/08 (PKdiego166 Beramanja),540.400,542.700,2.300,RB,Antsiranana,,,Ambanja,Diana
+RNP6n,RNP_6n_24,Limite subdi 09/08 (PKdiego166 Beramanja),Antsoa-Ambohibory: car RP_118D(Bobatanty),542.700,563.500,20.800,RB,Antsiranana,,,Ambilobe,Diana
+RNP6n,RNP_6n_23,Antsoa-Ambohibory: car RP_118D(Bobatanty),Car RIP6 (Sengaloka),563.500,566.700,3.200,RB,Antsiranana,,,Ambilobe,Diana
+RNP6n,RNP_6n_22,Car RIP6 (Sengaloka),Ambilobe: car RP_115D (Matsaborilava ),566.700,568.500,1.800,RB,Antsiranana,,,Ambilobe,Diana
+RNP6n,RNP_6n_21,Ambilobe: car RP_115D (Matsaborilava ),Pont: riv MAHAVAVY,568.500,569.600,1.100,RB,Antsiranana,,,Ambilobe,Diana
+RNP6n,RNP_6n_20,Pont: riv MAHAVAVY,Ambilobe: car RNS_5A (Ambakirano),569.600,572.700,3.100,RB,Antsiranana,,,Ambilobe,Diana
+RNP6n,RNP_6n_19,Ambilobe: car RNS_5A (Ambakirano),Car RP_121D (Andranofotsy),572.700,580.300,7.600,RB,Antsiranana,,,Ambilobe,Diana
+RNP6n,RNP_6n_18,Car RP_121D (Andranofotsy),Marivorahona: car RP_114D (Tanambao),580.300,585.800,5.500,RB,Antsiranana,,,Ambilobe,Diana
+RNP6n,RNP_6n_17,Marivorahona: car RP_114D (Tanambao),Pont: riv MANANJEBA,585.800,586.200,0.400,RB,Antsiranana,,,Ambilobe,Diana
+RNP6n,RNP_6n_16,Pont: riv MANANJEBA,Limite subdi 08/07,586.200,594.700,8.500,RB,Antsiranana,,,Ambilobe,Diana
+RNP6n,RNP_6n_15,Limite subdi 08/07,Ambondromifehy,594.700,615.700,21.000,RB,Antsiranana,,,Antsiranana II,Diana
+RNP6n,RNP_6n_14,Ambondromifehy,Anivorano nord:Car RP_12D (Tsarakibany ),615.700,633.700,18.000,RB,Antsiranana,,,Antsiranana II,Diana
+RNP6n,RNP_6n_13,Anivorano nord:Car RP_12D (Tsarakibany ),Anivorano Nord: car RP_109D (Antanavo),633.700,636.100,2.400,RB,Antsiranana,,,Antsiranana II,Diana
+RNP6n,RNP_6n_12,Anivorano Nord: car RP_109D (Antanavo),Anivorano Nord: car RP_110D (Amparihy),636.100,637.700,1.600,RB,Antsiranana,,,Antsiranana II,Diana
+RNP6n,RNP_6n_11,Anivorano Nord: car RP_110D (Amparihy),Antsakoabe: car RP_5D (Antsalaka),637.700,648.700,11.000,RB,Antsiranana,,,Antsiranana II,Diana
+RNP6n,RNP_6n_10,Antsakoabe: car RP_5D (Antsalaka),Amboditetezana: car RP_110D (Antserasera ),648.700,652.700,4.000,RB,Antsiranana,,,Antsiranana II,Diana
+RNP6n,RNP_6n_9,Amboditetezana: car RP_110D (Antserasera ),Pont: riv Saharenana,652.700,654.100,1.400,RB,Antsiranana,,,Antsiranana II,Diana
+RNP6n,RNP_6n_8,Pont: riv Saharenana,Car RP_104D (Anketrakabe),654.100,667.900,13.800,RB,Antsiranana,,,Antsiranana II,Diana
+RNP6n,RNP_6n_7,Car RP_104D (Anketrakabe),Andrafiabe: car RP_25D (Ambolobozokely),667.900,672.600,4.700,RB,Antsiranana,,,Antsiranana II,Diana
+RNP6n,RNP_6n_6,Andrafiabe: car RP_25D (Ambolobozokely),Ankitsakalaninaomby: car RP_106D (Ankelimavoly),672.600,676.700,4.100,RB,Antsiranana,,,Antsiranana II,Diana
+RNP6n,RNP_6n_5,Ankitsakalaninaomby: car RP_106D (Ankelimavoly),Mahavanona: car RP_108D (Ankerana ),676.700,683.000,6.300,RB,Antsiranana,,,Antsiranana II,Diana
+RNP6n,RNP_6n_4,Mahavanona: car RP_108D (Ankerana ),Antanamintarana atm: cr RP_9D (Joffreville ),683.000,696.700,13.700,RB,Antsiranana,,,Antsiranana II,Diana
+0,0,0,0,0,0,0,0,0,,,,
+'ARM/DG/DT/DEGR,3/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,,,,
+0,0,0,0,0,0,0,0,0,,,,
+Route,Section,Debut,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,,,District,Région
+RNP6n,RNP_6n_3,Antanamintarana atm: cr RP_9D (Joffreville ),Antsiranana Enceinte TP : car RP_3D (Anamakia),696.700,705.700,9.000,RB,Antsiranana,,,Antsiranana II / Antsiranana I,Diana
+RNP6n,RNP_6n_2,Antsiranana Enceinte TP : car RP_3D (Anamakia),Antsiranana: Port Maritime,705.700,708.700,3.000,RB,Antsiranana,,,Antsiranana I,Diana
+RNP7,RNP_7_01_1,Antananarivo (Gare Soarano),Rond Point Anosy,0.000,2.300,2.300,RB,Antananarivo,,,Antananarivo Renivohitra,Analamanga
+RNP7,RNP_7_01_2,Rond Point Anosy,Ankadimbahoaka: car RNS_58A (route digue),2.300,5.000,2.700,RB,Antananarivo,,,Antananarivo Renivohitra,Analamanga
+RNP7,RNP_7_02_1,Ankadimbahoaka: car RNS_58A (route digue),Pont Tanjombato : riv IKOPA,5.000,6.500,1.500,RB,Antananarivo,,,Antananarivo Renivohitra,Analamanga
+RNP7,RNP_7_02_2,Pont : riv IKOPA,Andoharanofotsy: car RP_154T (Ambohijanaka),6.500,9.300,2.800,RB,Antananarivo,,,Antananarivo Atsimondrano,Analamanga
+RNP7,RNP_7_03_1,Andoharanofotsy: car RP_154T (Ambohijanaka),Resto gasy (Passage supérieure) :car RP_11T (Ambohijanaka),9.300,16.100,6.800,RB,Antananarivo,,,Antananarivo Atsimondrano,Analamanga
+RNP7,RNP_7_03_2,Resto gasy (Passage supérieure) :car RP_11T (Ambohijanaka),Ambatofotsy: car RP_17T (Ankazobe ),16.100,21.100,5.000,RB,Antananarivo,,,Antananarivo Atsimondrano,Analamanga
+RNP7,RNP_7_03_3,Ambatofotsy: car RP_17T (Ankazobe ),Pont Sisaony Ambatofotsy:Car RP20 (Andramasina)/RP_8T (Ambohijoky),21.100,22.000,0.900,RB,Antananarivo,,,Antananarivo Atsimondrano,Analamanga
+RNP7,RNP_7_04_1_a,Pont Sisaony Ambatofotsy:Car RP20 (Andramasina)/RP_8T (Ambohijoky),Pont : Andromba,22.000,34.900,12.900,RB,Antananarivo,,,Antananarivo Atsimondrano / Ambatolampy,Analamanga / Vakinankaratra
+RNP7,RNP_7_04_1_b,Pont : Andromba,behenjy: car RP_71T / RP_74T,34.900,43.200,8.300,RB,Antananarivo,,,Ambatolampy,Vakinankaratra
+RNP7,RNP_7_04_2,behenjy: car RP_71T / RP_74T,Andriambilany :car RP_77T,43.200,55.300,12.100,RB,Antananarivo,,,Ambatolampy,Vakinankaratra
+RNP7,RNP_7_04_3,Andriambilany :car RP_77T,Ambatolampy: car RP_72T,55.300,67.300,12.000,RB,Antananarivo,,,Ambatolampy,Vakinankaratra
+RNP7,RNP_7_04_4,Ambatolampy: car RP_72T,Ambatolampy: car RP_76T,67.300,68.700,1.400,RB,Antananarivo,,,Ambatolampy,Vakinankaratra
+RNP7,RNP_7_04_5,Ambatolampy: car RP_76T,Ambatolampy: car RP_157T (Tsiafajavona),68.700,69.400,0.700,RB,Antananarivo,,,Ambatolampy,Vakinankaratra
+RNP7,RNP_7_05_1,Ambatolampy: car RP_157T (Tsiafajavona),Ambohimandroso: car RP_115T / RP_120T,69.400,88.100,18.700,RB,Antananarivo,,,Ambatolampy / Antanifotsy,Vakinankaratra
+RNP7,RNP_7_05_2,Ambohimandroso: car RP_115T / RP_120T,Ampitatafika: car RP_114T (Ambatotsipihina),88.100,97.900,9.800,RB,Antananarivo,,,Antanifotsy,Vakinankaratra
+RNP7,RNP_7_05_3,Ampitatafika: car RP_114T (Ambatotsipihina),Ampitatafika car RP_117T (Andakandrano),97.900,102.800,4.900,RB,Antananarivo,,,Antanifotsy,Vakinankaratra
+RNP7,RNP_7_05_4,Ampitatafika car RP_117T (Andakandrano),Ilempona: car RNT_26 (Antanifotsy),102.800,108.572,5.772,RB,Antananarivo,,,Antanifotsy,Vakinankaratra
+RNP7,RNP_7_05_5,Ilempona: car RNT_26 (Antanifotsy),Limite subdi 02/05,108.572,110.000,1.428,RB,Antananarivo,,,Antanifotsy,Vakinankaratra
+RNP7,RNP_7_06_1,Limite subdi 02/05,Kelivozona:car RP_131T,110.000,126.300,16.300,RB,Antananarivo,,,Antsirabe II,Vakinankaratra
+RNP7,RNP_7_06_2,Kelivozona:car RP_131T,Sambaina: car RNS_43,126.300,131.500,5.200,RB,Antananarivo,,,Antsirabe II,Vakinankaratra
+RNP7,RNP_7_06_3,Sambaina: car RNS_43,car  RP_126T( Morarano),131.500,152.000,20.500,RB,Antananarivo,,,Antsirabe II,Vakinankaratra
+RNP7,RNP_7_06_4,car  RP_126T( Morarano),Andranomanelatra: car RP_129T (Ambano),152.000,153.200,1.200,RB,Antananarivo,,,Antsirabe II,Vakinankaratra
+RNP7,RNP_7_06_5,Andranomanelatra: car RP_129T (Ambano),Car RP_125T (Ambano),153.200,161.900,8.700,RB,Antananarivo,,,Antsirabe II,Vakinankaratra
+RNP7,RNP_7_06_6,Car RP_125T (Ambano),Entrée Antsirabe: car RNS_34,161.900,167.000,5.100,RB,Antananarivo,,,Antsirabe II,Vakinankaratra
+RNP7,RNP_7_07,Entrée Antsirabe: car RNS_34,Sortie Antsirabe: car RP_122T (Soanindrariny),167.000,172.000,5.000,RB,Antananarivo,,,Antsirabe I,Vakinankaratra
+RNP7,RNP_7_08,Sortie Antsirabe: car RP_122T (Soanindrariny),Vinanikarena: car RP_124T,172.000,181.000,9.000,RB,Antananarivo,,,Antsirabe I / Antsirabe II,Vakinankaratra
+RNP7,RNP_7_09,Vinanikarena: car RP_124T,Antalaviana: limite Régions 01/03,181.000,202.000,21.000,RB,Antananarivo,,,Antsirabe II,Vakinankaratra
+RNP7,RNP_7_10_1_a,Antalaviana: limite Régions 01/03,Pont Fatihita : riv MANIA,202.000,233.600,31.600,RB,Fianarantsoa,,,Ambositra,Amoron'i Mania
+RNP7,RNP_7_10_1_b,Pont Fatihita : riv MANIA,Ikelikapona: car RNS_41 (Fandriana),233.600,252.700,19.100,RB,Fianarantsoa,,,Ambositra,Amoron'i Mania
+RNP7,RNP_7_10_2,Ikelikapona: car RNS_41 (Fandriana),Entrée Ambositra: car RP_3F (Imady),252.700,256.000,3.300,RB,Fianarantsoa,,,Ambositra,Amoron'i Mania
+RNP7,RNP_7_11,Entrée Ambositra: car RP_3F (Imady),Sortie Ambositra car RP_502F (Andina),256.000,260.000,4.000,RB,Fianarantsoa,,,Ambositra,Amoron'i Mania
+RNP7,RNP_7_12__2,Ivato: car RNT_35 (Ambatofinandrahana)/ RNT_47 (Antoetra),Soamandroso: Car  RNT_46,274.000,307.400,33.400,RB,Fianarantsoa,,,Ambositra,Amoron'i Mania
+RNP7,RNP_7_12__4,Soamandroso: Car  RNT_46,Limite subdi 14/13,307.400,309.000,1.600,RB,Fianarantsoa,,,Ambositra,Amoron'i Mania
+RNP7,RNP_7_12_1,Sortie Ambositra car RP_502F (Andina),Pont Ivato : riv Ivato,260.000,272.600,12.600,RB,Fianarantsoa,,,Ambositra,Amoron'i Mania
+RNP7,RNP_7_12_2,Pont Ivato : riv Ivato,Ivato: car RNT_35 (Ambatofinandrahana)/ RNT_47 (Antoetra),272.600,274.000,1.400,RB,Fianarantsoa,,,Ambositra,Amoron'i Mania
+RNP7,RNP_7_13_1,Limite subdi 14/13,Car RP_402F,309.000,323.400,14.400,RB,Fianarantsoa,,,Ambohimahasoa,Haute Matsiatra
+RNP7,RNP_7_13_2_b,Car RP_402F,Pont : riv Fanindrona,323.400,326.700,3.300,RB,Fianarantsoa,,,Ambohimahasoa,Haute Matsiatra
+RNP7,RNP_7_13_2_c,Pont : riv Fanindrona,Car RP_404F (Vohiposa ),326.700,326.800,0.100,RB,Fianarantsoa,,,Ambohimahasoa,Haute Matsiatra
+RNP7,RNP_7_13_3,Car RP_404F (Vohiposa ),Ambohimahasoa: car RP_401F (Sahave),326.800,350.000,23.200,RB,Fianarantsoa,,,Ambohimahasoa,Haute Matsiatra
+RNP7,RNP_7_14_1,Ambohimahasoa: car RP_401F (Sahave),car RNS_25,350.000,357.000,7.000,RB,Fianarantsoa,,,Ambohimahasoa,Haute Matsiatra
+RNP7,RNP_7_14_2,Car RNS_25,Car RN45 (Alakamisy Ambohimaha),357.000,382.700,25.700,RB,Fianarantsoa,,,Ambohimahasoa / Lalangina,Haute Matsiatra
+RNP7,RNP_7_15_1,Car RN45 (Alakamisy Ambohimaha),Ambalakely: car RP_115F (Sahambavy),382.700,397.400,14.700,RB,Fianarantsoa,,,Lalangina,Haute Matsiatra
+RNP7,RNP_7_15_2_a,Ambalakely: car RP_115F (Sahambavy),Pont : riv  Matsiatra,397.400,398.000,0.600,RB,Fianarantsoa,,,Lalangina,Haute Matsiatra
+0,0,0,0,0,0,0,0,0,,,,
+'ARM/DG/DT/DEGR,4/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,,,,
+0,0,0,0,0,0,0,0,0,,,,
+Route,Section,Debut,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,,,District,Région
+RNP7,RNP_7_15_2_b,Pont : riv  Matsiatra,Ankofafalahy: car RP_114F,398.000,402.400,4.400,RB,Fianarantsoa,,,Lalangina / Fianarantsoa I,Haute Matsiatra
+RNP7,RNP_7_15_3,Ankofafalahy: car RP_114F,Car RP_102F (Université Andrainjato),402.400,406.500,4.100,RB,Fianarantsoa,,,Fianarantsoa I,Haute Matsiatra
+RNP7,RNP_7_15_4,Car RP_102F (Université Andrainjato),Entrée Fianarantsoa: Car RNT_42,406.500,408.000,1.500,RB,Fianarantsoa,,,Fianarantsoa I,Haute Matsiatra
+RNP7,RNP_7_16,Entrée Fianarantsoa: Car RNT_42,Sortie Fianarantsoa,408.000,414.000,6.000,RB,Fianarantsoa,,,Fianarantsoa I,Haute Matsiatra
+RNP7,RNP_7_17_a_1,Sortie Fianarantsoa,Soaindrana: car RP_107F (Andoharanomaintso),414.000,418.000,4.000,RB,Fianarantsoa,,,Fianarantsoa I / Vohibato,Haute Matsiatra
+RNP7,RNP_7_17_a_2,Soaindrana: car RP_107F (Andoharanomaintso),Talata Ampano: car RP_110F (Alakamisy Itenina),418.000,424.800,6.800,RB,Fianarantsoa,,,Vohibato,Haute Matsiatra
+RNP7,RNP_7_17_a_3,Talata Ampano: car RP_110F (Alakamisy Itenina),Andranotakatra: car RP_108F(Andoharanomaintso ),424.800,431.800,7.000,RB,Fianarantsoa,,,Vohibato,Haute Matsiatra
+RNP7,RNP_7_17_a_4,Andranotakatra: car RP_108F(Andoharanomaintso ),Andranovorivato: car RP_109F (Vohimarina),431.800,435.700,3.900,RB,Fianarantsoa,,,Vohibato,Haute Matsiatra
+RNP7,RNP_7_17_a_5,Andranovorivato: car RP_109F (Vohimarina),Ambalavao: car RP_201F (Ambohimahasina),435.700,459.800,24.100,RB,Fianarantsoa,,,Vohibato / Ambalavao,Haute Matsiatra
+RNP7,RNP_7_17_b_1,Ambalavao: car RP_201F (Ambohimahasina),Ambalavao: car RP_203F (Sendrisoa),459.800,460.900,1.100,RB,Fianarantsoa,,,Ambalavao,Haute Matsiatra
+RNP7,RNP_7_17_b_2,Ambalavao: car RP_203F (Sendrisoa),Anara : car RP_206F (Manambolo),460.900,476.700,15.800,RB,Fianarantsoa,,,Ambalavao,Haute Matsiatra
+RNP7,RNP_7_17_b_3,Anara : car RP_206F (Manambolo),Tanambao: car RP_209F (Vohitsaoka),476.700,498.100,21.400,RB,Fianarantsoa,,,Ambalavao,Haute Matsiatra
+RNP7,RNP_7_17_b_4,Tanambao: car RP_209F (Vohitsaoka),Pont Ankaramena: riv Zomandao,498.100,506.700,8.600,RB,Fianarantsoa,,,Ambalavao,Haute Matsiatra
+RNP7,RNP_7_18_1,Pont Ankaramena: riv Zomandao,Mafaitra: car RP_205F (Andonaka),506.700,519.900,13.200,RB,Fianarantsoa,,,Ambalavao,Haute Matsiatra
+RNP7,RNP_7_18_2_a,Mafaitra: car RP_205F (Andonaka),Pont : riv Sahambano1,519.900,520.400,0.500,RB,Fianarantsoa,,,Ambalavao,Haute Matsiatra
+RNP7,RNP_7_18_2_b,Pont : riv Sahambano1,PK 529 Limite subdi 13/20,520.400,529.000,8.600,RB,Fianarantsoa,,,Ambalavao,Haute Matsiatra
+RNP7,RNP_7_19-22_1,PK 529 Limite subdi 13/20,car RNS_27 (Iakora),529.000,596.000,67.000,RB,Fianarantsoa,,,Ihosy,Ihorombe
+RNP7,RNP_7_19-22_2,car RNS_27 (Iakora),Ihosy: car RP_306F (Analaliry),596.000,598.900,2.900,RB,Fianarantsoa,,,Ihosy,Ihorombe
+RNP7,RNP_7_23_1_a,Ihosy: car RP_306F (Analaliry),Pont Ihosy : riv Ihosy,598.900,601.000,2.100,RB,Fianarantsoa,,,Ihosy,Ihorombe
+RNP7,RNP_7_23_1_b,Pont Ihosy : riv Ihosy,Ankily: car RP_303F (Katonia),601.000,603.600,2.600,RB,Fianarantsoa,,,Ihosy,Ihorombe
+RNP7,RNP_7_23_2,Ankily: car RP_303F (Katonia),Car RNS_13 Ambovombe,603.600,615.902,12.302,RB,Fianarantsoa,,,Ihosy,Ihorombe
+RNP7,RNP_7_23_3_a,Car RNS_13 Ambovombe,Pont : riv Ihazofotsy,615.902,617.600,1.698,RB,Fianarantsoa,,,Ihosy,Ihorombe
+RNP7,RNP_7_23_3_b,Pont : riv Ihazofotsy,Kelivondraka,617.600,620.000,2.400,RB,Fianarantsoa,,,Ihosy,Ihorombe
+RNP7,RNP_7_24,Kelivondraka,PK659,620.000,659.000,39.000,RB,Fianarantsoa,,,Ihosy,Ihorombe
+RNP7,RNP_7_25_a_1_a,PK659,Pont: riv Andiolava,659.000,661.000,2.000,RB,Fianarantsoa,,,Ihosy,Ihorombe
+RNP7,RNP_7_25_a_1_b,Pont: riv Andiolava,Car RP_304F (Satrokala),661.000,673.900,12.900,RB,Fianarantsoa,,,Ihosy,Ihorombe
+RNP7,RNP_7_25_a_2,Car RP_304F (Satrokala),Ranohira: car RP_305F (Iloto),673.900,693.400,19.500,RB,Fianarantsoa,,,Ihosy,Ihorombe
+RNP7,RNP_7_25_b_a,Ranohira: car RP_305F (Iloto),Pont Ilakaka: riv Ilakaka,693.400,726.300,32.900,RB,Fianarantsoa,,,Ihosy,Ihorombe
+RNP7,RNP_7_25_b_b,Pont Ilakaka: riv Ilakaka,Limite Régions 03/06,726.300,737.000,10.700,RB,Fianarantsoa,,,Ihosy,Ihorombe
+RNP7,RNP_7_26_1,Limite Régions 03/06,Sakaraha: car RNT_15,737.000,797.036,60.036,RB,Toliara,,,Sakaraha,Atsimo-Andrefana
+RNP7,RNP_7_26_2,Sakaraha: car RNT_15,Sakaraha: car RP_230U (Antanimora),797.036,796.000,-1.036,RB,Toliara,,,Sakaraha,Atsimo-Andrefana
+RNP7,RNP_7_27_a_1,Sakaraha: car RP_230U (Antanimora),Car RP_226U (Mihaiky),796.000,824.900,28.900,RB,Toliara,,,Sakaraha / Toliara II,Atsimo-Andrefana
+RNP7,RNP_7_27_a_2,Car RP_226U (Mihaiky),Andranovory :car ( RNS_10 (Ambovombe),824.900,850.100,25.200,RB,Toliara,,,Toliara II,Atsimo-Andrefana
+RNP7,RNP_7_27_b,Andranovory (car N10),Limite subdi 36/44,850.100,856.000,5.900,RB,Toliara,,,Toliara II,Atsimo-Andrefana
+RNP7,RNP_7_28_a_1,Limite subdi 36/44,Car RP_228 (Ambohimahavelona),856.000,905.800,49.800,RB,Toliara,,,Toliara II,Atsimo-Andrefana
+RNP7,RNP_7_28_a_2,Car RP_228 (Ambohimahavelona),Ankoronga: car RP_229U (St Augustin),905.800,912.000,6.200,RB,Toliara,,,Toliara II,Atsimo-Andrefana
+RNP7,RNP_7_28_b,Ankoronga: car RP_229U (St Augustin),Entrée Toliara: Maison de faritany,912.000,923.000,11.000,RB,Toliara,,,Toliara II,Atsimo-Andrefana
+RNP7,RNP_7_29,Entrée Toliara: Maison de faritany,Port Toliara,923.000,931.679,8.679,RB,Toliara,,,Toliara I,Atsimo-Andrefana
+RNS1,RNS_1_01,Antananarivo (Gare Soarano),Rond point Anosy,0.000,2.500,2.500,RB,Antananarivo,,,Antananarivo Renivohitra,Analamanga
+RNS1,RNS_1_02,Rond point Anosy,Car  RN58A Anosizato,2.500,5.000,2.500,RB,Antananarivo,,,Antananarivo Renivohitra,Analamanga
+RNS1,RNS_1_03_1,Car  RN58A Anosizato,Car RP_1T (Ampanefy),5.000,6.000,1.000,RB,Antananarivo,,,Antananarivo Renivohitra,Analamanga
+RNS1,RNS_1_03_2,Car RP_1T (Ampanefy),Anosizato: car RP_8T Ankadivoribe,6.000,8.000,2.000,RB,Antananarivo,,,Antananarivo Renivohitra,Analamanga
+RNS1,RNS_1_03_3,Anosizato: car RP_8T Ankadivoribe,Ampitatafika: car RP_9T (Alatsinainy Ambazaha),8.000,13.000,5.000,RB,Antananarivo,,,Antananarivo Renivohitra / Antananarivo Atsimondrano,Analamanga
+RNS1,RNS_1_03_4,Ampitatafika: car RP_9T (Alatsinainy Ambazaha),Fenoarivo: car RP_7T (Ambohijafy),13.000,15.000,2.000,RB,Antananarivo,,,Antananarivo Atsimondrano,Analamanga
+RNS1,RNS_1_04,Fenoarivo: car RP_7T (Ambohijafy),Imeritsiatosika,15.000,27.150,12.150,RB,Antananarivo,,,Antananarivo Atsimondrano / Arivonimamo,Analamanga / Itasy
+0,0,0,0,0,0,0,0,0,,,,
+'ARM/DG/DT/DEGR,5/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,,,,
+0,0,0,0,0,0,0,0,0,,,,
+Route,Section,Debut,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,,,District,Région
+RNS1,RNS_1_05_1,Imeritsiatosika,Imeritsiatosika: car RP_71T (sabotsy),27.150,33.000,5.850,RB,Antananarivo,,,Arivonimamo,Itasy
+RNS1,RNS_1_05_2,Imeritsiatosika: car RP_71T (sabotsy),Arivonimamo,33.000,48.474,15.474,RB,Antananarivo,,,Arivonimamo,Itasy
+RNS1,RNS_1_06_1,Arivonimamo,Car RP_85T (Ambohitrambo),48.474,47.000,-1.474,RB,Antananarivo,,,Arivonimamo,Itasy
+RNS1,RNS_1_06_2,Car RP_85T (Ambohitrambo),Car RP_95T (Zoma Bealoka - Soavimbazaha),47.000,60.000,13.000,RB,Antananarivo,,,Arivonimamo,Itasy
+RNS1,RNS_1_06_3,Car RP_95T (Zoma Bealoka - Soavimbazaha),Limite subdi 02/03,60.000,73.200,13.200,RB,Antananarivo,,,Arivonimamo,Itasy
+RNS1,RNS_1_07_1,Limite subdi 02/03,Ambatofolaka:car RP_83aT (Mandiavato),73.200,78.600,5.400,RB,Antananarivo,,,Miarinarivo,Itasy
+RNS1,RNS_1_07_2,Ambatofolaka:car RP_83aT (Mandiavato),Garabe: car RP_103T(Antanetibe),78.600,85.300,6.700,RB,Antananarivo,,,Miarinarivo,Itasy
+RNS1,RNS_1_07_3,Garabe: car RP_103T(Antanetibe),Miarinarivo: car RP_94T/RP_100T,85.300,96.000,10.700,RB,Antananarivo,,,Miarinarivo,Itasy
+RNS1,RNS_1_08_1,Miarinarivo,Analavory: carRP_93T (Anosibe Ifanja),96.000,110.165,14.165,RB,Antananarivo,,,Miarinarivo,Itasy
+RNS1,RNS_1_08_2,Analavory: carRP_93T (Anosibe Ifanja),Car RN43 (Analavory),110.165,111.065,0.900,RB,Antananarivo,,,Miarinarivo,Itasy
+RNS1,RNS_1_09,Car RN43 (Analavory),Car RN1 bis,111.065,115.334,4.269,RB,Antananarivo,,,Miarinarivo,Itasy
+RNS1,RNS_1_10_1,Car RN1 bis,Alakamisy :car RP_96T (Andolofotsy),115.334,160.300,44.966,RT,Antananarivo,,,Miarinarivo,Itasy
+RNS1,RNS_1_10_2,Alakamisy :car RP_96T (Andolofotsy),Limite subdi 03/04,160.300,185.000,24.700,RT,Antananarivo,,,Miarinarivo,Itasy
+RNS1,RNS_1_11_1,Limite subdi 03/04,Androtra: car RP_108T (RNS_1bis Fanjakamandroso),185.000,197.500,12.500,RT,Antananarivo,,,Tsiroanomandidy,Bongolava
+RNS1,RNS_1_11_2,Androtra: car RP_108T (RNS_1bis Fanjakamandroso),Car RIP90,197.500,211.000,13.500,RT,Antananarivo,,,Tsiroanomandidy,Bongolava
+RNS1,RNS_1_12,Car RIP90,Tsiroanomandidy,211.000,241.000,30.000,RT,Antananarivo,,,Tsiroanomandidy,Bongolava
+RNS10,RNS_10_01_1,Car RN7 (Andranovory),Vatolatsaka : car RP_225U (Beraketa),0.000,26.000,26.000,RT,Toliara,,,Toliara II / Betioky Sud,Atsimo-Andrefana
+RNS10,RNS_10_01_2,Vatolatsaka : car RP_225U (Beraketa),Inanavy: car RP_110U (Bezaha),26.000,42.000,16.000,RT,Toliara,,,Betioky Sud,Atsimo-Andrefana
+RNS10,RNS_10_01_3,Inanavy: car RP_110U (Bezaha),Ihotry: car RNT_17a (Bezaha),42.000,61.000,19.000,RT,Toliara,,,Betioky Sud,Atsimo-Andrefana
+RNS10,RNS_10_02,Ihotry: car RNT_17a (Bezaha),Betioky: car RP_231U (Miary),61.000,90.000,29.000,RT,Toliara,,,Betioky Sud,Atsimo-Andrefana
+RNS10,RNS_10_03_1,Betioky: car RP_231U (Miary),Ambatry: car RP_106U (Soamanonga ),90.000,104.800,14.800,RT,Toliara,,,Betioky Sud,Atsimo-Andrefana
+RNS10,RNS_10_03_2,Ambatry: car RP_106U (Soamanonga ),Ankilimalangy,104.800,137.600,32.800,RT,Toliara,,,Betioky Sud / Ampanihy Ouest,Atsimo-Andrefana
+RNS10,RNS_10_03_3,Ankilimalangy,Ejeda: car RP_234U (Gogogogo),137.600,173.100,35.500,RT,Toliara,,,Ampanihy Ouest,Atsimo-Andrefana
+RNS10,RNS_10_03_4,Ejeda: car RP_234U (Gogogogo),Benavandra: Limite subdi 44/37,173.100,222.000,48.900,RT,Toliara,,,Ampanihy Ouest,Atsimo-Andrefana
+RNS10,RNS_10_04,Benavandra: Limite subdi 44/37,Ampanihy : car RP_235U (Etrobeke),222.000,226.000,4.000,RT,Toliara,,,Ampanihy Ouest,Atsimo-Andrefana
+RNS10,RNS_10_05,Ampanihy : car RP_235U (Etrobeke),Tranoroa : car RP_250U ( Betioky - Bekily),226.000,267.000,41.000,RT,Toliara,,,Ampanihy Ouest / Beloha Androy,Atsimo-Andrefana / Androy
+RNS10,RNS_10_06_1,Tranoroa : car RP_250U ( Betioky - Bekily),Maromaso,267.000,291.000,24.000,RT,Toliara,,,Beloha Androy,Androy
+RNS10,RNS_10_06_2,Maromaso,Car RP_265U (Anena),291.000,320.000,29.000,RT,Toliara,,,Beloha Androy,Androy
+RNS10,RNS_10_06_3,Car RP_265U (Anena),Beloha: car RP_237U (Ampotaka),320.000,323.200,3.200,RT,Toliara,,,Beloha Androy,Androy
+RNS10,RNS_10_07_1,Beloha: car RP_237U (Ampotaka),Ananakarahitsy,323.200,345.700,22.500,RT,Toliara,,,Beloha Androy,Androy
+RNS10,RNS_10_07_2,Ananakarahitsy,Tsihombe : car RP_251U (Anjeba)/RP_238U (Soramena)/RP_115U (Faux Cap),345.700,374.000,28.300,RT,Toliara,,,Beloha Androy / Tsihombe,Androy
+RNS10,RNS_10_08_1,Tsihombe : car RP_251U (Anjeba)/RP_238U (Soramena)/RP_115U (Faux Cap),Car RP_267U (Antaritarika),374.000,381.000,7.000,RT,Toliara,,,Tsihombe,Androy
+RNS10,RNS_10_08_2,Car RP_267U (Antaritarika),Ambondro: car RP_275U (Laparoy)/RP_273U (Antanimihery),381.000,434.000,53.000,RT,Toliara,,,Tsihombe / Ambovombe Androy,Androy
+RNS10,RNS_10_09,Ambondro: car RP_275U (Laparoy)/RP_273U (Antanimihery),Ambovombe,434.000,472.000,38.000,RT,Toliara,,,Ambovombe Androy,Androy
+RNS11,RNS_11_01,Car RN25 PK160,Andranomborondolo: car RNT_24,0.000,4.000,4.000,RB,Fianarantsoa,,,Mananjary,Vatovavy
+RNS11,RNS_11_02_1,Andranomborondolo: car RNT_24,Ambodikininina: car RP_1006F ( Marosangy),4.000,28.800,24.800,RT,Fianarantsoa,,,Mananjary,Vatovavy
+RNS11,RNS_11_02_2,Ambodikininina: car RP_1006F ( Marosangy),Ambohimandroso: car RP_1005F (Marofototra),28.800,34.000,5.200,RT,Fianarantsoa,,,Mananjary,Vatovavy
+RNS11,RNS_11_03_1,Ambohimandroso: car RP_1005F (Marofototra),Ambandrika: car RP_901F (Sahavato),34.000,77.800,43.800,RT,Fianarantsoa,,,Mananjary / Nosy Varika,Vatovavy
+RNS11,RNS_11_03_2,Ambandrika: car RP_901F (Sahavato),Sarina : car RP_903F (Fiadanana),77.800,96.000,18.200,RT,Fianarantsoa,,,Nosy Varika,Vatovavy
+RNS11,RNS_11_03_3,Sarina : car RP_903F (Fiadanana),Nosy Varika,96.000,101.000,5.000,RT,Fianarantsoa,,,Nosy Varika,Vatovavy
+RNS12,RNS_12_01_a_1,Car RN25 (Irondro),Car RP_1011F (Anosiparihy),0.000,11.000,11.000,RB,Fianarantsoa,,,Mananjary,Vatovavy
+RNS12,RNS_12_01_a_2,Car RP_1011F (Anosiparihy),Car : RP_1012F (Sandrohy),11.000,26.000,15.000,RB,Fianarantsoa,,,Mananjary,Vatovavy
+RNS12,RNS_12_01_a_3,Car : RP_1012F (Sandrohy),Analavory: car RP_1106F (Ampasimanjeva),26.000,44.000,18.000,RB,Fianarantsoa,,,Mananjary / Manakara,Vatovavy / Fitovinany
+RNS12,RNS_12_01_a_4,Analavory: car RP_1106F (Ampasimanjeva),Vohilava: car RP_1105F (Ankarimalaza),44.000,52.300,8.300,RB,Fianarantsoa,,,Manakara,Fitovinany
+RNS12,RNS_12_01_a_5,Vohilava: car RP_1105F (Ankarimalaza),Sahasondry: car RP_1103F (Sahasinaka),52.300,57.300,5.000,RB,Fianarantsoa,,,Manakara,Fitovinany
+0,0,0,0,0,0,0,0,0,,,,
+'ARM/DG/DT/DEGR,6/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,,,,
+0,0,0,0,0,0,0,0,0,,,,
+Route,Section,Debut,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,,,District,Région
+RNS12,RNS_12_01_a_6,Sahasondry: car RP_1103F (Sahasinaka),Marofarihy,57.300,84.000,26.700,RB,Fianarantsoa,,,Manakara,Fitovinany
+RNS12,RNS_12_01_b,Marofarihy,Manakara,84.000,103.000,19.000,RB,Fianarantsoa,,,Manakara,Fitovinany
+RNS12,RNS_12_02_1,Manakara,Car RP_1101F (Lokomby),103.000,118.700,15.700,RB,Fianarantsoa,,,Manakara,Fitovinany
+RNS12,RNS_12_02_2,Car RP_1101F (Lokomby),Vohipeno: car RP_1201F (Lokomby),118.700,146.000,27.300,RB,Fianarantsoa,,,Manakara / Vohipeno,Fitovinany
+RNS12,RNS_12_02_3,Vohipeno: car RP_1201F (Lokomby),Vohitromby : car RP_1204F (Ivato Savana),146.000,148.700,2.700,RB,Fianarantsoa,,,Vohipeno,Fitovinany
+RNS12,RNS_12_03_1,Vohitromby : car RP_1204F (Ivato Savana),Vohitindy: car RP_1203F (vohilava),148.700,151.200,2.500,RB,Fianarantsoa,,,Vohipeno,Fitovinany
+RNS12,RNS_12_03_2,Vohitindy: car RP_1203F (vohilava),Limite subdi 17/19,151.200,188.000,36.800,RB,Fianarantsoa,,,Vohipeno,Fitovinany
+RNS12,RNS_12_04_1,Limite subdi 17/19,Farafangana: car RNS_27 (Vondrozo),188.000,204.242,16.242,RB,Fianarantsoa,,,Farafangana,Atsimo-Atsinanana
+RNS12,RNS_12_04_2,Farafangana: car RNS_27 (Vondrozo),Farafangana,204.242,218.000,13.758,RB,Fianarantsoa,,,Farafangana,Atsimo-Atsinanana
+RNS12,RNS_12_05,Farafangana,Limite subdi 19/16,218.000,254.000,36.000,RB,Fianarantsoa,,,Farafangana,Atsimo-Atsinanana
+RNS12,RNS_12_06_a_1,Limite subdi 19/16,Anambotaka: car RP_1405F(Ankarana),254.000,259.000,5.000,RB,Fianarantsoa,,,Vangaindrano,Atsimo-Atsinanana
+RNS12,RNS_12_06_a_2,Anambotaka: car RP_1405F(Ankarana),car RP 1501 (Vondrozo),259.000,291.000,32.000,RB,Fianarantsoa,,,Vangaindrano,Atsimo-Atsinanana
+RNS12,RNS_12_06_b,car RP 1501 (Vondrozo),Pont Mananara,291.000,298.000,7.000,RB,Fianarantsoa,,,Vangaindrano,Atsimo-Atsinanana
+RNS12,RNS_12_07,Pont Mananara,Vangaindrano,298.000,298.000,0.000,RT,Fianarantsoa,,,Vangaindrano,Atsimo-Atsinanana
+RNS13,RNS_13_01_1,Car RN7 (PK613),Andrera,0.000,38.000,38.000,RT,Fianarantsoa,,,Ihosy,Ihorombe
+RNS13,RNS_13_01_2,Andrera,Limite Régions 03/06 (Iampety),38.000,57.000,19.000,RT,Fianarantsoa,,,Ihosy,Ihorombe
+RNS13,RNS_13_02_1,Limite Régions 03/06 (Iampety),Anaviavy: car RP_240U (Fandranarivo),57.000,101.000,44.000,RT,Toliara,,,Betroka,Anosy
+RNS13,RNS_13_02_2,Anaviavy: car RP_240U (Fandranarivo),Entrée Betroka: car RP_242U (Ivahona),101.000,118.000,17.000,RT,Toliara,,,Betroka,Anosy
+RNS13,RNS_13_03,Entrée Betroka: car RP_242U (Ivahona),Sortie Betroka: car RP_243U (Mahabo),118.000,120.000,2.000,RT,Toliara,,,Betroka,Anosy
+RNS13,RNS_13_04_1,Sortie Betroka: car RP_243U (Mahabo),Marovato : carRP_241U (Analamary),120.000,126.000,6.000,RT,Toliara,,,Betroka,Anosy
+RNS13,RNS_13_04_2,Marovato : carRP_241U (Analamary),Hazofotsy,126.000,158.200,32.200,RT,Toliara,,,Betroka,Anosy
+RNS13,RNS_13_04_3,Hazofotsy,Isoanala : car RP_245U (Anivorano),158.200,198.000,39.800,RT,Toliara,,,Betroka,Anosy
+RNS13,RNS_13_05_1,Isoanala : car RP_245U (Anivorano),Car RP_244U (Sakorihy),198.000,201.000,3.000,RT,Toliara,,,Betroka,Anosy
+RNS13,RNS_13_05_2,Car RP_244U (Sakorihy),Manankoliva : car RNT_17 (Bekily),201.000,223.000,22.000,RT,Toliara,,,Betroka / Bekily,Anosy / Androy
+RNS13,RNS_13_06_1,Manankoliva : car RNT_17 (Bekily),Car RP_246U (Besohihy),223.000,236.000,13.000,RT,Toliara,,,Bekily,Androy
+RNS13,RNS_13_06_2,Car RP_246U (Besohihy),Beraketa,236.000,246.000,10.000,RT,Toliara,,,Bekily,Androy
+RNS13,RNS_13_07_1,Beraketa,Ampamata: RP_117U ( Imanombo),246.000,281.000,35.000,RT,Toliara,,,Bekily,Androy
+RNS13,RNS_13_07_2,Ampamata: RP_117U ( Imanombo),Car RP_249U (Bekitro),281.000,311.000,30.000,RT,Toliara,,,Bekily,Androy
+RNS13,RNS_13_07_3,Car RP_249U (Bekitro),Antanimora Limite subd 43/37/ car RP_251U (Anjeba),311.000,323.000,12.000,RT,Toliara,,,Bekily / Ambovombe Androy,Androy
+RNS13,RNS_13_08_1,Antanimora Limite subd 43/37/ car RP_251U (Anjeba),Car RP_275U (Laparoy),323.000,325.000,2.000,RT,Toliara,,,Ambovombe Androy,Androy
+RNS13,RNS_13_08_2,Car RP_275U (Laparoy),Ambaliandro,325.000,348.000,23.000,RT,Toliara,,,Ambovombe Androy,Androy
+RNS13,RNS_13_08_3,Ambaliandro,Androhondroho: limite subd 37/38,348.000,378.000,30.000,RT,Toliara,,,Ambovombe Androy,Androy
+RNS13,RNS_13_09,Limite subd 37/38,Ambovombe: car RNS_10/car RP_255U/carRP_21/carRP_276U,378.000,384.539,6.539,RB,Toliara,,,Ambovombe Androy,Androy
+RNS13,RNS_13_10_1,Ambovombe: car RNS_10/car RP_255U/carRP_21/car RP_276U,Amboasary,384.539,406.000,21.461,RB,Toliara,,,Amboasary Sud,Anosy
+RNS13,RNS_13_10_2,Amboasary,Imatsaky: car RP_254U (Berenty),406.000,417.763,11.763,RB,Toliara,,,Amboasary Sud,Anosy
+RNS13,RNS_13_10_3,Imatsaky: car RP_254U (Berenty),Amboasary: car RP_107U/car RP_259U,417.763,420.000,2.237,RB,Toliara,,,Amboasary Sud,Anosy
+RNS13,RNS_13_11,Amboasary: car RP_107U/car RP_259U,Manambaro: car RP_261U (Analapatsa I),420.000,462.000,42.000,RB,Toliara,,,Amboasary Sud / Tôlanaro,Anosy
+RNS13,RNS_13_12_a,Manambaro: car RP_261U (Analapatsa I),Soanierana: car RP_118U (Ifarantsa),462.000,480.000,18.000,RB,Toliara,,,Tôlanaro,Anosy
+RNS13,RNS_13_12_b_1,Soanierana: car RP_118U (Ifarantsa),Fort Dauphin:  car RP_277U (RNT_12a Antanifotsy),480.000,486.500,6.500,RB,Toliara,,,Tôlanaro,Anosy
+RNS13,RNS_13_12_b_2,Fort Dauphin:  car RP_277U (RNT_12a Antanifotsy),Fort Dauphin:  car RNT_12a,486.500,491.198,4.698,RB,Toliara,,,Tôlanaro,Anosy
+RNS1B,RNS_1Bis_01,Car RN1,Limite subdi 03/04,0.000,38.000,38.000,RB,Antananarivo,,,Miarinarivo,Itasy
+RNS1B,RNS_1Bis_02_1,Limite subdi 03/04,Car RP_108T (RNS_1 Androtsa),38.000,40.000,2.000,RB,Antananarivo,,,Tsiroanomandidy,Bongolava
+RNS1B,RNS_1Bis_02_2,Car RP_108T (RNS_1 Androtsa),Fanjakamandroso:car RP_108T ( Mahasolo),40.000,95.969,55.969,RB,Antananarivo,,,Tsiroanomandidy,Bongolava
+RNS1B,RNS_1Bis_02_3,Fanjakamandroso:car RP_108T ( Mahasolo),Andranomadio: car RP_107T (Belobaka),95.969,118.900,22.931,RT,Antananarivo,,,Tsiroanomandidy,Bongolava
+RNS1B,RNS_1Bis_02_4,Andranomadio: car RP_107T (Belobaka),Tsiroanomandidy,118.900,124.000,5.100,RT,Antananarivo,,,Tsiroanomandidy,Bongolava
+0,0,0,0,0,0,0,0,0,,,,
+'ARM/DG/DT/DEGR,7/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,,,,
+0,0,0,0,0,0,0,0,0,,,,
+Route,Section,Debut,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,,,District,Région
+RNS1B,RNS_1Bis_03_1,Tsiroanomandidy,Ankerana Atsimo,124.000,137.600,13.600,RT,Antananarivo,,,Tsiroanomandidy,Bongolava
+RNS1B,RNS_1Bis_03_2,Ankerana Atsimo,_|_ RIP89 (Ambatofotsibe),137.600,161.600,24.000,RT,Antananarivo,,,Tsiroanomandidy,Bongolava
+RNS1B,RNS_1Bis_04,_|_ RIP89 (Ambatofotsibe),Ambaravaranala,161.600,186.000,24.400,RT,Antananarivo,,,Fenoarivobe,Bongolava
+RNS1B,RNS_1Bis_05_1,Ambaravanala,Ambohitsaratelo-Bebao,186.000,205.200,19.200,RT,Antananarivo,,,Fenoarivobe,Bongolava
+RNS1B,RNS_1Bis_05_2,Ambohitsaratelo-Bebao,Beravina,205.200,265.800,60.600,RT,Mahajanga,,,Fenoarivobe / Morafenobe,Bongolava / Melaky
+RNS1B,RNS_1Bis_06_1,Beravina,Ambalavary,265.800,322.600,56.800,RT,Mahajanga,,,Morafenobe,Melaky
+RNS1B,RNS_1Bis_06_2,Ambalavary,|_ N8C (Bemahatazana),322.600,334.000,11.400,RT,Mahajanga,,,Morafenobe,Melaky
+RNS1B,RNS_1Bis_07_1,_|_ N8C (Bemahatazana),Pont: riv  Bemarivo,334.000,361.800,27.800,RT,Mahajanga,,,Morafenobe,Melaky
+RNS1B,RNS_1Bis_07_2_a,Pont: riv  Bemarivo,Ambonarabe,361.800,399.700,37.900,RT,Mahajanga,,,Morafenobe,Melaky
+RNS1B,RNS_1Bis_07_2_b,Ambonarabe,Amborokosy,399.700,445.800,46.100,RT,Mahajanga,,,Morafenobe,Melaky
+RNS1B,RNS_1Bis_07_3,Amborokosy,Car  RNT_8A,445.800,496.000,50.200,RT,Mahajanga,,,Morafenobe,Melaky
+RNS21,RNS_21_01_1,Ambodiatafa,Ifotatra,0.000,10.000,10.000,RB,Toamasina,,,Sainte-Marie,Analanjirofo
+RNS21,RNS_21_01_2,Ifotarta,Loukintsy,10.000,26.500,16.500,RB,Toamasina,,,Sainte-Marie,Analanjirofo
+RNS21,RNS_21_01_3,Loukintsy,Ambodifototra,26.500,40.000,13.500,RB,Toamasina,,,Sainte-Marie,Analanjirofo
+RNS21,RNS_21_02,Ambodifototra,Aniribe,40.000,54.000,14.000,RB,Toamasina,,,Sainte-Marie,Analanjirofo
+RNS25,RNS_25_01,_|_ RN7 (PK355),Amboditanimena PK20,0.000,20.000,20.000,RT,Fianarantsoa,,,Lalangina,Haute Matsiatra
+RNS25,RNS_25_02,Amboditanimena PK20,Limite subdi 13/15 (car n45 Vohipara),20.000,25.000,5.000,RB,Fianarantsoa,,,Ambohimahasoa,Haute Matsiatra
+RNS25,RNS_25_03_a,Limite subdi 13/15 (Vohiparara),Ranomafana,25.000,36.000,11.000,RB,Fianarantsoa,,,Ifanadiana,Vatovavy
+RNS25,RNS_25_03_b,Ranomafana,Ifanadiana,36.000,61.000,25.000,RB,Fianarantsoa,,,Ifanadiana,Vatovavy
+RNS25,RNS_25_04_1,Ifanadiana,Ambodihazo : car RP_801F ( Androrangavola),61.000,75.000,14.000,RB,Fianarantsoa,,,Ifanadiana,Vatovavy
+RNS25,RNS_25_04_2,Ambodihazo : car RP_801F ( Androrangavola),Limite subdi 15/18,75.000,90.000,15.000,RB,Fianarantsoa,,,Ifanadiana,Vatovavy
+RNS25,RNS_25_05_1,Limite subdi 15/18,Car RP_1007F (Sahandovoka),90.000,104.000,14.000,RB,Fianarantsoa,,,Mananjary,Vatovavy
+RNS25,RNS_25_05_2,Car RP_1007F (Sahandovoka),Car RN12 (Irondro),104.000,116.000,12.000,RB,Fianarantsoa,,,Mananjary,Vatovavy
+RNS25,RNS_25_06_a_1,_|_ RN12 (Irondro),Antsenavolo car RP_1009F (Ambalamainty )/ car RP_1010F (Ankaramila),116.000,125.000,9.000,RB,Fianarantsoa,,,Mananjary,Vatovavy
+RNS25,RNS_25_06_a_2,Antsenavolo car RP_1009F (Ambalamainty )/ car RP_1010F (Ankaramila),Car RP_1008F (Marokarima),125.000,150.000,25.000,RB,Fianarantsoa,,,Mananjary,Vatovavy
+RNS25,RNS_25_06_a_3,Car RP_1008F (Marokarima),Tsarafaritra: car RNS_11 (Nosy Varika),150.000,160.000,10.000,RB,Fianarantsoa,,,Mananjary,Vatovavy
+RNS25,RNS_25_06_b,Tsarafaritra: car RNS_11 (Nosy Varika),Mananjary,160.000,176.000,16.000,RB,Fianarantsoa,,,Mananjary,Vatovavy
+RNS27,RNS_27_01_1,Car RN7 Ihosy,Car RP_302F (Sakalalina),0.000,8.000,8.000,RT,Fianarantsoa,,,Ihosy,Ihorombe
+RNS27,RNS_27_01_2,Car RP_302F (Sakalalina),Analavoka: RNT_16 (Ranotsara),8.000,42.000,34.000,RT,Fianarantsoa,,,Ihosy / Iakora,Ihorombe
+RNS27,RNS_27_02,Analavoka: RNT_16 (Ranotsara),Radier Meanerahaka,42.000,47.000,5.000,RT,Fianarantsoa,,,Iakora,Ihorombe
+RNS27,RNS_27_03,Radier Meanerahaka,Ivohibe: car RP_1406F (Antambohobe),47.000,109.000,62.000,RT,Fianarantsoa,,,Iakora / Ivohibe,Ihorombe
+RNS27,RNS_27_04,Ivohibe: car RP_1406F (Antambohobe),Limite subdi 20/19,109.000,143.000,34.000,RT,Fianarantsoa,,,Ivohibe,Ihorombe
+RNS27,RNS_27_05,Limite subdi 20/19,Vondrozo : car RP_1403F (Kiangara),143.000,206.000,63.000,RT,Fianarantsoa,,,Vondrozo,Atsimo-Atsinanana
+RNS27,RNS_27_06_1,Vondrozo : car RP_1403F (Kiangara),Après Vondrozo : car RP_1501F,206.000,208.000,2.000,RT,Fianarantsoa,,,Vondrozo,Atsimo-Atsinanana
+RNS27,RNS_27_06_2,Après Vondrozo : car RP_1501F,Tsararano : car RP_1402F ( Bac Manampatrana),208.000,261.000,53.000,RT,Fianarantsoa,,,Vondrozo,Atsimo-Atsinanana
+RNS27,RNS_27_07,Tsararano : car RP_1402F ( Bac Manampatrana),Car RN12,261.000,272.000,11.000,RT,Fianarantsoa,,,Vondrozo / Farafangana,Atsimo-Atsinanana
+RNS3,RNS_3_01,Antananarivo (Gare Soarano),Ambatomainty,0.000,3.000,3.000,RB,Antananarivo,,,Antananarivo Renivohitra / Antananarivo Avaradrano,Analamanga
+RNS3,RNS_3_02_1,Ambatomainty,car RP 15T (Fieferana),3.000,8.000,5.000,RB,Antananarivo,,,Antananarivo Avaradrano,Analamanga
+RNS3,RNS_3_02_2,car RP 15T (Fieferana),Pont entrée Sabotsy Namehana,8.000,9.000,1.000,RB,Antananarivo,,,Antananarivo Avaradrano,Analamanga
+RNS3,RNS_3_03_1,Pont entrée Sabotsy Namehana,Car RP_18T (Lazaina),9.000,13.000,4.000,RB,Antananarivo,,,Antananarivo Avaradrano,Analamanga
+RNS3,RNS_3_03_2,Car RP_18T (Lazaina),Car RN51 (Ambohimanga),13.000,16.000,3.000,RB,Antananarivo,,,Antananarivo Avaradrano,Analamanga
+RNS3,RNS_3_04,Car RN51 (Ambohimanga),Talata Volonondry,16.000,26.429,10.429,RB,Antananarivo,,,Antananarivo Avaradrano,Analamanga
+RNS3,RNS_3_05_a_1,Talata Volonondry,Car RP_19T  (Sadabe),26.429,28.000,1.571,RB,Antananarivo,,,Antananarivo Avaradrano,Analamanga
+RNS3,RNS_3_05_a_2,Car RP_19T  (Sadabe),Andriampamaky :car  RP64T  (Anjepy > Ambatomena),28.000,42.000,14.000,RB,Antananarivo,,,Antananarivo Avaradrano / Anjozorobe,Analamanga
+RNS3,RNS_3_05_b_1,Andriampamaky (carRP64T),Ankazondandy Car: RP_66T (Sadabe),42.000,46.700,4.700,RB,Antananarivo,,,Anjozorobe,Analamanga
+0,0,0,0,0,0,0,0,0,,,,
+'ARM/DG/DT/DEGR,8/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,,,,
+0,0,0,0,0,0,0,0,0,,,,
+Route,Section,Debut,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,,,District,Région
+RNS3,RNS_3_05_b_2,Ankazondandy Car: RP_66T (Sadabe),Mangamila (car RP55T),46.700,61.000,14.300,RB,Antananarivo,,,Anjozorobe,Analamanga
+RNS3,RNS_3_05_c_1,Mangamila (car RP55T),Car RP_58T Soavinarivo,61.000,62.000,1.000,RB,Antananarivo,,,Anjozorobe,Analamanga
+RNS3,RNS_3_05_c_2,Car RP_58T Soavinarivo,Ankazobe: car RP_56T (Amboasary Est),62.000,89.000,27.000,RB,Antananarivo,,,Ankazobe,Analamanga
+RNS3,RNS_3_05_c_3,Ankazobe: car RP_56T (Amboasary Est),Ankazobe centre : car RP_50T/car RP_57T,89.000,90.292,1.292,RB,Antananarivo,,,Ankazobe,Analamanga
+RNS30,RNS_30_01,Car RN6 (Ambalavelona),Car Rte d'Ankify/Antsahampano (Anjavibe),0.000,3.000,3.000,RB,Antsiranana,,,Ambanja,Diana
+RNS30,RNS_30_02,Car Rte d'Ankify/Antsahampano (Anjavibe),Ankify,3.000,20.377,17.377,RB,Antsiranana,,,Ambanja,Diana
+RNS30A,RNS_30A_01,Hellville car RNS_57,Ambatoloaka,0.000,7.000,7.000,RB,Antsiranana,,,Nosy Be,Diana
+RNS30A,RNS_30A_02,Ambatoloaka,Djamandjary,7.000,12.000,5.000,RB,Antsiranana,,,Nosy Be,Diana
+RNS30A,RNS_30A_03,Djamandjary,Andilana,12.000,25.739,13.739,RB,Antsiranana,,,Nosy Be,Diana
+RNS32,RNS_32_01_1,Car RN6 (Andilamena),Ambodimangambavy,0.000,31.000,31.000,RB,Mahajanga,,,Antsohihy,Sofia
+RNS32,RNS_32_01_2,Ambodimangambavy,Befandriana Nord,31.000,73.389,42.389,RB,Mahajanga,,,Befandriana Nord,Sofia
+RNS32,RNS_32_02,Befandriana Nord,Limite subdi 23/25 :Pont riv SOFIA,73.389,110.000,36.611,RB,Mahajanga,,,Befandriana Nord,Sofia
+RNS32,RNS_32_03_1,Limite subdi 23/25 :Pont riv SOFIA,Pont : riv Sandrangila,110.000,160.900,50.900,RB,Mahajanga,,,Mandritsara,Sofia
+RNS32,RNS_32_03_2,Pont : riv Sandrangila,Mandritsara,160.900,186.029,25.129,RB,Mahajanga,,,Mandritsara,Sofia
+RNS34,RNS_34_01,Ansirabe (Car N7),Car RIP134T,0.000,6.800,6.800,RB,Antananarivo,,,Antsirabe I / Antsirabe II,Vakinankaratra
+RNS34,RNS_34_02,Car RIP134,Betafo (Centre ville Firaisana),6.800,20.700,13.900,RB,Antananarivo,,,Betafo,Vakinankaratra
+RNS34,RNS_34_03_a_1,Betafo (Centre ville Firaisana),Soavina :car RP_136T,20.700,37.500,16.800,RB,Antananarivo,,,Betafo,Vakinankaratra
+RNS34,RNS_34_03_a_2,car: RP_136T,Matieloana : car RP_145T (Ambohimanambola),37.500,49.100,11.600,RB,Antananarivo,,,Mandoto,Vakinankaratra
+RNS34,RNS_34_03_a_3,Matieloana : car RP_145T (Ambohimanambola),Ankazomiriotra : car RP_143T (Fidirana),49.100,66.500,17.400,RB,Antananarivo,,,Mandoto,Vakinankaratra
+RNS34,RNS_34_03_a_4,Ankazomiriotra : car RP_143T (Fidirana),Mandoto (devant mairie),66.500,104.300,37.800,RB,Antananarivo,,,Mandoto,Vakinankaratra
+RNS34,RNS_34_03_b_1,Mandoto (devant mairie),Ambatotsipihina,104.300,121.760,17.460,RB,Antananarivo,,,Mandoto,Vakinankaratra
+RNS34,RNS_34_03_b_2,Ambatotsipihina,Limite Régions 01/06,121.760,165.500,43.740,RB,Antananarivo,,,Mandoto,Vakinankaratra
+RNS34,RNS_34_04_1,Limite Régions 01/06,Dabolava,165.500,182.902,17.402,RB,Toliara,,,Miandrivazo,Menabe
+RNS34,RNS_34_04_2,Dabolava,Miandrivazo: rond point vers centre ville,182.902,220.000,37.098,RB,Toliara,,,Miandrivazo,Menabe
+RNS34,RNS_34_05_1,Miandrivazo: rond point vers centre ville,Miandrivazo: car RP_201U (Manandaza),220.000,222.826,2.826,RB,Toliara,,,Miandrivazo,Menabe
+RNS34,RNS_34_05_2,Miandrivazo: car RP_201U (Manandaza),Ankotrofotsy Pont : riv Tsiribihina,222.826,253.900,31.074,RT,Toliara,,,Miandrivazo,Menabe
+RNS34,RNS_34_05_3,Ankotrofotsy Pont : riv Tsiribihina,Ambatolahy Pont: riv Mahavavy,253.900,280.300,26.400,RT,Toliara,,,Miandrivazo,Menabe
+RNS34,RNS_34_05_4,Ambatolahy Pont: riv TSIRIBIHINA,Andraketa Pont: riv Sakeny,280.300,294.000,13.700,RT,Toliara,,,Miandrivazo,Menabe
+RNS34,RNS_34_05_5,Andraketa Pont: riv Sakeny,Car RN35 (proche Malaimbandy),294.000,331.000,37.000,RT,Toliara,,,Miandrivazo / Mahabo,Menabe
+RNS35,RNS_35_07,Malaimbandy,Car RN34 (proche Malaimbandy),286.500,289.500,3.000,RB,Toliara,,,Mahabo,Menabe
+RNS35,RNS_35_08,Car RN34 (proche Malaimbandy),Limite subdi 40/39: pont,289.500,309.000,19.500,RB,Toliara,,,Mahabo,Menabe
+RNS35,RNS_35_09_a_1,Limite subdi 40/39,Ankilizato,309.000,353.276,44.276,RB,Toliara,,,Mahabo,Menabe
+RNS35,RNS_35_09_a_2,Ankilizato,Dabara: car RNT_9,353.276,386.200,32.924,RB,Toliara,,,Mahabo,Menabe
+RNS35,RNS_35_09_b_1,Dabara: car RNT_9,Apiatelo: car RP_208U ( Befotaka),386.200,393.000,6.800,RB,Toliara,,,Mahabo,Menabe
+RNS35,RNS_35_09_b_2,Apiatelo: car RP_208U ( Befotaka),Mahabo: centre ville,393.000,399.500,6.500,RB,Toliara,,,Mahabo,Menabe
+RNS35,RNS_35_10_a_1,Mahabo: centre ville,Car : RP_206U (Bevoay),399.500,405.300,5.800,RB,Toliara,,,Mahabo,Menabe
+RNS35,RNS_35_10_a_2,Car : RP_206U (Bevoay),Marofototra : car RNT_8 (Marofandilia),405.300,431.500,26.200,RB,Toliara,,,Mahabo / Morondava,Menabe
+RNS35,RNS_35_10_b,Marofototra : car RNT_8 (Marofandilia),Morondava: entrée ville,431.500,444.211,12.711,RB,Toliara,,,Morondava,Menabe
+RNS41,RNS_41_01_a,_|_ RN7 (PK252),Car RP_705F (Sahamadio),0.000,24.000,24.000,RB,Fianarantsoa,,,Ambositra / Fandriana,Amoron'i Mania
+RNS41,RNS_41_01_b,Car RP_705F (Sahamadio),Fandriana: car RP_703F (Miarinavaratra)/car RP_702F (Tsarazaza)/ car RP_701F (Sa,24.000,41.933,17.933,RB,Fianarantsoa,,,Fandriana,Amoron'i Mania
+RNS43,RNS_43_01,Car RN1 (Analavory),Ampefy,0.000,9.590,9.590,RB,Antananarivo,,,Miarinarivo / Soavinandriana,Itasy
+RNS43,RNS_43_02_1,Ampefy,Car RP_103T (Antanetibe),9.590,28.000,18.410,RB,Antananarivo,,,Soavinandriana,Itasy
+RNS43,RNS_43_02_2,Car RP_103T (Antanetibe),Soavinandriana,28.000,28.579,0.579,RB,Antananarivo,,,Soavinandriana,Itasy
+RNS43,RNS_43_03,Soavinandriana,Limite subdi 03/05,28.579,60.000,31.421,RT,Antananarivo,,,Soavinandriana,Itasy
+RNS43,RNS_43_04_1,Limite subdi 03/05,Car RP_150T ( Valabetokana),60.000,64.600,4.600,RT,Antananarivo,,,Faratsiho,Vakinankaratra
+0,0,0,0,0,0,0,0,0,,,,
+'ARM/DG/DT/DEGR,9/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,,,,
+0,0,0,0,0,0,0,0,0,,,,
+Route,Section,Debut,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,,,District,Région
+RNS43,RNS_43_04_2,Car RP_150T ( Valabetokana),Faratsiho: car RP_84T /RP_146T (Antsampanimahazo),64.600,89.000,24.400,RT,Antananarivo,,,Faratsiho,Vakinankaratra
+RNS43,RNS_43_05_a_1,Faratsiho: car RP_84T /RP_146T (Antsampanimahazo),car RP 151T (Bongatsara),89.000,94.300,5.300,RT,Antananarivo,,,Faratsiho,Vakinankaratra
+RNS43,RNS_43_05_a_2,car RP 151T (Bongatsara),Ambatondradama: car RP 151T  (Vinaninony),94.300,113.000,18.700,RT,Antananarivo,,,Faratsiho / Antsirabe II,Vakinankaratra
+RNS43,RNS_43_05_b,Ambatondradama: car RP 151T  (Vinaninony),Ambohibary: car RP_132T (Soahazo),113.000,132.000,19.000,RT,Antananarivo,,,Antsirabe II,Vakinankaratra
+RNS43,RNS_43_06,Ambohibary: car RP_132T (Soahazo),Sambaina (car RN7),132.000,136.000,4.000,RB,Antananarivo,,,Antsirabe II,Vakinankaratra
+RNS44,RNS_44_01_a_1,_|_ RN2 (Moramanga),Morarano Gara,0.000,19.999,19.999,RB,Toamasina,,,Moramanga,Alaotra-Mangoro
+RNS44,RNS_44_01_a_2,Morarano Gara,Amboasary Gare (carRP 20A),19.999,60.000,40.001,RT,Toamasina,,,Moramanga,Alaotra-Mangoro
+RNS44,RNS_44_01_b,Amboasary Gare (car RP 20A),Limite subdi 33/34,60.000,90.000,30.000,RT,Toamasina,,,Moramanga,Alaotra-Mangoro
+RNS44,RNS_44_02,Limite subdi 33/34,1er car RN3A (Vohidiala),90.000,133.830,43.830,RT,Toamasina,,,Ambatondrazaka,Alaotra-Mangoro
+RNS44,RNS_44_03_a,_|_ RN3A (Vohidiala),Ankazotsaravolo (car RP 290A),133.830,151.000,17.170,RB,Toamasina,,,Ambatondrazaka,Alaotra-Mangoro
+RNS44,RNS_44_03_b,Ankazotsaravolo (car RP 290A),Ambatondrazaka,151.000,159.044,8.044,RB,Toamasina,,,Ambatondrazaka,Alaotra-Mangoro
+RNS44,RNS_44_04_a,Ambatondrazaka,car RP 288A (Andreba),159.044,180.000,20.956,RT,Toamasina,,,Ambatondrazaka,Alaotra-Mangoro
+RNS44,RNS_44_04_b,Car RP 288A (Andreba),Ambatosoratra,180.000,184.000,4.000,RT,Toamasina,,,Ambatondrazaka,Alaotra-Mangoro
+RNS44,RNS_44_05,Ambatosoratra,Imerimandroso,184.000,206.000,22.000,RT,Toamasina,,,Ambatondrazaka,Alaotra-Mangoro
+RNS44,RNS_44_06,Imerimandroso,2ème car RN3A (Vohitraivo),206.000,226.000,20.000,RT,Toamasina,,,Ambatondrazaka,Alaotra-Mangoro
+RNS45,RNS_45_01_1,Car RN7 (Alakamisy Ambohimaha),Andovoka: car RP_112F (Sahambavy),0.000,6.700,6.700,RB,Fianarantsoa,,,Lalangina,Haute Matsiatra
+RNS45,RNS_45_01_2,Andovoka: car RP_112F (Sahambavy),Car RN 25 (Vohiparara),6.700,24.000,17.300,RB,Fianarantsoa,,,Lalangina / Ambohimahasoa,Haute Matsiatra
+RNS5,RNS_5_01_a,Tamatave  (Aéroport),IVOLOINA (car RP 7A / Bac ivoloina),0.000,6.000,6.000,RB,Toamasina,,,Toamasina I / Toamasina II,Atsinanana
+RNS5,RNS_5_01_b,IVOLOINA (car RP 7A / Bac ivoloina),Antaratasy (car nc212),6.000,45.000,39.000,RB,Toamasina,,,Toamasina II,Atsinanana
+RNS5,RNS_5_01_c,Antaratasy (car nc21),Foulpointe (car RP 3A),45.000,55.000,10.000,RB,Toamasina,,,Toamasina II,Atsinanana
+RNS5,RNS_5_02_a_1,Foulpointe (car RP 3A),Car RP_12A (Ampasimbe),55.000,61.000,6.000,RB,Toamasina,,,Toamasina II,Atsinanana
+RNS5,RNS_5_02_a_2,Car RP_12A (Ampasimbe),Mahabo,61.000,81.856,20.856,RB,Toamasina,,,Toamasina II,Atsinanana
+RNS5,RNS_5_02_c,Mahabo,Limite subdi 28/30 (car N22 Vavatenina),81.856,89.040,7.184,RB,Toamasina,,,Toamasina II,Atsinanana
+RNS5,RNS_5_03,Limite subdi 28/30 (car N22 Vavatenina),Fénérive Est :car RP_229A/RP_13A,89.040,98.000,8.960,RB,Toamasina,,,Fenerive Est,Analanjirofo
+RNS5,RNS_5_04_a_1,Fénérive Est :car RP_229A/RP_13A,Pont riv MANINGORY,98.000,118.000,20.000,RB,Toamasina,,,Fenerive Est,Analanjirofo
+RNS5,RNS_5_04_a_2,Pont riv MANINGORY,Anjahambe (car nc 226),118.000,134.000,16.000,RB,Toamasina,,,Fenerive Est,Analanjirofo
+RNS5,RNS_5_04_b,Anjahambe (car nc 226),Pont Menatany (car nc 235),134.000,157.000,23.000,RB,Toamasina,,,Fenerive Est / Soanierana Ivongo,Analanjirofo
+RNS5,RNS_5_04_c,Pont Menatany (car nc 235),Soanierana Ivongo: Bac riv Marimbona,157.000,162.702,5.702,RB,Toamasina,,,Soanierana Ivongo,Analanjirofo
+RNS5,RNS_5_05_1,Soanierana Ivongo: Bac riv Marimbona,Car RP_236A (Antanifotsy - Ambodiampana),162.702,170.000,7.298,RT,Toamasina,,,Soanierana Ivongo,Analanjirofo
+RNS5,RNS_5_05_2_1,Car RP_236A (Antanifotsy - Ambodiampana),Andragazaha: Bac riv SIMIANONA,170.000,172.000,2.000,RT,Toamasina,,,Soanierana Ivongo,Analanjirofo
+RNS5,RNS_5_05_2_2,Andragazaha: Bac riv SIMIANONA,Bac Fandrarazana,172.000,191.000,19.000,RT,Toamasina,,,Soanierana Ivongo,Analanjirofo
+RNS5,RNS_5_05_2_3,Bac Fandrarazana,Manompana,191.000,199.000,8.000,RT,Toamasina,,,Soanierana Ivongo,Analanjirofo
+RNS5,RNS_5_06_1,Manompana,Bac Anove,199.000,211.000,12.000,RT,Toamasina,,,Soanierana Ivongo / Mananara Nord,Analanjirofo / Ambatosoa
+RNS5,RNS_5_06_2,Bac Anove,Bac Manambato,211.000,222.000,11.000,RT,Toamasina,,,Mananara Nord,Ambatosoa
+RNS5,RNS_5_06_3,Bac Manambato,Antanambe,222.000,227.000,5.000,RT,Toamasina,,,Mananara Nord,Ambatosoa
+RNS5,RNS_5_06_4,Antanambe,bac Vahibe,227.000,239.000,12.000,RT,Toamasina,,,Mananara Nord,Ambatosoa
+RNS5,RNS_5_06_5,bac Vahibe,Limite subdi 30/29,239.000,250.000,11.000,RT,Toamasina,,,Mananara Nord,Ambatosoa
+RNS5,RNS_5_07,Limite subdi 30/29,Mananara Nord,250.000,283.000,33.000,RT,Toamasina,,,Mananara Nord,Ambatosoa
+RNS5,RNS_5_08,Mananara Nord,Bac riv Mananara /Car  NC 225 (Soavinarivo),283.000,291.000,8.000,RB,Toamasina,,,Mananara Nord,Ambatosoa
+RNS5,RNS_5_09_1,Bac riv Mananara /Car  NC 225 (Soavinarivo),Bac Fahambahy,291.000,299.000,8.000,RT,Toamasina,,,Mananara Nord,Ambatosoa
+RNS5,RNS_5_09_2,Bac Fahambahy,Bac Fontsimaro (RIV Manambolosy),299.000,315.000,16.000,RT,Toamasina,,,Mananara Nord,Ambatosoa
+RNS5,RNS_5_09_3,Bac Fontsimaro (RIV Manambolosy),Bac Fananehana,315.000,328.000,13.000,RT,Toamasina,,,Mananara Nord,Ambatosoa
+RNS5,RNS_5_09_4,Bac Fananehana,Rantabe : Car RP_219A (Andihizano),328.000,388.000,60.000,RT,Toamasina,,,Mananara Nord / Maroantsetra,Ambatosoa
+RNS5,RNS_5_09_5,Rantabe : Car RP_219A (Andihizano),Bac Rantabe,388.000,356.000,-32.000,RT,Toamasina,,,Maroantsetra,Ambatosoa
+RNS5,RNS_5_09_6,Bac Rantabe,Voloina,356.000,372.000,16.000,RT,Toamasina,,,Maroantsetra,Ambatosoa
+0,0,0,0,0,0,0,0,0,,,,
+'ARM/DG/DT/DEGR,10/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,,,,
+0,0,0,0,0,0,0,0,0,,,,
+Route,Section,Debut,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,,,District,Région
+RNS5,RNS_5_10_1,Voloina,Début Tronçon bitumé,372.000,387.000,15.000,RT,Toamasina,,,Maroantsetra,Ambatosoa
+RNS5,RNS_5_10_2,Début tronçon Bitumé,Maroantsetra,387.000,406.000,19.000,RB,Toamasina,,,Maroantsetra,Ambatosoa
+RNS52,RNS_52_01,Car RN4 (Talatamaty),Aéroport Ivato,0.000,6.000,6.000,RB,Antananarivo,,,Ambohidratrimo,Analamanga
+RNS57,RNS_57_01,Hellville car RN30A (ex RIP1),Fascene,0.000,11.322,11.322,RB,Antsiranana,,,Nosy Be,Diana
+RNS58A,RNS_58A_01_1,_|_ RN7 (Ankadimbahoaka),Anosizato : car  RNS_1,0.000,3.000,3.000,RB,Antananarivo,,,Antananarivo Renivohitra / Antananarivo Atsimondrano,Analamanga
+RNS58A,RNS_58A_01_2,Anosizato : car  RNS_1,_|_ RN7 (Ankadimbahoaka) - _|_ Sortie Sud 67 ha vers Itaosy,3.000,7.000,4.000,RB,Antananarivo,,,Antananarivo Renivohitra / Antananarivo Atsimondrano,Analamanga
+RNS58A,RNS_58A_02,_|_ Sortie Sud 67 ha vers Itaosy,_ RN4 (Andranomena),7.000,15.000,8.000,RB,Antananarivo,,,Antananarivo Renivohitra / Antananarivo Atsimondrano,Analamanga
+RNS5A,RNS_5A_01_a,Ambilobe,car RP 26 D (Ambakirano),0.000,11.600,11.600,RT,Antsiranana,,,Ambilobe,Diana
+RNS5A,RNS_5A_01_b_1,car RP 26 D (Ambakirano),Pont: riv MANANJEBA,11.600,12.200,0.600,RT,Antsiranana,,,Ambilobe,Diana
+RNS5A,RNS_5A_01_b_2,Pont: riv MANANJEBA,Betsiakabe,12.200,28.900,16.700,RT,Antsiranana,,,Ambilobe,Diana
+RNS5A,RNS_5A_01_c,Betsiakabe,Andrafialava,28.900,45.000,16.100,RT,Antsiranana,,,Ambilobe,Diana
+RNS5A,RNS_5A_02_1,Andrafialava,Ankaramy: car RP_117D (Mangily),45.000,50.200,5.200,RT,Antsiranana,,,Ambilobe,Diana
+RNS5A,RNS_5A_02_2,Ankaramy: car RP_117D (Mangily),Limite subdi 08/12: Pont: riv LOKIA,50.200,71.800,21.600,RT,Antsiranana,,,Ambilobe,Diana
+RNS5A,RNS_5A_03_1,Limite subdi 08/12: Pont: riv LOKIA,Pont: riv Manankolana,71.800,102.700,30.900,RT,Antsiranana,,,Vohemar,Sava
+RNS5A,RNS_5A_03_2,Pont: riv Manankolana,Daraina,102.700,107.000,4.300,RT,Antsiranana,,,Vohemar,Sava
+RNS5A,RNS_5A_04_1,Daraina,Madirobe: car  RP_31D (Anbanifilao),107.000,122.600,15.600,RT,Antsiranana,,,Vohemar,Sava
+RNS5A,RNS_5A_04_2,Madirobe: car  RP_31D (Anbanifilao),Pont: riv MANAMBATO,122.600,133.500,10.900,RT,Antsiranana,,,Vohemar,Sava
+RNS5A,RNS_5A_04_3,Pont: riv MANAMBATO,Pont Maintialaka : riv Maintialaka,133.500,158.100,24.600,RT,Antsiranana,,,Vohemar,Sava
+RNS5A,RNS_5A_04_4,Pont Maintialaka : riv Maintialaka,Ampasibajina :car RNT_59A (Androrona),158.100,159.000,0.900,RT,Antsiranana,,,Vohemar,Sava
+RNS5A,RNS_5A_05_1,Ampasibajina :car RNT_59A (Androrona),Pont : riv Manambery / Car RP_14D (Milanoa),159.000,169.200,10.200,RB,Antsiranana,,,Vohemar,Sava
+RNS5A,RNS_5A_05_2,Pont : riv Manambery / Car RP_14D (Milanoa),Pont Fanambana: riv FANAMBANA,169.200,182.000,12.800,RB,Antsiranana,,,Vohemar,Sava
+RNS5A,RNS_5A_06-9_a_1,Pont Fanambana: riv FANAMBANA,Analovana: RP_24D (Manakana),182.000,202.000,20.000,RB,Antsiranana,,,Vohemar,Sava
+RNS5A,RNS_5A_06-9_a_2,Analovana: RP_24D (Manakana),Ampanefena: car RP_23D (Ankotoba),202.000,230.000,28.000,RB,Antsiranana,,,Vohemar,Sava
+RNS5A,RNS_5A_06-9_b,Ampanefena: car RP_23D (Ankotoba),Pont Antsirabe N: riv Mahanara,230.000,247.000,17.000,RB,Antsiranana,,,Vohemar,Sava
+RNS5A,RNS_5A_06-9_c,Pont Antsirabe N: riv Mahanara,Limite subdi 12/11: Pont BEMARIVO,247.000,287.800,40.800,RB,Antsiranana,,,Vohemar,Sava
+RNS5A,RNS_5A_10_1,Limite subdi 12/11: Pont BEMARIVO,Nosiarina: car RP_2D (Ambinanibe),287.800,289.500,1.700,RB,Antsiranana,,,Sambava,Sava
+RNS5A,RNS_5A_10_2,Nosiarina: car RP_2D (Ambinanibe),Ambolomadinika: car RP_19D (Ambohimitsinjo),289.500,296.400,6.900,RB,Antsiranana,,,Sambava,Sava
+RNS5A,RNS_5A_10_3,Ambolomadinika: car RP_19D (Ambohimitsinjo),Car RP_201D (Antongopahitra),296.400,298.500,2.100,RB,Antsiranana,,,Sambava,Sava
+RNS5A,RNS_5A_10_4,Car RP_201D (Antongopahitra),Pont: riv Sambava,298.500,299.200,0.700,RB,Antsiranana,,,Sambava,Sava
+RNS5A,RNS_5A_10_5,Pont: riv Sambava,Ambariomanbana:car RNT_3B,299.200,300.000,0.800,RB,Antsiranana,,,Sambava,Sava
+RNS5A,RNS_5A_11,Ambariomanbana:car RNT_3B,Sambava,300.000,309.000,9.000,RB,Antsiranana,,,Sambava,Sava
+RNS5A,RNS_5A_12_a,Sambava,Farahalana :car RP_28D (Marojala),309.000,331.900,22.900,RB,Antsiranana,,,Sambava,Sava
+RNS5A,RNS_5A_12_b_1,Farahalana :car RP_28D (Marojala),Pont: riv LOKOHO,331.900,332.300,0.400,RB,Antsiranana,,,Sambava,Sava
+RNS5A,RNS_5A_12_b_2,Pont: riv LOKOHO,Limite subdi 11/10,332.300,344.000,11.700,RB,Antsiranana,,,Sambava,Sava
+RNS5A,RNS_5A_13_1,Limite subdi 11/10,Pont: riv Andempona,344.000,349.700,5.700,RB,Antsiranana,,,Antalaha,Sava
+RNS5A,RNS_5A_13_2,Pont: riv Andempona,Ambinany: car RP_18D (Antsambalahy),349.700,381.800,32.100,RB,Antsiranana,,,Antalaha,Sava
+RNS5A,RNS_5A_13_2,Ambinany: car RP_18D (Antsambalahy),Pont Ambinany: riv ANKAVANANA,381.800,382.000,0.200,RB,Antsiranana,,,Antalaha,Sava
+RNS5A,RNS_5A_14,Pont Ambinany: riv ANKAVANANA,Sortie Antalaha: car RNT_5A,382.000,387.600,5.600,RB,Antsiranana,,,Antalaha,Sava
+RNS5A,RNS_5A_15,Sortie Antalaha: car RNT_5A,Ambohitsara,387.600,399.000,11.400,RT,Antsiranana,,,Antalaha,Sava
+RNS5A,RNS_5A_16,Ambohitsara,Maromandia,399.000,412.000,13.000,RT,Antsiranana,,,Antalaha,Sava
+RNS5A,RNS_5A_17,Maromandia,Pont Marofinaritra: riv Ankavia,412.000,417.799,5.799,RT,Antsiranana,,,Antalaha,Sava
+RNS5U,RNS_5U_01,Tamatave (car N2),Tamatave  (Aéroport),0.000,5.000,5.000,RB,Toamasina,,,Toamasina I,Atsinanana
+RNS11,RNT_11_04,Nosy Varika car RNS_11,Ambinanivolo :lim province,101.000,120.000,19.000,RT,Fianarantsoa,,,Nosy Varika,Vatovavy
+RNS11,RNT_11_05,Ambinanivolo :lim province,Masomeloka,120.000,137.000,17.000,RT,Toamasina,,,Mahanoro,Atsinanana
+RNT11,RNT_11_06,Masomeloka,Tsangambato: car RNT_23 (Bac Menagisy),137.000,175.000,38.000,RT,Toamasina,,,Mahanoro,Atsinanana
+0,0,0,0,0,0,0,0,0,,,,
+'ARM/DG/DT/DEGR,11/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,,,,
+0,0,0,0,0,0,0,0,0,,,,
+Route,Section,Debut,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,,,District,Région
+RNT11,RNT_11_07,Tsangambato: car RNT_23 (Bac Menagisy),Mahanoro,175.000,184.000,9.000,RB,Toamasina,,,Mahanoro,Atsinanana
+RNT11A,RNT_11A_01_1,Car RN2 Antsampanana,Ambodivandrika,0.000,18.000,18.000,RB,Toamasina,,,Brickaville,Atsinanana
+RNT11A,RNT_11A_01_2,Ambodivandrika,Limite subd 35/31 - PK47,18.000,47.000,29.000,RB,Toamasina,,,Brickaville,Atsinanana
+RNT11A,RNT_11A_02,Limite subd 35/31 - PK47,Vatomandry: car RP_8A (Antanambao),47.000,57.000,10.000,RB,Toamasina,,,Vatomandry,Atsinanana
+RNT11A,RNT_11A_03,Vatomandry: car RP_8A (Antanambao),Sakanila,57.000,70.000,13.000,RB,Toamasina,,,Vatomandry / Mahanoro,Atsinanana
+RNT11A,RNT_11A_04,Sakanila,Car ancienne RNT_11a ( vers Marosiky),70.000,84.000,14.000,RB,Toamasina,,,Mahanoro,Atsinanana
+RNT11A,RNT_11A_4_1,Car ancienne RNT_11a ( vers Marosiky),Ilaka Antsinanana,84.000,86.000,2.000,RB,Toamasina,,,Mahanoro,Atsinanana
+RNT11A,RNT_11A_5,Ilaka Antsinanana,Car Ancienne RNT_11a (vers Ambohimiarina),86.000,120.200,34.200,RB,Toamasina,,,Mahanoro,Atsinanana
+RNT11A,RNT_11A_6,Car Ancienne RNT_11a (vers Ambohimiarina),Mahanoro,120.200,139.797,19.597,RB,Toamasina,,,Mahanoro,Atsinanana
+RNT12A,RNT_12A_01_1,Tolagnaro,Antanifotsy: car RP_277U (vers centre ville Tolagnaro),0.000,3.300,3.300,RB,Toliara,,,Tôlanaro,Anosy
+RNT12A,RNT_12A_01_2,Antanifotsy: car RP_277U (vers centre ville Tolagnaro),PK5,3.300,5.000,1.700,RB,Toliara,,,Tôlanaro,Anosy
+RNT12A,RNT_12A_02,PK5,Mahatalaky,5.000,33.000,28.000,RT,Toliara,,,Tôlanaro,Anosy
+RNT12A,RNT_12A_03_1,Mahatalaky,Antsotso Avaratra,33.000,64.000,31.000,RT,Toliara,,,Tôlanaro,Anosy
+RNT12A,RNT_12A_03_2,Antsotso Avaratra,Village Ankaramania,64.000,88.000,24.000,RT,Toliara,,,Tôlanaro,Anosy
+RNT12A,RNT_12A_04,Village Ankaramania,Manantenina,88.000,101.000,13.000,RT,Toliara,,,Tôlanaro,Anosy
+RNT12A,RNT_12A_05,Manantenina,Bac Maroray PK120,101.000,115.000,14.000,RT,Toliara,,,Tôlanaro,Anosy
+RNT12A,RNT_12A_06,Bac Maroray PK120,Bac Befasy : lim DRTP / carRP_1502F (Amparihy Est),115.000,139.000,24.000,RT,Toliara,,,Tôlanaro,Anosy
+RNT12A,RNT_12A_07,Bac Befasy : lim DRTP / carRP_1502F (Amparihy Est),Manamborano,139.000,174.000,35.000,RT,Fianarantsoa,,,Vangaindrano,Atsimo-Atsinanana
+RNT12A,RNT_12A_08_1,Manamborano,Ambalavato,174.000,201.800,27.800,RT,Fianarantsoa,,,Vangaindrano,Atsimo-Atsinanana
+RNT12A,RNT_12A_08_2,Ambalavato,Vangaindrano: car RNS_18,201.800,232.000,30.200,RT,Fianarantsoa,,,Vangaindrano,Atsimo-Atsinanana
+RNT14,RNT_14_01,Ifanadiana: car RNS_25,Tolongoina,0.000,46.000,46.000,RT,Fianarantsoa,,,Ifanadiana / Ikongo,Vatovavy / Fitovinany
+RNT14,RNT_14_02,Tolongoina,Fort Carnot( Ikongo),46.000,94.000,48.000,RT,Fianarantsoa,,,Ikongo,Fitovinany
+RNT15,RNT_15_01_1,Car RN7 (sakaraha),Ankilimena,0.000,25.000,25.000,RT,Toliara,,,Sakaraha,Atsimo-Andrefana
+RNT15,RNT_15_01_2,Ankilimena,Laborano,25.000,55.000,30.000,RT,Toliara,,,Sakaraha,Atsimo-Andrefana
+RNT15,RNT_15_01_3,Laborano,Car RIP104B/104A,55.000,93.000,38.000,RT,Toliara,,,Ankazoabo Sud,Atsimo-Andrefana
+RNT15,RNT_15_02_1,Car RIP104B/104A,Car RP_220U (Berenty),93.000,101.300,8.300,RT,Toliara,,,Ankazoabo Sud,Atsimo-Andrefana
+RNT15,RNT_15_02_2,Car RP_220U (Berenty),Mikoboka: RP_219U (Andranomahitsy),101.300,130.900,29.600,RT,Toliara,,,Ankazoabo Sud,Atsimo-Andrefana
+RNT15,RNT_15_02_3,Mikoboka: RP_219U (Andranomahitsy),Anjamitikitra,130.900,163.500,32.600,RT,Toliara,,,Ankazoabo Sud,Atsimo-Andrefana
+RNT15,RNT_15_02_4,Anjamitikitra,Beforona,163.500,198.200,34.700,RT,Toliara,,,Ankazoabo Sud,Atsimo-Andrefana
+RNT15B,RNT_15B_01,_|_ RN15,Ankazoabo: car RP_218U (Tandrano)/RP_214U (Andranomafana),0.000,28.000,28.000,RT,Toliara,,,Ankazoabo Sud,Atsimo-Andrefana
+RNT16,RNT_16_01,_|_ RN27 (   K42),Ranotsara N,0.000,34.000,34.000,RT,Fianarantsoa,,,Iakora,Ihorombe
+RNT16,RNT_16_02,Ranotsara N,Beadabo,34.000,60.000,26.000,RT,Fianarantsoa,,,Iakora,Ihorombe
+RNT16,RNT_16_03,Beadabo,Iakora,60.000,85.000,25.000,RT,Fianarantsoa,,,Iakora,Ihorombe
+RNT17,RNT_17_01,Manankoliva :car RNS_13 ( PK221),Bekily : car RIP106,0.000,41.000,41.000,RT,Toliara,,,Bekily,Androy
+RNT17A,RNT_17A_01,Iotry: car RNS_10,Bezaha: carRP_110U,0.000,22.000,22.000,RT,Toliara,,,Betioky Sud,Atsimo-Andrefana
+RNT17A,RNT_17A_02_1,Bezaha: carRP_110U,Besely: car,22.000,25.500,3.500,RT,Toliara,,,Betioky Sud,Atsimo-Andrefana
+RNT17A,RNT_17A_02_2,Besely: car RP_230U (Ankilivalo),Belamoty,25.500,63.000,37.500,RT,Toliara,,,Betioky Sud,Atsimo-Andrefana
+RNT17A,RNT_17A_03,Belamoty,Benemitra: car RP_233U (Sakalava Ambony),63.000,104.000,41.000,RT,Toliara,,,Betioky Sud / Benenitra,Atsimo-Andrefana
+RNT18,RNT_18_01,Vangaindrano: car RNT_12,Ranomena,0.000,42.000,42.000,RT,Fianarantsoa,,,Vangaindrano,Atsimo-Atsinanana
+RNT18,RNT_18_02,Ranomena,Midongy du Sud,42.000,94.000,52.000,RT,Fianarantsoa,,,Vangaindrano / Midongy Sud,Atsimo-Atsinanana
+RNT18,RNT_18_03,Midongy du Sud,Befotaka,94.000,134.000,40.000,RT,Fianarantsoa,,,Midongy Sud / Befotaka Atsimo,Atsimo-Atsinanana
+RNT19,RNT_19_01_1,Katsepy,Androibe,0.000,25.500,25.500,RT,Mahajanga,,,Mitsinjo,Boeny
+RNT19,RNT_19_01_2,Androibe,Mangabe,25.500,58.000,32.500,RT,Mahajanga,,,Mitsinjo,Boeny
+RNT19,RNT_19_02,Car vers Namakia,Mitsinjo,58.000,80.000,22.000,RT,Mahajanga,,,Mitsinjo,Boeny
+RNT19,RNT_19_03_1,Mitsinjo,Analalava,80.000,110.000,30.000,RT,Mahajanga,,,Mitsinjo,Boeny
+0,0,0,0,0,0,0,0,0,,,,
+'ARM/DG/DT/DEGR,12/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,,,,
+0,0,0,0,0,0,0,0,0,,,,
+Route,Section,Debut,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,,,District,Région
+RNT19,RNT_19_03_2,Analalava,Soalala,110.000,162.000,52.000,RT,Mahajanga,,,Mitsinjo / Soalala,Boeny
+RNT19,RNT_19_04_1,Soalala,Bemena,162.000,209.500,47.500,RT,Mahajanga,,,Soalala,Boeny
+RNT19,RNT_19_04_2,Bemena,Madirofotsy,209.500,250.500,41.000,RT,Mahajanga,,,Soalala,Boeny
+RNT19,RNT_19_04_3,Madirofotsy,Anjaha,250.500,289.600,39.100,RT,Mahajanga,,,Soalala,Boeny
+RNT19,RNT_19_04_4,Anjaha,Besalampy,289.600,322.000,32.400,RT,Mahajanga,,,Soalala / Besalampy,Boeny / Melaky
+RNT19,RNT_19_05_a_1,Besalampy,Marovoaikely,322.000,352.500,30.500,RT,Mahajanga,,,Besalampy,Melaky
+RNT19,RNT_19_05_a_2,Marovoaikely,Mangabe,352.500,381.500,29.000,RT,Mahajanga,,,Besalampy,Melaky
+RNT19,RNT_19_05_a_3,Mangabe,Manaritoka,381.500,418.800,37.300,RT,Mahajanga,,,Besalampy,Melaky
+RNT19,RNT_19_05_a_4,Manaritoka,Car : RP_114M ( Tambohorano ),418.800,444.000,25.200,RT,Mahajanga,,,Besalampy / Maintirano,Melaky
+RNT19,RNT_19_05_b_1,Car : RP_114M ( Tambohorano ),Andrafivelo,444.000,480.500,36.500,RT,Mahajanga,,,Maintirano,Melaky
+RNT19,RNT_19_05_b_2,Andrafivelo,Maintirano(Debut RNT_8),480.500,527.000,46.500,RT,Mahajanga,,,Maintirano,Melaky
+RNT20,RNT_20_01_1,Ilaka Antsinanana Car RNT_11A,Ampasimadinika,0.000,17.000,17.000,RT,Toamasina,,,Mahanoro,Atsinanana
+RNT20,RNT_20_01_2,Ampasimadinika,Antanambao - Manampotsy,17.000,45.000,28.000,RT,Toamasina,,,Antanambao Manampotsy,Atsinanana
+RNT22,RNT_22_01_a,Antsikafoka: car RNS_5 (PK89),Maromitety (car nc 234 vers Ampasimazava),0.000,25.000,25.000,RB,Toamasina,,,Fenerive Est / Vavatenina,Analanjirofo
+RNT22,RNT_22_01_b,Maromitety (car nc 234 vers Ampasimazava),Vavatenina: RP_222A (Miarinarivo),25.000,37.000,12.000,RB,Toamasina,,,Vavatenina,Analanjirofo
+RNT22,RNT_22_02,Vavatenina: RP_222A (Miarinarivo),Anjahambe:car RP_223A (Sahatavy),37.000,53.240,16.240,RB,Toamasina,,,Vavatenina,Analanjirofo
+RNT23,RNT_23_01,Tsangambato : car RNT_11,Bac Menagisy,0.000,12.000,12.000,RT,Toamasina,,,Mahanoro,Atsinanana
+RNT23,RNT_23_02_a,Bac Menagisy,Ambinanindrano,12.000,52.000,40.000,RT,Toamasina,,,Mahanoro,Atsinanana
+RNT23,RNT_23_02_b,Ambinanindrano,Marolambo,52.000,132.000,80.000,RT,Toamasina,,,Mahanoro / Marolambo,Atsinanana
+RNT23A,RNT_23A_01_a,Moramanga: car  RNP_2,Sandrangato,0.000,28.000,28.000,RT,Toamasina,,,Moramanga,Alaotra-Mangoro
+RNT23A,RNT_23A_01_b,Sandrangato,Anosibe An'Ala,28.000,71.000,43.000,RT,Toamasina,,,Moramanga / Anosibe An'Ala,Alaotra-Mangoro
+RNT24,RNT_24_01,Andranomborondolo: car  RNS_11/ car RP_1003F(PK0+500),PK17,0.000,25.000,25.000,RB,Fianarantsoa,,,Mananjary,Vatovavy
+RNT24,RNT_24_02_1,PK17,Maroala : car RP_1002F (Ambohinihaonana),25.000,31.000,6.000,RT,Fianarantsoa,,,Mananjary,Vatovavy
+RNT24,RNT_24_02_2,Maroala : car RP_1002F (Ambohinihaonana),Vohilava: car RP_1001F (Ambodivandrika),31.000,42.000,11.000,RT,Fianarantsoa,,,Mananjary,Vatovavy
+RNT26,RNT_26_01,Car RN7 (Ilempona),Antanifotsy,0.000,3.000,3.000,RB,Antananarivo,,,Antanifotsy,Vakinankaratra
+RNT2B,RNT_2Bis_01,Car Ankorahotra (Rte circulaire),Université Ankatsoa,0.000,2.000,2.000,RB,Antananarivo,,,Antananarivo Renivohitra,Analamanga
+RNT31,RNT_31_01_a,_|_ RN6 (Ankazobetsihay),Antsahabe,0.000,38.000,38.000,RB,Mahajanga,,,Antsohihy,Sofia
+RNT31,RNT_31_01_b,Antsahabe,Ampandrana,38.000,68.000,30.000,RB,Mahajanga,,,Antsohihy / Bealanana,Sofia
+RNT31,RNT_31_02,Ampandrana,Bealanana,68.000,97.600,29.600,RT,Mahajanga,,,Bealanana,Sofia
+RNT31A,RNT_31A_01_a,_|_ RN6 (Tsinjomorona),Ankaramikely,0.000,42.000,42.000,RT,Mahajanga,,,Antsohihy / Analalava,Sofia
+RNT31A,RNT_31A_01_b,Ankaramikely,Analalava,42.000,79.000,37.000,RT,Mahajanga,,,Analalava,Sofia
+RNT33,RNT_33_01_a,_|_ RN3A (Morarano Chrome),Andranonampanga,0.000,33.000,33.000,RB,Toamasina,,,Amparafaravola,Alaotra-Mangoro
+RNT33,RNT_33_01_b,Andranonampanga,Ambolosy,33.000,56.000,23.000,RB,Toamasina,,,Amparafaravola / Tsaratanana,Alaotra-Mangoro / Betsiboka
+RNT33,RNT_33_01_c,Ambolosy,Ambohitranivo (Brieville),56.000,67.000,11.000,RB,Toamasina,,,Tsaratanana,Betsiboka
+RNT33,RNT_33_01_d,Ambohitranivo (Brieville),Telomita,67.000,80.000,13.000,RB,Toamasina,,,Tsaratanana,Betsiboka
+RNT33,RNT_33_01_e,Telomita,Andriamena ( _|_ RIP106),80.000,84.346,4.346,RB,Toamasina,,,Tsaratanana,Betsiboka
+RNT33A,RNT_33A_01_a,_|_ RN4,Ambohibolo,0.000,49.000,49.000,RT,Mahajanga,,,Maevatanana / Tsaratanana,Betsiboka
+RNT33A,RNT_33A_01_b,Ambohibolo,_|_ RIP106 (Bekapaika),49.000,68.000,19.000,RT,Mahajanga,,,Tsaratanana,Betsiboka
+RNT33A,RNT_33A_01_c,_|_ RIP106 (Bekapaika),Tsaratanana,68.000,83.000,15.000,RT,Mahajanga,,,Tsaratanana,Betsiboka
+RNT33B,RNT_33B_01,Car RN4 (Andranofasika),PK19,0.000,19.000,19.000,RB,Mahajanga,,,Ambato Boeni,Boeny
+RNT33B,RNT_33B_02,PK19,PK22 Ambato Boeni,19.000,24.521,5.521,RB,Mahajanga,,,Ambato Boeni,Boeny
+RNT35,RNT_35_01_a_1,Ivato: car RNP_7,Anjoman'Akona: car RP_501F (Ambovombe),0.000,17.400,17.400,RB,Fianarantsoa,,,Ambositra / Manandriana,Amoron'i Mania
+RNT35,RNT_35_01_a_2,Anjoman'Akona: car RP_501F (Ambovombe),Antsahakely: car RP_602F (Soavina),17.400,44.000,26.600,RB,Fianarantsoa,,,Manandriana / Ambatofinandrahana,Amoron'i Mania
+RNT35,RNT_35_01_b,Antsahakely: car RP_602F (Soavina),Ambatofinandrahana : car RP_601F (Ambalamahatsara),44.000,72.000,28.000,RB,Fianarantsoa,,,Ambatofinandrahana,Amoron'i Mania
+RNT35,RNT_35_02_1,Ambatofinandrahana : car RP_601F (Ambalamahatsara),Pont : riv Imorona,72.000,94.100,22.100,RT,Fianarantsoa,,,Ambatofinandrahana,Amoron'i Mania
+0,0,0,0,0,0,0,0,0,,,,
+'ARM/DG/DT/DEGR,13/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,,,,
+0,0,0,0,0,0,0,0,0,,,,
+Route,Section,Debut,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,,,District,Région
+RNT35,RNT_35_02_2,Pont : riv Imorona,PK132,94.100,132.000,37.900,RT,Fianarantsoa,,,Ambatofinandrahana,Amoron'i Mania
+RNT35,RNT_35_02_3,PK132,Amborompotsy,132.000,173.500,41.500,RT,Fianarantsoa,,,Ambatofinandrahana,Amoron'i Mania
+RNT35,RNT_35_03,Amborompotsy,Limite Régions 03/06,173.500,220.000,46.500,RT,Fianarantsoa,,,Ambatofinandrahana,Amoron'i Mania
+RNT35,RNT_35_04,Limite Régions 03/06,Janjina,220.000,245.000,25.000,RT,Toliara,,,Mahabo,Menabe
+RNT35,RNT_35_05,Janjina,Tambazo,245.000,286.500,41.500,RB,Toliara,,,Mahabo,Menabe
+RNT35,RNT_35_06,Tambazo,Malaimbandy,286.500,286.500,0.000,RT,Toliara,,,Mahabo,Menabe
+RNT36,RNT_36_01_1,Car RN4(PK35) Ampanotokana -,Car RP_43T (Fihaonana),0.000,25.000,25.000,RT,Antananarivo,,,Ambohidratrimo / Ankazobe,Analamanga
+RNT36,RNT_36_01_2,Car RP_43T (Fihaonana),Miantso,25.000,36.000,11.000,RT,Antananarivo,,,Ankazobe,Analamanga
+RNT36,RNT_36_02_1,Miantso,Ambohitriniandriana: car RP_45T (Ranomafana),36.000,44.000,8.000,RT,Antananarivo,,,Ankazobe,Analamanga
+RNT36,RNT_36_02_2,Ambohitriniandriana: car RP_45T (Ranomafana),Morarano: car RP_95T (Soavimbazaha),44.000,48.100,4.100,RT,Antananarivo,,,Ankazobe / Miarinarivo,Analamanga / Itasy
+RNT36,RNT_36_02_3,Morarano: car RP_95T (Soavimbazaha),Firavahana : car RP_94T (Ambatomanjaka),48.100,75.000,26.900,RT,Antananarivo,,,Miarinarivo / Fenoarivobe,Itasy / Bongolava
+RNT36,RNT_36_03,Firavahana : car RP_94T (Ambatomanjaka),Fenoarivo Centre,75.000,134.000,59.000,RT,Antananarivo,,,Fenoarivobe,Bongolava
+RNT3A,RNT_3A_01,Vohidiala: car RNS_44 (Ambatondrazaka),Ambaiboa: car RNT_33,0.000,27.000,27.000,RB,Toamasina,,,Ambatondrazaka,Alaotra-Mangoro
+RNT3A,RNT_3A_02_a,Ambaiboa: car RNT_33,Amparafaravola,27.000,48.000,21.000,RB,Toamasina,,,Amparafaravola,Alaotra-Mangoro
+RNT3A,RNT_3A_02_b,Amparafaravola,Ambohitrarivo car RP_286A,48.000,67.000,19.000,RB,Toamasina,,,Amparafaravola,Alaotra-Mangoro
+RNT3A,RNT_3A_02_c,Ambohitrarivo car RP_286A,Vohitraivo: car RNS_44 ( Andilamena),67.000,105.000,38.000,RB,Toamasina,,,Amparafaravola,Alaotra-Mangoro
+RNT3A,RNT_3A_03,Vohitraivo: car RNS_44 ( Ambatondrazaka),Andilamena,105.000,143.000,38.000,RT,Toamasina,,,Andilamena,Alaotra-Mangoro
+RNT3B,RNT_3B_01_a,Ambariomiambana ( _|_ RNS_5A),Ambariomiambana ( _|_ RNS_5A),0.000,26.000,26.000,RB,Antsiranana,,,Sambava,Sava
+RNT3B,RNT_3B_01_b,Ambodivoara,Ambodiampana,26.000,52.000,26.000,RB,Antsiranana,,,Sambava,Sava
+RNT3B,RNT_3B_01_c,Ambodivoara,Andrakata,52.000,87.000,35.000,RB,Antsiranana,,,Sambava / Andapa,Sava
+RNT3B,RNT_3B_01_d,Andrakata,Andapa,87.000,97.767,10.767,RB,Antsiranana,,,Andapa,Sava
+RNT42,RNT_42_01_a,_|_ RN7 (Fianarantsoa),Ankarinarivo : car RP_116F (vers Befeta),0.000,12.000,12.000,RB,Fianarantsoa,,,Fianarantsoa I / Isandra,Haute Matsiatra
+RNT42,RNT_42_01_b,Ankarinarivo : car RP_116F (vers Befeta),Isorana: car RP_107 (Soatanana),12.000,34.000,22.000,RB,Fianarantsoa,,,Isandra,Haute Matsiatra
+RNT42,RNT_42_02_a,Isorana: car RP_107 (Soatanana),car RP 106F ( Fanjakana)/  car 105F(Mahazoarivo),34.000,45.000,11.000,RT,Fianarantsoa,,,Isandra,Haute Matsiatra
+RNT42,RNT_42_02_b,car RP 106F ( Fanjakana)/  car 105F(Mahazoarivo),Ampopohona: car RP_104F( Solila),45.000,67.000,22.000,RT,Fianarantsoa,,,Isandra / Ikalamavony,Haute Matsiatra
+RNT42,RNT_42_02_c,Ampopohona: car RP_104F( Solila),Ikalamavony: car RP_103F (Fitampito),67.000,95.000,28.000,RT,Fianarantsoa,,,Ikalamavony,Haute Matsiatra
+RNT46,RNT_46_01,Soamandroso :  car RNP_7,Ambovombe car RP_507F (Vohimena)/RP_501F(->RNT_35),0.000,16.000,16.000,RT,Fianarantsoa,,,Manandriana,Amoron'i Mania
+RNT47,RNT_47_01,Ivato : car RNP_7,Antoetra,0.000,25.000,25.000,RT,Fianarantsoa,,,Ambositra,Amoron'i Mania
+RNT51,RNT_51_01,car RNS_3 (PK16),Ambohimanga,0.000,5.013,5.013,RB,Antananarivo,,,Antananarivo Avaradrano,Analamanga
+RNT53,RNT_53_01_1,Antahala (car RN5A),Ambavananjia: car RP_205D (Ambodibaro),0.000,10.500,10.500,RB,Antsiranana,,,Antalaha,Sava
+RNT53,RNT_53_01_2,Ambavananjia: car RP_205D (Ambodibaro),Aéroport Antahala (Antsirabato),10.500,12.076,1.576,RB,Antsiranana,,,Antalaha,Sava
+RNT54,RNT_54_01,Mahajanga (car N4- Commissariat Mahabibo),Tsaramandroso (marché),0.000,1.000,1.000,RB,Mahajanga,,,Mahajanga I,Boeny
+RNT54,RNT_54_02,Tsaramandroso (marché),Car Aéroport,1.000,3.000,2.000,RB,Mahajanga,,,Mahajanga I / Mahajanga II,Boeny
+RNT54,RNT_54_03,Car Aéroport,Aéroport Mahajanga,3.000,8.006,5.006,RB,Mahajanga,,,Mahajanga II,Boeny
+RNT55,RNT_55_01,Tanambao: car RNT_9 (PK204),Antsakoabe,0.000,18.000,18.000,RT,Toliara,,,Morombe,Atsimo-Andrefana
+RNT55,RNT_55_02_a,Antsakoabe,Tanandava,18.000,21.000,3.000,RB,Toliara,,,Morombe,Atsimo-Andrefana
+RNT55,RNT_55_02_b,Tanandava,Ambahikily,21.000,36.000,15.000,RB,Toliara,,,Morombe,Atsimo-Andrefana
+RNT55,RNT_55_02_c_1,Ambahikily,Namatoa : car RP_114U (Ankilifolo),36.000,40.800,4.800,RB,Toliara,,,Morombe,Atsimo-Andrefana
+RNT55,RNT_55_02_c_2,Namatoa : car RP_114U (Ankilifolo),Morombe: car RP_221U (Andavadoaka),40.800,78.000,37.200,RB,Toliara,,,Morombe,Atsimo-Andrefana
+RNT56,RNT_56_01_1,Arivonimamo (car RN1),Car RP_84T (Manalalondo),0.000,1.100,1.100,RB,Antananarivo,,,Arivonimamo,Itasy
+RNT56,RNT_56_01_2,Car RP_84T (Manalalondo),Aéroport d'Arivonimamo,1.100,1.183,0.083,RB,Antananarivo,,,Arivonimamo,Itasy
+RNT58B,RNT_58B_01,Ankadindratombo,Ambohimanambola (car jirama),0.000,6.982,6.982,RB,Antananarivo,,,Antananarivo Avaradrano,Analamanga
+RNT59A,RNT_59A_01,Car RN5A (Androrona),Port Vohémar,0.000,3.700,3.700,RB,Antsiranana,,,Vohemar,Sava
+RNT59B,RNT_59B_01_a,Antsiranana,Ankorikakely (_!_ RP_112D vers Andovokonko),0.000,14.000,14.000,RB,Antsiranana,,,Antsiranana I,Diana
+RNT59B,RNT_59B_01_b,Ankorikakely _!_ RP_112D (vers Andovokonko),Ramena,14.000,18.057,4.057,RB,Antsiranana,,,Antsiranana I,Diana
+0,0,0,0,0,0,0,0,0,,,,
+'ARM/DG/DT/DEGR,14/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,,,,
+0,0,0,0,0,0,0,0,0,,,,
+Route,Section,Debut,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,0,,District,Région
+RNT8,RNT_8_01,Car RN35 (Marofototra) -,Marofandilia,0.000,29.000,29.000,RT,Toliara,0,,Morondava,Menabe
+RNT8,RNT_8_02_a_1,Marofandilia,Beroboka Avaratra,29.000,54.600,25.600,RT,Toliara,0,,Morondava / Belo sur Tsiribihina,Menabe
+RNT8,RNT_8_02_a_2,Beroboka Avaratra,Tsimafana,54.600,86.000,31.400,RT,Toliara,0,,Belo sur Tsiribihina,Menabe
+RNT8,RNT_8_02_b,Tsimafana (bac),Belo sur Tsiribihina:,86.000,95.000,9.000,RT,Toliara,0,,Belo sur Tsiribihina,Menabe
+RNT8,RNT_8_03_a_1,Belo sur Tsiribihina: car RP_101U (Betombo),Lonahena,95.000,134.800,39.800,RT,Toliara,0,,Belo sur Tsiribihina,Menabe
+RNT8,RNT_8_03_a_2,Lonahena,Ankilizato: Limite SPTP 04/06,134.800,158.000,23.200,RT,Toliara,0,,Belo sur Tsiribihina,Menabe
+RNT8,RNT_8_03_b,Limite SPTP 04/06 (Ankilizato),Bekopaka,158.000,178.000,20.000,RT,Toliara,0,,Antsalova,Melaky
+RNT8,RNT_8_04_1,Bekopaka,Masiaposa,178.000,208.000,30.000,RT,Mahajanga,0,,Antsalova,Melaky
+RNT8,RNT_8_04_2,Masiaposa,Antsalova,208.000,237.000,29.000,RT,Mahajanga,0,,Antsalova,Melaky
+RNT8A,RNT_8A_01_a,Maintirano (Fin RNT_19),car N1 bis,0.000,5.000,5.000,RB,Mahajanga,0,,Maintirano,Melaky
+RNT8A,RNT_8A_01_b,_!_ RN_1bis,Betanatanana,5.000,25.400,20.400,RB,Mahajanga,0,,Maintirano,Melaky
+RNT8A,RNT_8A_02,Betanatanana,Pont Demoka,25.400,25.000,-0.400,RT,Mahajanga,0,,Maintirano / Antsalova,Melaky
+RNT8A,RNT_8A_03_a_1,Pont Demoka,Andranivorikolo,25.000,72.100,47.100,RT,Mahajanga,0,,Antsalova,Melaky
+RNT8A,RNT_8A_03_a_2,Andranivorikolo,Tsianaloka,72.100,104.000,31.900,RT,Mahajanga,0,,Antsalova,Melaky
+RNT8A,RNT_8A_03_b,Tsianaloka,Antsalova,104.000,123.000,19.000,RT,Mahajanga,0,,Antsalova,Melaky
+RNT8B,RNT_8B_01,_|_ RN4 (croisement Marovoay),Marovoay,0.000,10.162,10.162,RB,Mahajanga,0,,Marovoay,Boeny
+RNT8B,RNT_8B_02,Marovoay,Ambolomoty,10.162,18.210,8.048,RB,Mahajanga,0,,Marovoay,Boeny
+RNT8C,RNT_8C_01,Car RN4 PK306,Mahazoma,0.000,35.000,35.000,RB,Mahajanga,0,,Maevatanana,Betsiboka
+RNT8C,RNT_8C_02_1,Mahazoma,Ambohitsimeloka,35.000,92.600,57.600,RT,Mahajanga,0,,Maevatanana / Kandreho,Betsiboka
+RNT8C,RNT_8C_02_2,Ambohitsimeloka,Kandreho,92.600,126.000,33.400,RT,Mahajanga,0,,Kandreho,Betsiboka
+RNT8C,RNT_8C_03,Kandreho,Limite subdi 22/26,126.000,146.000,20.000,RT,Mahajanga,0,,Kandreho,Betsiboka
+RNT8C,RNT_8C_04,Limite subdi 22/26,Ambatomainty,146.000,192.000,46.000,RT,Mahajanga,0,,Ambatomainty,Melaky
+RNT8C,RNT_8C_05_1,Ambatomainty,Ambavaninara And.,192.000,227.600,35.600,RT,Mahajanga,0,,Ambatomainty,Melaky
+RNT8C,RNT_8C_05_2,Ambavaninara And.,Besahona,227.600,262.200,34.600,RT,Mahajanga,0,,Ambatomainty / Morafenobe,Melaky
+RNT8C,RNT_8C_05_3,Besahona,Morafenobe,262.200,300.000,37.800,RT,Mahajanga,0,,Morafenobe,Melaky
+RNT8C,RNT_8C_06,Morafenobe,Bemahatazana (car RN1bis),300.000,318.000,18.000,RT,Mahajanga,0,,Morafenobe,Melaky
+RNT9,RNT_9_01,Toliara: car RP_224U (Miary),Belalanda,0.000,4.000,4.000,RB,Toliara,0,,Toliara II,Atsimo-Andrefana
+RNT9,RNT_9_02,Belalanda,Tsivonoakely,4.000,26.000,22.000,RT,Toliara,0,,Toliara II,Atsimo-Andrefana
+RNT9,RNT_9_03,Tsivonoakely,Ankilimalinike :lim sub 44/41,26.000,47.000,21.000,RT,Toliara,0,,Toliara II,Atsimo-Andrefana
+RNT9,RNT_9_04_1,Ankilimalinike :lim sub 44/41,Beforone : car RP_223U (Andoharano),47.000,55.200,8.200,RT,Toliara,0,,Toliara II,Atsimo-Andrefana
+RNT9,RNT_9_04_2,Beforone : car RP_223U (Andoharano),Ankililoaka,55.200,70.000,14.800,RT,Toliara,0,,Toliara II,Atsimo-Andrefana
+RNT9,RNT_9_05_1,Ankililoaka,Ambahiza,70.000,96.300,26.300,RT,Toliara,0,,Toliara II / Morombe,Atsimo-Andrefana
+RNT9,RNT_9_05_2,Ambahiza,Milomboka: car RP_222U (Basibasy),96.300,132.300,36.000,RT,Toliara,0,,Morombe,Atsimo-Andrefana
+RNT9,RNT_9_05_3,Milomboka: car RP_222U (Basibasy),Antanimieva,132.300,139.000,6.700,RT,Toliara,0,,Morombe,Atsimo-Andrefana
+RNT9,RNT_9_06,Antanimieva,Befandriana Sud,139.000,162.000,23.000,RT,Toliara,0,,Morombe,Atsimo-Andrefana
+RNT9,RNT_9_07_1,Befandriana Sud,Car RP_214U (Nosy Ambositra),162.000,186.700,24.700,RT,Toliara,0,,Morombe,Atsimo-Andrefana
+RNT9,RNT_9_07_2,Car RP_214U (Nosy Ambositra),Tanambao: car  RNT_55,186.700,204.000,17.300,RT,Toliara,0,,Morombe,Atsimo-Andrefana
+RNT9,RNT_9_08,Car N55,Bevoay: pont riv Mangoky ( limite subd 41/42),204.000,205.000,1.000,RT,Toliara,0,,Morombe,Atsimo-Andrefana
+RNT9,RNT_9_09_1,Bevoay: pont riv Mangoky ( limite subd 41/42),Ambivy,205.000,248.700,43.700,RT,Toliara,0,,Manja,Menabe
+RNT9,RNT_9_09_2,Ambivy,Manja: carRP_113U(Andranopasy)/RP1_111U (Soaserana)/RP_210U,248.700,286.000,37.300,RT,Toliara,0,,Manja,Menabe
+RNT9,RNT_9_10_1,Manja,Beravy,286.000,326.000,40.000,RT,Toliara,0,,Manja,Menabe
+RNT9,RNT_9_10_2,Beravy,Mandabe,326.000,376.000,50.000,RT,Toliara,0,,Manja / Mahabo,Menabe
+RNT9,RNT_9_11_1,Mandabe,Ambinda,376.000,422.000,46.000,RT,Toliara,0,,Mahabo,Menabe
+RNT9,RNT_9_11_2,Ambinda,Dabara: car RNS_35,422.000,471.000,49.000,RT,Toliara,0,,Mahabo,Menabe
+RPA1,RPA_1_01,Anjiiro: car RNP2,Marovitsika,0.000,5.000,5.000,RT,Toamasina,0,,Moramanga,Alaotra-Mangoro
+0,0,0,0,0,0,0,0,0,0,,,
+'ARM/DG/DT/DEGR,15/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,0,,,
+0,0,0,0,0,0,0,0,0,0,,,
+Route,Section,Debut,0,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,,District,Région
+RPA1,RPA_1_02,Marovitsika,Mandialaza,0,5.000,40.000,35.000,RT,Toamasina,,Moramanga,Alaotra-Mangoro
+RPA10,RPA_10_01,Brickaville: car RNP_2,Anivorano,0,0.000,14.000,14.000,RT,Toamasina,,Brickaville,Atsinanana
+RPA11,RPA_11_01,Sahavalaina: car : RNP_2,Ambinaninony,0,0.000,2.000,2.000,RT,Toamasina,,Brickaville,Atsinanana
+RPA11,RPA_11_02,Ambinaninony,Amalarondra,0,2.000,30.000,28.000,RT,Toamasina,,Brickaville,Atsinanana
+RPA12,RPA_12_01,Onibe: car RNS_5,Ampasimbe,0,0.000,12.000,12.000,RT,Toamasina,,Toamasina II,Atsinanana
+RPA13,RPA_13_01,Car  RNS_5 (Fénérive Est),Morondrano/Maningory,0,0.000,17.000,17.000,RB,Toamasina,,Fenerive Est,Analanjirofo
+RPA13,RPA_13_02,Morondrano/Maningory,Vohilengo,0,17.000,20.000,3.000,RT,Toamasina,,Fenerive Est,Analanjirofo
+RPA14,RPA_14_01,Maroantsetra > Andranofotsy,Mahalevona,0,0.000,23.000,23.000,RT,Toamasina,,Maroantsetra,Ambatosoa
+RPA15,RPA_15_01,Brickaville: car RNP2,Ambila Lemaintso,0,0.000,22.000,22.000,RT,Toamasina,,Brickaville,Atsinanana
+RPA16,RPA_16_01,Maroantsetra,Aérogare,0,0.000,7.000,7.000,RB,Toamasina,,Maroantsetra,Ambatosoa
+RPA16,RPA_16_02,Aérogare,Akompy,0,7.000,10.000,3.000,RT,Toamasina,,Maroantsetra,Ambatosoa
+RPA16,RPA_16_03,Akompy,Ambinanitelo,0,10.000,35.000,25.000,RT,Toamasina,,Maroantsetra,Ambatosoa
+RPA18,RPA_18_01,Andevoranto,Près Ambila Lemaintso: car RP15,0,0.000,9.000,9.000,RT,Toamasina,,Brickaville,Atsinanana
+RPA20,RPA_20_01,Amboasary: car RNS44,Fierenana,0,0.000,25.000,25.000,RT,Toamasina,,Moramanga,Alaotra-Mangoro
+RPA21,RPA_218_01,Maroantsetra,Maroantsetra,0,0.000,17.000,17.000,RT,Toamasina,,Maroantsetra,Ambatosoa
+RPA21,RPA_219_01,Rantabe car RNS5,Andihizano,0,0.000,45.000,45.000,RT,Toamasina,,Maroantsetra,Ambatosoa
+RPA22,RPA_222_01,Vavatenina: car RNT22,Miarinarivo,0,0.000,25.000,25.000,RT,Toamasina,,Vavatenina,Analanjirofo
+RPA22,RPA_223_01,Anjahambe: car RNT22,Sahatavy,0,0.000,30.000,30.000,RT,Toamasina,,Vavatenina,Analanjirofo
+RPA22,RPA_225_01,Moramanga: car RNP2,Mandrifafana -> Beparasy,0,0.000,50.000,50.000,RT,Toamasina,,Moramanga,Alaotra-Mangoro
+RPA22,RPA_229_01,Fénérive Est,Betampona,0,0.000,8.000,8.000,RT,Toamasina,,Fenerive Est,Analanjirofo
+RPA23,RPA_236_01,Soanierana Ivongo: car RNS5,nifotsy -> Ambodiampana,0,0.000,18.000,18.000,RT,Toamasina,,Soanierana Ivongo,Analanjirofo
+RPA26,RPA_268_01,Andilamena,Antanimenabaka -> Miarinarivo,0,0.000,66.000,66.000,RT,Toamasina,,Andilamena,Alaotra-Mangoro
+RPA28,RPA_286_01,Anororo,Belaza -> Antaritarika,0,0.000,12.000,12.000,RT,Toamasina,,Amparafaravola,Alaotra-Mangoro
+RPA28,RPA_288_01,Andreba: car RNS44,Manakambahiny Est,0,0.000,37.000,37.000,RT,Toamasina,,Ambatondrazaka,Alaotra-Mangoro
+RPA28,RPA_289_01,Imerimandroso: car RNS44,Antendrorano,0,0.000,14.000,14.000,RT,Toamasina,,Ambatondrazaka,Alaotra-Mangoro
+RPA29,RPA_290_01,Manjakatsiahotra,Ankazotsaravola: car RNS44,0,14.000,41.000,27.000,RT,Toamasina,,Ambatondrazaka,Alaotra-Mangoro
+RPA29,RPA_290_02,Ankazotsaravola: car RNS44,Antanandava ->Manjakatsiahoatra,0,0.000,14.000,14.000,RT,Toamasina,,Ambatondrazaka,Alaotra-Mangoro
+RPA3,RPA_3_01,Foulpointe: car RNS5,Andondabe,0,0.000,22.000,22.000,RT,Toamasina,,Toamasina Ii,Atsinanana
+RPA4,RPA_4_01,Anosibe An'Ala,Longozabe -> Limite Subd 33/32,0,0.000,54.000,54.000,RT,Toamasina,,Anosibe An'Ala,Alaotra-Mangoro
+RPA4,RPA_4_02,Longozabe -> Limite Subd 33/32,Marolambo: car RNT23,0,54.000,92.000,38.000,RT,Toamasina,,Marolambo,Atsinanana
+RPA7,RPA_7_01_a,Ambodiriana  (Ivoloina)  : car RNS5,Sahandohatra car RP_7bis,0,0.000,13.500,13.500,RB,Toamasina,,Toamasina Ii,Atsinanana
+RPA7,RPA_7_01_b,Sahandohatra car RP_7bis,Pont (avant Mambovinany),0,13.500,20.000,6.500,RB,Toamasina,,Toamasina Ii,Atsinanana
+RPA7,RPA_7_01_c,Pont Pont (avant Mambovinany),Fontsimavo,0,20.000,34.000,14.000,RB,Toamasina,,Toamasina II,Atsinanana
+RPA7B,RPA_7Bis_01,Ambodimizinga: car RP7,Andranomena,0,0.000,13.000,13.000,RB,Toamasina,,Toamasina II,Atsinanana
+RPA8,RPA_8_01,Vatomandry: car RNT11a,Antanambao Mahatsara -> Ifasina I,0,0.000,62.000,62.000,RT,Toamasina,,Vatomandry,Atsinanana
+RPA9,RPA_9_01,Car RNP2,Mahatsara -> Brickaville: car RNP2,0,0.000,30.000,30.000,RT,Toamasina,,Brickaville,Atsinanana
+RPD10,RPD_10_01,Antsirabato: car RNT_53,Ambohitralanana,0,0.000,34.000,34.000,RT,Antsiranana,,Antalaha,Sava
+RPD10,RPD_10_02,Ambohitralanana,Antainaomby,0,34.000,52.000,18.000,RT,Antsiranana,,Antalaha,Sava
+RPD10,RPD_101_01,Andohazompo : car RP3,Antsisikala : car Exnc 324,0,0.000,13.000,13.000,RT,Antsiranana,,Antsiranana II,Diana
+RPD10,RPD_101_02,Antsisikala : car Exnc 324,Vohilava,0,13.000,30.000,17.000,RT,Antsiranana,,Antsiranana II,Diana
+RPD10,RPD_102_01,Anketrakabe :car RP_ 104D,Ambodivahibe (-> Ambahivahibe),0,0.000,14.000,14.000,RT,Antsiranana,,Antsiranana II,Diana
+RPD10,RPD_102_02,Ambodivahibe (-> Ambahivahibe),Bedriatra ( -> Antsalaka),0,14.000,22.000,8.000,RT,Antsiranana,,Antsiranana II,Diana
+RPD10,RPD_104_01,Car RNP_6 (PK 41),Anketrakabe,0,0.000,8.000,8.000,RT,Antsiranana,,Antsiranana II,Diana
+RPD10,RPD_105_01,Mahavanona: car RNP_6 (PK26 Diego),Antananivelatra ( -> Ampondrahazo),0,0.000,19.000,19.000,RT,Antsiranana,,Antsiranana II,Diana
+RPD10,RPD_106_01,Ankitsakalaninaomby: car RNP_6 (PK31),Ankelimavoly ( -> Ankerana),0,0.000,15.000,15.000,RT,Antsiranana,,Antsiranana II,Diana
+0,0,0,0,0,0,0,0,0,0,,,
+'ARM/DG/DT/DEGR,16/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,0,,,
+0,0,0,0,0,0,0,0,0,0,,,
+Route,Section,Debut,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,0,0,District,Région
+RPD10,RPD_108_01,Mahavanona :car RNP_6 (PK25),Ankaramena: car RP 106,0.000,6.000,6.000,RT,Antsiranana,0,0,Antsiranana II,Diana
+RPD10,RPD_108_02,Ankaramena: car RP 106,Mahavanona,6.000,19.000,13.000,RT,Antsiranana,0,0,Antsiranana II,Diana
+RPD10,RPD_109_01,Anivorano N car:RNP_6,Amparihy,0.000,8.000,8.000,RT,Antsiranana,0,0,Antsiranana II,Diana
+RPD11,RPD_110_01,Anivorano: car  RNP_6 (PK75),Antanavo (-> Ampandrana),0.000,9.000,9.000,RT,Antsiranana,0,0,Antsiranana II,Diana
+RPD11,RPD_110_02,Antanavo (-> Ampandrana),Antserasera : car  RNP_6  (PK56),9.000,26.000,17.000,RT,Antsiranana,0,0,Antsiranana II,Diana
+RPD11,RPD_111_01,Car  RP12,Andranomena car RP120,0.000,4.000,4.000,RT,Antsiranana,0,0,Antsiranana II,Diana
+RPD11,RPD_112_01,car RN59,Andovokonko (baie Sakalava),0.000,3.000,3.000,RT,Antsiranana,0,0,Antsiranana II,Diana
+RPD11,RPD_113_01,Anaborano Ifasy,Bobantsetry,0.000,8.000,8.000,RT,Antsiranana,0,0,Ambilobe,Diana
+RPD11,RPD_114_01,Antsaravibe,Tanambao-Marivorahona,0.000,16.000,16.000,RT,Antsiranana,0,0,Ambilobe,Diana
+RPD11,RPD_115_01,Ambilobe,Matsaborilava,0.000,27.000,27.000,RT,Antsiranana,0,0,Ambilobe,Diana
+RPD11,RPD_116_01,Ambakirano Car RP26,Ambodimanga,0.000,16.000,16.000,RT,Antsiranana,0,0,Ambilobe,Diana
+RPD11,RPD_117_01,Car RNP5A,Mangily,0.000,9.000,9.000,RT,Antsiranana,0,0,Ambilobe,Diana
+RPD11,RPD_118_01,Antsoa: car RNP6,Bobatanty,0.000,12.000,12.000,RT,Antsiranana,0,0,Ambilobe,Diana
+RPD11,RPD_119_01,Bekolahy: car  RP20,Ampasimaty,0.000,6.000,6.000,RT,Antsiranana,0,0,Ambilobe,Diana
+RPD12,RPD_12_01,Antsahampano: car RP_3D,Mangoaka,0.000,12.000,12.000,RT,Antsiranana,0,0,Antsiranana II,Diana
+RPD12,RPD_12_02,Mangoaka,Andranofanjava ( Bobasakoa - Tsarakibany),12.000,133.000,121.000,RT,Antsiranana,0,0,Antsiranana II,Diana
+RPD12,RPD_12_03,Andranofanjava ( Bobasakoa - Tsarakibany),Anivorano Nord : car RNP_6,133.000,146.000,13.000,RT,Antsiranana,0,0,Antsiranana II,Diana
+RPD12,RPD_120_01,Andranomena,Antsaravibe: car RP121,0.000,22.000,22.000,RT,Antsiranana,0,0,Ambilobe,Diana
+RPD12,RPD_121_01,Isesy: car RNP_6,Andranofotsy,0.000,27.000,27.000,RT,Antsiranana,0,0,Ambilobe,Diana
+RPD12,RPD_122_01,car RP7,Antenina,0.000,3.000,3.000,RT,Antsiranana,0,0,Ambilobe,Diana
+RPD12,RPD_123_01,car RNP6,Antanimandry,0.000,6.000,6.000,RT,Antsiranana,0,0,Ambanja,Diana
+RPD12,RPD_124_01,Car RNP_6 (PK260+300 Djangoa),Tsiroanimandidy,0.000,11.000,11.000,RT,Antsiranana,0,0,Ambanja,Diana
+RPD13,RPD_13_01,Car  RNP_6 (PK238+800 Ambanja),Bemaneviky Est,0.000,13.000,13.000,RT,Antsiranana,0,0,Ambanja,Diana
+RPD13,RPD_13_02,Bemaneviky Est,Antsirasira,13.000,28.000,15.000,RT,Antsiranana,0,0,Ambanja,Diana
+RPD13,RPD_13_03,Antsirasira,Marotolana,28.000,43.000,15.000,RT,Antsiranana,0,0,Ambanja,Diana
+RPD14,RPD_14_01,Manambery : car  RNS5A,Milanoa,0.000,28.000,28.000,RT,Antsiranana,0,0,Vohemar,Sava
+RPD14,RPD_14_02,Milanoa,Ampijoroana,28.000,47.000,19.000,RT,Antsiranana,0,0,Vohemar,Sava
+RPD14,RPD_14_03,Ampijoroana,Andrafainkona,47.000,77.000,30.000,RT,Antsiranana,0,0,Vohemar,Sava
+RPD15,RPD_15_01,Betsakotsako > Marovato,Ambalamanasy II,0.000,18.000,18.000,RT,Antsiranana,0,0,Andapa,Sava
+RPD15,RPD_15a_01,Ambalamanasy II,Doany,0.000,32.000,32.000,RT,Antsiranana,0,0,Andapa,Sava
+RPD16,RPD_16_01,Ambaliha: car RNP6,Ambato - Antafiambotry,0.000,25.000,25.000,RT,Antsiranana,0,0,Ambanja,Diana
+RPD17,RPD_17_01,Andapa: car RNT3B,Ambodipont,0.000,18.000,18.000,RT,Antsiranana,0,0,Andapa,Sava
+RPD17,RPD_17_02,Ambodipont,Ambodiangezoka,18.000,32.000,14.000,RT,Antsiranana,0,0,Andapa,Sava
+RPD17,RPD_17_03,Ambodiangezoka,Andranomena,32.000,37.000,5.000,RT,Antsiranana,0,0,Andapa,Sava
+RPD18,RPD_18_01,Vinany: car RNS5a,Antsambalahy,0.000,61.000,61.000,RT,Antsiranana,0,0,Antalaha,Sava
+RPD19,RPD_19_01,Ambolomadinika car RNS5a,Ambohimitsinjo,0.000,20.000,20.000,RT,Antsiranana,0,0,Sambava,Sava
+RPD19,RPD_19_02,Ambohimitsinjo,Andatsakala,20.000,34.000,14.000,RT,Antsiranana,0,0,Sambava,Sava
+RPD2,RPD_2_01,Nosiarina: car RNS5a,Ambinanibe,0.000,19.000,19.000,RT,Antsiranana,0,0,Sambava,Sava
+RPD2,RPD_2_02,Ambinanibe,Amboahangibe,19.000,31.000,12.000,RT,Antsiranana,0,0,Sambava,Sava
+RPD20,RPD_20_01,Antanamanjary: car RP6,Ampondralava,0.000,5.000,5.000,RB,Antsiranana,0,0,Ambilobe,Diana
+RPD20,RPD_20_02,Ampondralava,Ambodibonara,5.000,13.000,8.000,RT,Antsiranana,0,0,Ambilobe,Diana
+RPD20,RPD_201_01,Ambariomianbana: car RNS5a,Antongopahitra,0.000,16.000,16.000,RT,Antsiranana,0,0,Sambava,Sava
+RPD20,RPD_202_01,Bemanevika,Antanambaon' i Daoudo,0.000,19.000,19.000,RT,Antsiranana,0,0,Sambava,Sava
+RPD20,RPD_203_01,Antsambalahy: car RP18,Andrakata: car RNT3b,0.000,50.000,50.000,RT,Antsiranana,0,0,Antalaha / Andapa,Sava
+RPD20,RPD_204_01,Andapa,Ambodimanga,0.000,7.000,7.000,RT,Antsiranana,0,0,Andapa,Sava
+0,0,0,0,0,0,0,0,0,0,0,,
+'ARM/DG/DT/DEGR,17/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,0,0,,
+0,0,0,0,0,0,0,0,0,0,0,,
+Route,Section,0,Debut,0,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,District,Région
+RPD20,RPD_205_01,Ambavananjia: car RNT53,0,Ambodibaro,0,0.000,15.000,15.000,RT,Antsiranana,Antalaha,Sava
+RPD20,RPD_207_01,Car  RP17 (PK09),0,Ambodimanga,0,0.000,4.000,4.000,RT,Antsiranana,Andapa,Sava
+RPD21,RPD_21_01,Beramanja: car RNP6,0,Anaborano Ifasy,0,0.000,33.000,33.000,RT,Antsiranana,Ambanja,Diana
+RPD23,RPD_23_01,Ampanefana: car RNS5,0,Antsahavaribe,0,0.000,16.000,16.000,RT,Antsiranana,Vohemar,Sava
+RPD24,RPD_24_01,Analovana: car RNS5a,0,Manakana,0,0.000,10.000,10.000,RT,Antsiranana,Vohemar,Sava
+RPD25,RPD_25_01,Andrafiabe: car RNP6,0,Ambolobozokely,0,0.000,17.000,17.000,RT,Antsiranana,Antsiranana II,Diana
+RPD26,RPD_26_01,Ambakirano: car RNS5a,0,Ambodimadiro,0,0.000,8.000,8.000,RT,Antsiranana,Ambilobe,Diana
+RPD28,RPD_28_01,Farahalana: car RNS5a,0,Marojala,0,0.000,24.000,24.000,RT,Antsiranana,Sambava,Sava
+RPD3,RPD_3_01,Antsiranana,0,Anamakia,0,0.000,10.000,10.000,RB,Antsiranana,Antsiranana I,Diana
+RPD3,RPD_3_02,Anamakia,0,Antsahampano: car RP12,0,10.000,17.000,7.000,RB,Antsiranana,Antsiranana I / Antsiranana II,Diana
+RPD3,RPD_3_03,Antsahampano: car RP12,0,Ambodimanga (Cap Diego),0,17.000,33.000,16.000,RB,Antsiranana,Antsiranana II,Diana
+RPD31,RPD_31_01,Madirobe: car RNS5a,0,Anbanifilao,0,0.000,45.000,45.000,RT,Antsiranana,Vohemar,Sava
+RPD5,RPD_5_01,Car RNP6,0,Antsalaka,0,0.000,7.000,7.000,RB,Antsiranana,Antsiranana II,Diana
+RPD6,RPD_6_01,Sengaloka: car RNP6,0,Tanambao: car RP7,0,0.000,28.000,28.000,RB,Antsiranana,Ambilobe,Diana
+RPD7,RPD_7_01,Tanambao,0,Usine SIRAMA,0,0.000,3.000,3.000,RB,Antsiranana,Ambilobe,Diana
+RPD7,RPD_7_02,Port St Louis,0,Tanambao,0,3.000,7.000,4.000,RB,Antsiranana,Ambilobe,Diana
+RPD7b,RPD_7b_01,Isesy,0,Usine SIRAMA,0,0.000,23.000,23.000,RT,Antsiranana,Ambilobe,Diana
+RPD8,RPD_8_01,Car RNS_30 ( Rte d'Ankify ),0,Antsahampano,0,0.000,5.000,5.000,RB,Antsiranana,Ambanja,Diana
+RPD9,RPD_9_01,Antanamitarana: car RNP6,0,Joffreville (Ambohitra),0,0.000,20.000,20.000,RB,Antsiranana,Antsiranana II,Diana
+RPF10,RPF_1001_01,Vohilava,0,Ambodivandrika (direct Analamarina),0,0.000,11.000,11.000,RT,Fianarantsoa,Mananjary,Vatovavy
+RPF10,RPF_1002_01,Car RNT_24 (PK25),0,Ambohinihaonana,0,0.000,23.000,23.000,RT,Fianarantsoa,Mananjary,Vatovavy
+RPF10,RPF_1003_01,Car RNT_24 ( PK0+500),0,Morafeno,0,0.000,15.000,15.000,RT,Fianarantsoa,Mananjary,Vatovavy
+RPF10,RPF_1005_01,Ambohimandroso: car RNS_11,0,Marofototra,0,0.000,19.000,19.000,RT,Fianarantsoa,Mananjary,Vatovavy
+RPF10,RPF_1006_01,Ambodikininina: car  RNS_11,0,Marosangy,0,0.000,5.000,5.000,RT,Fianarantsoa,Mananjary,Vatovavy
+RPF10,RPF_1007_01,Car RNS_25   (PK104),0,Sahandovoka (-> Manakana Nord),0,0.000,12.000,12.000,RT,Fianarantsoa,Mananjary,Vatovavy
+RPF10,RPF_1008_01,Car RNS_25 (PK150),0,Marokarima,0,0.000,8.000,8.000,RT,Fianarantsoa,Mananjary,Vatovavy
+RPF10,RPF_1009_01,Antsenavolo : car RNS_25,0,Ambalamainty ( -> Namorona),0,0.000,38.000,38.000,RT,Fianarantsoa,Mananjary,Vatovavy
+RPF10,RPF_1010_01,Antsenavolo : car RNS_25,0,Ankaramila,0,0.000,9.000,9.000,RT,Fianarantsoa,Mananjary,Vatovavy
+RPF10,RPF_1011_01,Car N12,0,Anosimparihy,0,0.000,3.000,3.000,RT,Fianarantsoa,Mananjary,Vatovavy
+RPF10,RPF_1012_01,Car  RNS_12 (PK26),0,Sandrohy,0,0.000,13.000,13.000,RT,Fianarantsoa,Mananjary,Vatovavy
+RPF10,RPF_102_01,Fianarantsoa: car RNP_7,0,Université (Andrainjato),0,0.000,3.000,3.000,RB,Fianarantsoa,Fianarantsoa I,Haute Matsiatra
+RPF10,RPF_102_02,Université (Andrainjato),0,Mahasoabe,0,3.000,25.000,22.000,RT,Fianarantsoa,Fianarantsoa I / Vohibato,Haute Matsiatra
+RPF10,RPF_103_01,Ikalamavony: car RNT_42,0,Fitampito,0,0.000,48.000,48.000,RT,Fianarantsoa,Ikalamavony,Haute Matsiatra
+RPF10,RPF_104_01,Car RNT_42,0,Solila,0,0.000,26.000,26.000,RT,Fianarantsoa,Ikalamavony,Haute Matsiatra
+RPF10,RPF_105_01,Car RNT_42,0,Mahazoarivo,0,0.000,26.000,26.000,RT,Fianarantsoa,Isandra,Haute Matsiatra
+RPF10,RPF_106_01,Car RNT_42,0,Fanjakana,0,0.000,10.000,10.000,RT,Fianarantsoa,Isandra,Haute Matsiatra
+RPF10,RPF_107_01,Soaindrana: car  RNP_7,0,Andoharanomaintso,0,0.000,15.000,15.000,RT,Fianarantsoa,Vohibato,Haute Matsiatra
+RPF10,RPF_107_02,Andoharanomaintso,0,Soatanana,0,15.000,30.000,15.000,RT,Fianarantsoa,Isandra,Haute Matsiatra
+RPF10,RPF_107_03,Soatanana,0,Isorana: car RNT_42,0,30.000,39.000,9.000,RT,Fianarantsoa,Isandra,Haute Matsiatra
+RPF10,RPF_108_01,Andranotakatra car RNP7,0,Andoharanomaitso car RP107,0,0.000,19.000,19.000,RT,Fianarantsoa,Vohibato,Haute Matsiatra
+RPF10,RPF_109_01,Andonorivato,0,Vohimarina,0,0.000,12.000,12.000,RT,Fianarantsoa,Vohibato,Haute Matsiatra
+RPF10,RPF_109_02,Vohimarina,0,Lamosina,0,12.000,25.000,13.000,RT,Fianarantsoa,Vohibato,Haute Matsiatra
+RPF11,RPF_110_01,Talatan'Ampano: car  RNP_7,0,Alakamisy Itenina: car  RP_111F,0,0.000,21.000,21.000,RT,Fianarantsoa,Vohibato,Haute Matsiatra
+RPF11,RPF_1101_01,Car RNS_12,0,Lokomby,0,0.000,20.000,20.000,RT,Fianarantsoa,Manakara,Fitovinany
+RPF11,RPF_1102_01,Bekatra,0,Sahasinaka,0,0.000,44.000,44.000,RT,Fianarantsoa,Manakara,Fitovinany
+0,0,0,0,0,0,0,0,0,0,0,,
+'ARM/DG/DT/DEGR,18/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,0,0,,
+0,0,0,0,0,0,0,0,0,0,0,,
+Route,Section,0,Debut,0,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,District,Région
+RPF11,RPF_1103_01,Car  RNS_12 ( PK62+000),0,Sahasinaka,0,0.000,8.000,8.000,RT,Fianarantsoa,Manakara,Fitovinany
+RPF11,RPF_1104_01,Marofarihy: car RNS_12,0,Vinanitelo,0,0.000,34.000,34.000,RT,Fianarantsoa,Manakara,Fitovinany
+RPF11,RPF_1105_01,Vohilava car RN12,0,Ankarimalaza,0,0.000,16.000,16.000,RT,Fianarantsoa,Manakara,Fitovinany
+RPF11,RPF_1106_01,Analavory: car RNS_12,0,Ampasimanjeva  (-> Vohimasina),0,0.000,24.000,24.000,RT,Fianarantsoa,Manakara,Fitovinany
+RPF11,RPF_111_01,Mahasoabe: car  RP_102F,0,Alakamisy Itenina,0,0.000,12.000,12.000,RT,Fianarantsoa,Vohibato,Haute Matsiatra
+RPF11,RPF_111_02,Alakamisy Itenina,0,Mahaditra,0,12.000,31.000,19.000,RT,Fianarantsoa,Vohibato,Haute Matsiatra
+RPF11,RPF_112_01,_|_ RN45 (Andovoka),0,Sahambavy,0,0.000,23.000,23.000,RT,Fianarantsoa,Lalangina,Haute Matsiatra
+RPF11,RPF_112_02,Sahambavy,0,Mahasoabe,0,23.000,46.000,23.000,RT,Fianarantsoa,Lalangina / Vohibato,Haute Matsiatra
+RPF11,RPF_112_03,Mahasoabe,0,Vohitrafeno,0,46.000,58.000,12.000,RT,Fianarantsoa,Vohibato,Haute Matsiatra
+RPF11,RPF_113_01,Fandrandava,0,Alatsinainy Lalamarina,0,0.000,9.000,9.000,RT,Fianarantsoa,Lalangina,Haute Matsiatra
+RPF11,RPF_114_01,RN7(PK404),0,Ivoamba,0,0.000,8.000,8.000,RT,Fianarantsoa,Lalangina,Haute Matsiatra
+RPF11,RPF_115_01,Ambalakely,0,Sahambavy,0,0.000,13.000,13.000,RB,Fianarantsoa,Lalangina,Haute Matsiatra
+RPF11,RPF_115_02,Sahambavy,0,Ranomena,0,13.000,40.000,27.000,RT,Fianarantsoa,Lalangina,Haute Matsiatra
+RPF11,RPF_116_01,Car  RNT_42  (PK14),0,Befeta,0,0.000,22.000,22.000,RT,Fianarantsoa,Isandra / Ambohimahasoa,Haute Matsiatra
+RPF12,RPF_1201_01,Vohipeno: car RNS_12,0,Lokomby,0,0.000,25.000,25.000,RT,Fianarantsoa,Vohipeno / Manakara,Fitovinany
+RPF12,RPF_1202_01,Car RP_1203F,0,Andemaka,0,0.000,8.000,8.000,RB,Fianarantsoa,Vohipeno,Fitovinany
+RPF12,RPF_1202_02,Andemaka,0,Kelimamoa,0,8.000,26.000,18.000,RT,Fianarantsoa,Vohipeno,Fitovinany
+RPF12,RPF_1203_01,vohitindry: car RNS_12,0,Vohilava: car RP_1202,0,0.000,9.000,9.000,RT,Fianarantsoa,Vohipeno,Fitovinany
+RPF12,RPF_1203_02,vohilava: car RP_1202,0,Angado (bac),0,9.000,44.000,35.000,RB,Fianarantsoa,Vohipeno,Fitovinany
+RPF12,RPF_1203_03,Angado (bac),0,Ifanirea,0,44.000,58.000,14.000,RT,Fianarantsoa,Ikongo,Fitovinany
+RPF12,RPF_1204_01,Car RNS_12,0,Ivato Savana - Savana,0,0.000,11.000,11.000,RT,Fianarantsoa,Vohipeno,Fitovinany
+RPF12,RPF_1205_01,Car RP_1203F (PK33),0,Manakololo,0,0.000,22.000,22.000,RT,Fianarantsoa,Farafangana,Atsimo-Atsinanana
+RPF13,RPF_1301_01,_|_ RIP4 (Ikongo),0,Antanankambana,0,0.000,26.000,26.000,RT,Fianarantsoa,Ikongo,Fitovinany
+RPF13,RPF_1301_02,Antanankambana,0,Ifanirea,0,26.000,42.000,16.000,RT,Fianarantsoa,Ikongo,Fitovinany
+RPF13,RPF_1302_01,Ifanirea  RP_1203F,0,Ankarimbelo,0,0.000,18.000,18.000,RT,Fianarantsoa,Ikongo,Fitovinany
+RPF14,RPF_1401_01,Car  RP_1402F (Ambalatany),0,Manakololo,0,0.000,12.000,12.000,RT,Fianarantsoa,Farafangana,Atsimo-Atsinanana
+RPF14,RPF_1402_01,Car  RNS_27 (PK260),0,Bac Manampatrana,0,0.000,16.000,16.000,RT,Fianarantsoa,Farafangana,Atsimo-Atsinanana
+RPF14,RPF_1402_02,Bac Manampatrana,0,Car vers Mahafasa Bevoay,0,16.000,19.000,3.000,RT,Fianarantsoa,Farafangana,Atsimo-Atsinanana
+RPF14,RPF_1402_03,Car vers Mahafasa Bevoay,0,Car  vers Evato,0,19.000,22.000,3.000,RT,Fianarantsoa,Farafangana,Atsimo-Atsinanana
+RPF14,RPF_1402_04,Car  vers Evato,0,Ambalatany,0,22.000,42.000,20.000,RT,Fianarantsoa,Farafangana,Atsimo-Atsinanana
+RPF14,RPF_1402_05,Ambalatany,0,Karianga,0,42.000,87.000,45.000,RT,Fianarantsoa,Farafangana / Vondrozo,Atsimo-Atsinanana
+RPF14,RPF_1403_01,Car  RNS_27 (Vondrozo),0,Karianga,0,0.000,65.000,65.000,RT,Fianarantsoa,Vondrozo,Atsimo-Atsinanana
+RPF14,RPF_1405_01,Car  RNS_12 (Namohora) PK259,0,Ankarana ( - >Ihorombe),0,0.000,26.000,26.000,RT,Fianarantsoa,Vondrozo / Ivohibe,Atsimo-Atsinanana / Ihorombe
+RPF14,RPF_1406_01,Ivohibe,0,Amtambohobe,0,0.000,33.000,33.000,RT,Fianarantsoa,Ivohibe,Ihorombe
+RPF15,RPF_1501_0,Limite subdi 19/16 (près Iara),0,Vondrozo,0,0.000,24.000,24.000,RT,Fianarantsoa,Vangaindrano / Vondrozo,Atsimo-Atsinanana
+RPF15,RPF_1501_01,Vangaindrano : car  RNS12,0,Iara,0,0.000,40.000,40.000,RT,Fianarantsoa,Vangaindrano,Atsimo-Atsinanana
+RPF15,RPF_1501_02,Iara,0,Limite subdi 19/16,0,40.000,65.000,25.000,RT,Fianarantsoa,Vangaindrano,Atsimo-Atsinanana
+RPF15,RPF_1502_01,Befasy: car RNT_12A,0,Amparihy Est,0,0.000,15.000,15.000,RT,Fianarantsoa,Vangaindrano,Atsimo-Atsinanana
+RPF20,RPF_201_01,Ambalavao: car RNP7,0,Ambohimahasina,0,0.000,42.000,42.000,RT,Fianarantsoa,Ambalavao,Haute Matsiatra
+RPF20,RPF_202_01,Ambalavao,0,Miarinarivo,0,0.000,38.000,38.000,RT,Fianarantsoa,Ambalavao,Haute Matsiatra
+RPF20,RPF_203_01,Ambalavao,0,Sendrisoa,0,0.000,25.000,25.000,RT,Fianarantsoa,Ambalavao,Haute Matsiatra
+RPF20,RPF_204_01,_|_ RP201,0,Mafaitra: car RNP7,0,0.000,20.000,20.000,RT,Fianarantsoa,Ambalavao,Haute Matsiatra
+RPF20,RPF_205_01,Mafaitra: car RNP7,0,Andonaka,0,0.000,9.000,9.000,RT,Fianarantsoa,Ambalavao,Haute Matsiatra
+RPF20,RPF_205_02,Andonaka,0,Fenoarivo,0,9.000,38.000,29.000,RT,Fianarantsoa,Ambalavao,Haute Matsiatra
+RPF20,RPF_205_03,Fenoarivo,0,Vohipisaka -> Tsitondroina,0,38.000,121.000,83.000,RT,Fianarantsoa,Ambalavao,Haute Matsiatra
+0,0,0,0,0,0,0,0,0,0,0,,
+'ARM/DG/DT/DEGR,19/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,0,0,,
+0,0,0,0,0,0,0,0,0,0,0,,
+Route,Section,0,Debut,0,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,District,Région
+RPF20,RPF_206_01,Car RNP7,0,Manambolo,0,0.000,7.000,7.000,RT,Fianarantsoa,Ambalavao,Haute Matsiatra
+RPF20,RPF_207_01,Tsitondrona,0,Bekisopa,0,0.000,50.000,50.000,RT,Fianarantsoa,Ikalamavony,Haute Matsiatra
+RPF20,RPF_208_01,Vohipisaka,0,Sakay,0,0.000,60.000,60.000,RT,Fianarantsoa,Ambalavao / Ikalamavony,Haute Matsiatra
+RPF20,RPF_209_01,Morafeno: car RNP7,0,Vohitsaoka,0,0.000,10.000,10.000,RT,Fianarantsoa,Ambalavao,Haute Matsiatra
+RPF21,RPF_210_01,Car RP209,0,Ambatomainty,0,0.000,11.000,11.000,RT,Fianarantsoa,Ikalamavony,Haute Matsiatra
+RPF21,RPF_211_01,Car _RP201,0,Mahazony,0,0.000,22.000,22.000,RT,Fianarantsoa,Ambalavao,Haute Matsiatra
+RPF3,RPF_3_01,Ambositra: car RNP7,0,Imady,0,0.000,11.000,11.000,RT,Fianarantsoa,Ambositra,Amoron'i Mania
+RPF3,RPF_3_02,Imady,0,Car vers St Anne,0,11.000,33.000,22.000,RT,Fianarantsoa,Ambositra,Amoron'i Mania
+RPF3,RPF_3_03,Car vers St Anne,0,Ambinanindrano,0,33.000,63.000,30.000,RT,Fianarantsoa,Ambositra,Amoron'i Mania
+RPF3,RPF_3_04,Ambinanindrano,0,Limite subdi 14/15,0,63.000,70.000,7.000,RT,Fianarantsoa,Ambositra,Amoron'i Mania
+RPF3,RPF_3_05,Limite subdi 14/15,0,Ambohimanga du Sud,0,70.000,93.000,23.000,RT,Fianarantsoa,Ifanadiana,Vatovavy
+RPF3,RPF_3_06,Ambohimanga du Sud,0,Ifanadiana: car RNS25,0,93.000,158.000,65.000,RT,Fianarantsoa,Ifanadiana,Vatovavy
+RPF30,RPF_302_01,Car RNS27,0,Sakalalina,0,0.000,35.000,35.000,RT,Fianarantsoa,Ihosy,Ihorombe
+RPF30,RPF_303_01,Ankily,0,Katonia,0,0.000,9.000,9.000,RT,Fianarantsoa,Ihosy,Ihorombe
+RPF30,RPF_303_02,Katonia,0,Mahasoa,0,9.000,24.000,15.000,RT,Fianarantsoa,Ihosy,Ihorombe
+RPF30,RPF_304_01,Car RNP7,0,Satrokala,0,0.000,38.000,38.000,RT,Fianarantsoa,Ihosy,Ihorombe
+RPF30,RPF_305_01,Ranohira: car  RNP7 (PK684),0,Iloto,0,0.000,104.000,104.000,RT,Fianarantsoa,Ihosy,Ihorombe
+RPF30,RPF_306_01,Ihosy: car RNP7,0,Analaliry,0,0.000,32.000,32.000,RT,Fianarantsoa,Ihosy,Ihorombe
+RPF40,RPF_401_01,Ambohimahasoa: car RNP7,0,Sahave,0,0.000,17.000,17.000,RT,Fianarantsoa,Ambohimahasoa,Haute Matsiatra
+RPF40,RPF_401_02,Sahave,0,Isaka,0,17.000,34.000,17.000,RT,Fianarantsoa,Ambohimahasoa,Haute Matsiatra
+RPF40,RPF_401_03,Isaka,0,Befeta,0,34.000,49.000,15.000,RT,Fianarantsoa,Ambohimahasoa,Haute Matsiatra
+RPF40,RPF_402_01,Car RNP (PK 320),0,Ambohinambarina -> Sanave,0,0.000,30.000,30.000,RT,Fianarantsoa,Ambohimahasoa,Haute Matsiatra
+RPF40,RPF_403_01,Befeta,0,Kalalao,0,0.000,14.000,14.000,RT,Fianarantsoa,Ambohimahasoa,Haute Matsiatra
+RPF40,RPF_403_02,Kalalao,0,Andranomavo,0,14.000,27.000,13.000,RT,Fianarantsoa,Ambohimahasoa,Haute Matsiatra
+RPF40,RPF_404_01,Vohiposa,0,Ambatosoa,0,0.000,9.000,9.000,RT,Fianarantsoa,Ambohimahasoa,Haute Matsiatra
+RPF40,RPF_404_02,Ambatosoa,0,Sahanimira,0,9.000,15.000,6.000,RT,Fianarantsoa,Ambohimahasoa,Haute Matsiatra
+RPF40,RPF_405_01,Car RNP7  (PK310),0,Fiadanana,0,0.000,9.000,9.000,RT,Fianarantsoa,Ambohimahasoa,Haute Matsiatra
+RPF4a,RPF_4a_01,Andemaka: car RP4,0,Mananpatrana,0,0.000,6.000,6.000,RT,Fianarantsoa,Vohipeno,Fitovinany
+RPF50,RPF_501_01,Anjoman'Ankona: car RNT35,0,Ambovombe,0,0.000,18.000,18.000,RT,Fianarantsoa,Manandriana,Amoron'i Mania
+RPF50,RPF_502_01,Ambositra: car RNP7,0,Andina,0,0.000,17.000,17.000,RT,Fianarantsoa,Ambositra,Amoron'i Mania
+RPF50,RPF_502_02,Andina,0,Ihadilalana,0,17.000,46.000,29.000,RT,Fianarantsoa,Ambositra,Amoron'i Mania
+RPF50,RPF_504_01,Car RP3,0,Mahazoarivo,0,0.000,23.000,23.000,RT,Fianarantsoa,Ambositra,Amoron'i Mania
+RPF50,RPF_506_01,Imady: car RP3,0,Kianjandrakefina,0,0.000,17.000,17.000,RT,Fianarantsoa,Ambositra,Amoron'i Mania
+RPF50,RPF_506_02,Kianjandrakefina,0,Ambohimitombo,0,17.000,32.000,15.000,RT,Fianarantsoa,Ambositra,Amoron'i Mania
+RPF50,RPF_507_01,Ambovombe,0,Vohimena,0,0.000,22.000,22.000,RT,Fianarantsoa,Manandriana,Amoron'i Mania
+RPF50,RPF_507_02,Vohimena,0,Ambalamahatsara,0,22.000,42.000,20.000,RT,Fianarantsoa,Manandriana / Ambatofinandrahana,Amoron'i Mania
+RPF60,RPF_601_01,Ambatofinandrahana: car RNT35,0,Ambalamahatsara,0,0.000,23.000,23.000,RT,Fianarantsoa,Ambatofinandrahana,Amoron'i Mania
+RPF60,RPF_602_01,Car  RNT35,0,Soavina,0,0.000,27.000,27.000,RB,Fianarantsoa,Ambatofinandrahana,Amoron'i Mania
+RPF60,RPF_603_01,Car RP 104,0,Ambohatsaony,0,0.000,9.000,9.000,RT,Fianarantsoa,Ambatofinandrahana,Amoron'i Mania
+RPF70,RPF_701_01,Fandriana: car RNS41,0,Sahamadio,0,0.000,9.000,9.000,RT,Fianarantsoa,Fandriana,Amoron'i Mania
+RPF70,RPF_701_02,Sahamadio,0,Mahazoarivo,0,0.000,13.000,13.000,RT,Fianarantsoa,Fandriana,Amoron'i Mania
+RPF70,RPF_702_01,Fandriana: car RNS41,0,Tsarazaza,0,0.000,15.000,15.000,RT,Fianarantsoa,Fandriana,Amoron'i Mania
+RPF70,RPF_702_02,Tsarazaza,0,Limite Régions 01/03,0,15.000,33.000,18.000,RT,Fianarantsoa,Fandriana,Amoron'i Mania
+RPF70,RPF_703_01,Fandriana: car RNS41,0,Miarinavaratra,0,0.000,25.000,25.000,RT,Fianarantsoa,Fandriana,Amoron'i Mania
+RPF70,RPF_704_01,Sahamadio,0,Ankarinoro -> Andohariana,0,0.000,22.000,22.000,RT,Fianarantsoa,Fandriana,Amoron'i Mania
+0,0,0,0,0,0,0,0,0,0,0,,
+'ARM/DG/DT/DEGR,20/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,0,0,,
+0,0,0,0,0,0,0,0,0,0,0,,
+Route,Section,0,Debut,0,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,District,Région
+RPF70,RPF_705_01,Car RNS41 (PK24),0,Sahamadio,0,0.000,6.000,6.000,RT,Fianarantsoa,Fandriana,Amoron'i Mania
+RPF80,RPF_801_01,Car RNS25 ( PK75),0,Androrangavola,0,0.000,26.000,26.000,RT,Fianarantsoa,Ifanadiana / Mananjary,Vatovavy
+RPF80,RPF_802_01,Sandrakely car RP3,0,Ambohimierina,0,0.000,19.000,19.000,RT,Fianarantsoa,Ifanadiana,Vatovavy
+RPF80,RPF_803_01,Ambinanindrano car RP3,0,Maroharatra,0,0.000,32.000,32.000,RT,Fianarantsoa,Ifanadiana / Mananjary,Vatovavy
+RPF90,RPF_901_01,Ambandrika  car RNT11,0,Sahavato,0,0.000,10.000,10.000,RT,Fianarantsoa,Nosy Varika,Vatovavy
+RPF90,RPF_901_02,Sahavato,0,Ampasimazava,0,10.000,17.000,7.000,RT,Fianarantsoa,Nosy Varika,Vatovavy
+RPF90,RPF_901_03,Ampasimazava,0,Ambodilafa,0,17.000,34.000,17.000,RT,Fianarantsoa,Nosy Varika,Vatovavy
+RPF90,RPF_902_01,Ampasimazava: car RP901,0,Soavina,0,0.000,18.000,18.000,RT,Fianarantsoa,Nosy Varika,Vatovavy
+RPF90,RPF_903_01,Car RNT11 (PK96),0,Fiadanana,0,0.000,34.000,34.000,RT,Fianarantsoa,Nosy Varika,Vatovavy
+RPF90,RPF_905_01,Nosy Varika,0,Ambahy,0,0.000,23.000,23.000,RT,Fianarantsoa,Nosy Varika,Vatovavy
+RPM10,RPM_101_01,Car RNP_4,0,Amboanio,0,0.000,18.000,18.000,RB,Mahajanga,Mahajanga II,Boeny
+RPM10,RPM_102_01,Car RNP_4,0,Ambalakida,0,0.000,8.000,8.000,RT,Mahajanga,Mahajanga Ii,Boeny
+RPM10,RPM_102_02,Ambalakida,0,Anjohibe,0,8.000,42.000,34.000,RT,Mahajanga,Mahajanga Ii,Boeny
+RPM10,RPM_103_01,Mitsinjo,0,Bekipay ( Bac Maroala),0,0.000,96.000,96.000,RT,Mahajanga,Mitsinjo,Boeny
+RPM10,RPM_103_02,Bekipay ( Bac Maroala),0,Bepako,0,96.000,112.000,16.000,RT,Mahajanga,Mitsinjo / Marovoay,Boeny
+RPM10,RPM_103_03,Bepako,0,Ambolomoty: car  RNT_8B,0,112.000,116.000,4.000,RT,Mahajanga,Marovoay,Boeny
+RPM10,RPM_104_01,Ambato Boeni,0,Madirovalo,0,0.000,25.000,25.000,RT,Mahajanga,Ambato Boeni,Boeny
+RPM10,RPM_104_02,Madirovalo,0,Sitampiky,0,25.000,100.000,75.000,RT,Mahajanga,Ambato Boeni,Boeny
+RPM10,RPM_106_01,Bekapaina : car  RNT_33A,0,Betrandraka,0,0.000,40.000,40.000,RT,Mahajanga,Tsaratanana,Betsiboka
+RPM10,RPM_106_02,Betrandraka,0,Andriamena : car  RNT_33,0,40.000,98.000,58.000,RT,Mahajanga,Tsaratanana,Betsiboka
+RPM11,RPM_110_01,Analalava(-> Ambolobozo),0,Andranosamonta car RNP_6,0,0.000,100.000,100.000,RT,Mahajanga,Analalava,Sofia
+RPM11,RPM_111_01,Antsohihy,0,Ambodimanary,0,0.000,40.000,40.000,RT,Mahajanga,Antsohihy,Sofia
+RPM11,RPM_111_02,Ambodimanary,0,Maroala,0,40.000,62.000,22.000,RT,Mahajanga,Antsohihy,Sofia
+RPM11,RPM_111_03,Maroala,0,Leanja,0,62.000,84.000,22.000,RT,Mahajanga,Antsohihy / Port-Bergé,Sofia
+RPM11,RPM_111_04,Leanja,0,Car RP116,0,84.000,105.000,21.000,RT,Mahajanga,Port-Bergé,Sofia
+RPM11,RPM_114_01,Tambohorano,0,Car RNT_19,0,0.000,36.000,36.000,RT,Mahajanga,Maintirano,Melaky
+RPM11,RPM_116_01,Port Bergé: car RNP_6,0,Antanambao,0,0.000,7.000,7.000,RT,Mahajanga,Port-Bergé,Sofia
+RPM11,RPM_116_02,Antanambao,0,Marovato,0,7.000,79.000,72.000,RT,Mahajanga,Port-Bergé,Sofia
+RPM11,RPM_116_03,Marovato,0,Ambalakirajy,0,79.000,150.000,71.000,RT,Mahajanga,Port-Bergé / Mandritsara,Sofia
+RPM11,RPM_116_04,Ambalakirajy,0,Besanaka Car  RNS_32,0,150.000,183.000,33.000,RT,Mahajanga,Mandritsara,Sofia
+RPM11,RPM_116x_01,Mampikony: car RNP_6 (PK81 ),0,Car  nc_439,0,0.000,16.000,16.000,RT,Mahajanga,Mampikony,Sofia
+RPM11,RPM_116x_02,Car  nc_439,0,Ampasimatera,0,16.000,44.000,28.000,RT,Mahajanga,Mampikony,Sofia
+RPM11,RPM_117_01,Bealanana: car RNT_31,0,Ambatoria,0,0.000,30.000,30.000,RT,Mahajanga,Bealanana,Sofia
+RPM11,RPM_117_02,Ambatoria,0,Marotolana  (-> Ambalapaiso),0,30.000,116.000,86.000,RT,Mahajanga,Bealanana,Sofia
+RPM11,RPM_118_01,Pont Sofia: car RNS_32,0,Antsakabary,0,0.000,78.000,78.000,RT,Mahajanga,Befandriana Nord,Sofia
+RPM11,RPM_118_02,Antsakabary,0,Matsoandakana,0,78.000,126.000,48.000,RT,Mahajanga,Befandriana Nord,Sofia
+RPM11,RPM_118_03,Matsoandakana,0,Ambalapaiso,0,126.000,153.000,27.000,RT,Mahajanga,Befandriana Nord,Sofia
+RPM11,RPM_119_01,Mandritsara: car RNS_32,0,PK3,0,0.000,3.000,3.000,RB,Mahajanga,Mandritsara,Sofia
+RPM11,RPM_119_02,PK3,0,PK22,0,3.000,22.000,19.000,RT,Mahajanga,Mandritsara,Sofia
+RPM11,RPM_119_03,PK22,0,PK25,0,22.000,25.000,3.000,RB,Mahajanga,Mandritsara,Sofia
+RPM11,RPM_119_04,PK25,0,PK30,0,25.000,30.000,5.000,RT,Mahajanga,Mandritsara,Sofia
+RPM11,RPM_119_05,PK30,0,PK31,0,30.000,32.000,2.000,RB,Mahajanga,Mandritsara,Sofia
+RPM11,RPM_119_06,PK31,0,Marotandrano (PK42.5 ),0,32.000,44.000,12.000,RT,Mahajanga,Mandritsara,Sofia
+RPM11,RPM_119_07,Marotandrano (PK42.5 ),0,Antanambao (PK43),0,44.000,47.000,3.000,RB,Mahajanga,Mandritsara,Sofia
+RPM11,RPM_119a_0,Andidimiady: car RP_119M,0,Antsirabe Centre,0,0.000,21.000,21.000,RT,Mahajanga,Mandritsara,Sofia
+0,0,0,0,0,0,0,0,0,0,0,,
+'ARM/DG/DT/DEGR,21/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,0,0,,
+0,0,0,0,0,0,0,0,0,0,0,,
+Route,Section,Debut,0,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,,District,Région
+RPM12,RPM_120_01,Amboromalandy: car RNP_4,Ambalabe,0,0.000,79.000,79.000,RT,Mahajanga,,Mahajanga II,Boeny
+RPT1,RPT_1_01,Anosisato,Ampanefy,0,0.000,6.000,6.000,RB,Antananarivo,,Antananarivo Atsimondrano,Analamanga
+RPT1,RPT_1_02,Ampanefy,Car RP8,0,6.000,15.000,9.000,RT,Antananarivo,,Antananarivo Atsimondrano,Analamanga
+RPT10,RPT_100_01,V.U Miarinarivo car RNS1,Miarinarivo car RP92,0,0.000,2.000,2.000,RB,Antananarivo,,Miarinarivo,Itasy
+RPT10,RPT_101_01,Miandavato: car RP83,Mahabo,0,0.000,12.000,12.000,RT,Antananarivo,,Miarinarivo,Itasy
+RPT10,RPT_102_01,Ampefy car RNS43,Marofotsy,0,0.000,22.000,22.000,RT,Antananarivo,,Soavinandriana,Itasy
+RPT10,RPT_103_01,garabe: car RNS_1,Antanetibe,0,0.000,23.000,23.000,RT,Antananarivo,,Miarinarivo,Itasy
+RPT10,RPT_103_02,Antanetibe,Soavinadriana: car  RNS_43,0,23.000,38.000,15.000,RT,Antananarivo,,Miarinarivo / Soavinandriana,Itasy
+RPT10,RPT_103_03,Soavinandriana: car  RNS_43,Limite subdi 03/04 (proche Mahasolo),0,38.000,85.000,47.000,RT,Antananarivo,,Soavinandriana / Tsiroanomandidy,Itasy / Bongolava
+RPT10,RPT_103_04,Limite subdi 03/04 (proche Mahasolo),Mahasolo,0,85.000,91.000,6.000,RT,Antananarivo,,Tsiroanomandidy,Bongolava
+RPT10,RPT_104_01,Mananasy: car  RP_103T,Andranomafana,0,0.000,12.000,12.000,RT,Antananarivo,,Soavinandriana,Itasy
+RPT10,RPT_105_01,Mahavelona: car RP_103T,Ankisabe,0,0.000,22.000,22.000,RT,Antananarivo,,Soavinandriana,Itasy
+RPT10,RPT_106_01,Soavinandriana: car  RNS_43,Masindray Mandiavato,0,0.000,14.000,14.000,RT,Antananarivo,,Soavinandriana,Itasy
+RPT10,RPT_107_01,Andranomadio: car RNS_1bis,Belobaka,0,0.000,69.000,69.000,RT,Antananarivo,,Tsiroanomandidy,Bongolava
+RPT10,RPT_108_01,Androtra: car RNS1 (PK191),Fanjakamandroso : car RNS1bis,0,0.000,28.000,28.000,RT,Antananarivo,,Tsiroanomandidy,Bongolava
+RPT10,RPT_108_02,Fanjakamandroso: car RNS_1bis,Mahasolo,0,28.000,53.000,25.000,RT,Antananarivo,,Tsiroanomandidy,Bongolava
+RPT10,RPT_109_01,Car RP107,Ambatofotsy,0,0.000,8.000,8.000,RT,Antananarivo,,Tsiroanomandidy,Bongolava
+RPT11,RPT_11_01,Ankadindratombo: car RNS58b,Alasora,0,0.000,4.000,4.000,RB,Antananarivo,,Antananarivo Avaradrano,Analamanga
+RPT11,RPT_11_02,Alasora,Car RP154,0,4.000,9.000,5.000,RT,Antananarivo,,Antananarivo Avaradrano,Analamanga
+RPT11,RPT_11_03,Car RP154,RNP7 (PK16+300),0,9.000,15.000,6.000,RT,Antananarivo,,Antananarivo Avaradrano,Analamanga
+RPT11,RPT_111_01,Antanifotsy  car  RNT_26,Ambatolahy,0,0.000,12.000,12.000,RT,Antananarivo,,Antanifotsy,Vakinankaratra
+RPT11,RPT_111_02,Ambatolahy,Limite subdi 02/05,0,12.000,18.000,6.000,RT,Antananarivo,,Antanifotsy,Vakinankaratra
+RPT11,RPT_111_03,Limite subdi 02/05,Soanindrariny,0,18.000,40.000,22.000,RT,Antananarivo,,Antsirabe II,Vakinankaratra
+RPT11,RPT_111_04,Soanindrariny,Limite Régons 01/03,0,40.000,65.000,25.000,RT,Antananarivo,,Antsirabe II,Vakinankaratra
+RPT11,RPT_112_01,Ambohitompoina,Belanitra,0,0.000,16.000,16.000,RT,Antananarivo,,Antanifotsy,Vakinankaratra
+RPT11,RPT_113_01,car RP_120T,Ambatomiady,0,0.000,19.000,19.000,RT,Antananarivo,,Antanifotsy,Vakinankaratra
+RPT11,RPT_114_01,Ampitatafika: car RNP7,Ambatotsipihina,0,0.000,7.000,7.000,RT,Antananarivo,,Antanifotsy,Vakinankaratra
+RPT11,RPT_115_01,Ambohimandroso Gare car :RNP_7,Car RP131,0,0.000,4.000,4.000,RT,Antananarivo,,Antanifotsy,Vakinankaratra
+RPT11,RPT_115_02,Car RP131,Ambatotsipihina,0,4.000,10.000,6.000,RT,Antananarivo,,Antanifotsy,Vakinankaratra
+RPT11,RPT_116_01,Ambohitompoina  car RP121,Antsiriribe  car RP120,0,0.000,24.000,24.000,RT,Antananarivo,,Antanifotsy,Vakinankaratra
+RPT11,RPT_117_01,Ampitatafika: car RNP7,Ampitatafika,0,0.000,11.000,11.000,RT,Antananarivo,,Antanifotsy,Vakinankaratra
+RPT11,RPT_118_01,Anjamanga  car RP121,Beronono,0,0.000,27.000,27.000,RT,Antananarivo,,Antanifotsy,Vakinankaratra
+RPT11,RPT_119_01,Car RP_115T,Ambatobe Haut,0,0.000,13.000,13.000,RT,Antananarivo,,Antanifotsy,Vakinankaratra
+RPT11,RPT_119_02,Ambatobe Haut,Kelilalina Amb,0,0.000,10.000,10.000,RT,Antananarivo,,Antanifotsy,Vakinankaratra
+RPT12,RPT_12_01,Alasora,Ambohimarina,0,0.000,5.000,5.000,RT,Antananarivo,,Antananarivo Avaradrano,Analamanga
+RPT12,RPT_120_01,Ambohimandroso Gare: car RNP_7,Ambodiriana,0,0.000,16.000,16.000,RT,Antananarivo,,Antanifotsy,Vakinankaratra
+RPT12,RPT_121_01,Andranofotsy,Ambatomiady,0,0.000,14.000,14.000,RT,Antananarivo,,Antanifotsy,Vakinankaratra
+RPT12,RPT_121_02,Ambatomiady,Ambohitompoina,0,14.000,38.000,24.000,RT,Antananarivo,,Antanifotsy,Vakinankaratra
+RPT12,RPT_122_01,Antsirabe: car RNP7,Soanindrariny,0,0.000,27.000,27.000,RT,Antananarivo,,Antsirabe I / Antsirabe Ii,Vakinankaratra
+RPT12,RPT_124_01,Vinaninkerana: car RNP_7,Ibity,0,0.000,20.000,20.000,RT,Antananarivo,,Antsirabe II,Vakinankaratra
+RPT12,RPT_125_01,Antsirabe,Ambano : car RP_126 T,0,0.000,5.000,5.000,RT,Antananarivo,,Antsirabe I / Antsirabe Ii,Vakinankaratra
+RPT12,RPT_126_01,Car RNP_7,Morarano,0,0.000,4.000,4.000,RT,Antananarivo,,Antsirabe II,Vakinankaratra
+RPT12,RPT_126_02,Morarano,Ambano,0,4.000,13.000,9.000,RT,Antananarivo,,Antsirabe II,Vakinankaratra
+RPT12,RPT_127_01,Andrakodravaka: car RP_ 133T,PK18,0,0.000,18.000,18.000,RT,Antananarivo,,Antsirabe II,Vakinankaratra
+RPT12,RPT_127_02,PK18,Vinaninony: car  RP_151,0,18.000,20.000,2.000,RT,Antananarivo,,Antsirabe II,Vakinankaratra
+0,0,0,0,0,0,0,0,0,0,,,
+'ARM/DG/DT/DEGR,22/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,0,,,
+0,0,0,0,0,0,0,0,0,0,,,
+Route,Section,Debut,0,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,0,District,Région
+RPT12,RPT_128_01,Mandriankeniheny,Vinaninkarena Car RP_150,0,0.000,5.000,5.000,RT,Antananarivo,0,Antsirabe Ii,Vakinankaratra
+RPT12,RPT_128_02,Vinaninkarena Car RP_150,Belazao,0,5.000,11.000,6.000,RT,Antananarivo,0,Antsirabe Ii,Vakinankaratra
+RPT12,RPT_129_01,Andranomanelatra: car RNP_7,Ambohimandroso,0,0.000,12.000,12.000,RT,Antananarivo,0,Antsirabe Ii / Antanifotsy,Vakinankaratra
+RPT13,RPT_130_01,RP_125T et RP_126T (Ambano),car  RNP_7 (Andranomanelatra),0,0.000,9.000,9.000,RT,Antananarivo,0,Antsirabe Ii,Vakinankaratra
+RPT13,RPT_131_01,car  RNP_7 (Kelivozona),Car  RP132T (Soahazo),0,0.000,10.000,10.000,RT,Antananarivo,0,Antsirabe II,Vakinankaratra
+RPT13,RPT_132_01,Car  RNS_43 (Ambohibary),Car  RP_131T (Soahazo),0,0.000,15.000,15.000,RT,Antananarivo,0,Antsirabe II,Vakinankaratra
+RPT13,RPT_132_02,Car  RP_131T (Soahazo),Avarabary,0,15.000,20.000,5.000,RT,Antananarivo,0,Antsirabe II,Vakinankaratra
+RPT13,RPT_133_01,Car  RP_125T/RP_126T/ RP_130T (Ambano,Andraokavato (-> Andrakodavaka),0,0.000,20.000,20.000,RT,Antananarivo,0,Antsirabe Ii,Vakinankaratra
+RPT13,RPT_134_01,Car  RNS_34 (Talata),Tritriva,0,0.000,13.000,13.000,RT,Antananarivo,0,Betafo,Vakinankaratra
+RPT13,RPT_135_01,Alakamisy,Tritriva,0,0.000,9.000,9.000,RT,Antananarivo,0,Anjozorobe / Betafo,Analamanga / Vakinankaratra
+RPT13,RPT_136_01,Antokofoana: car  RNS_34 ( PK35),Après  Alakamisindrianovona PK18,0,0.000,18.000,18.000,RT,Antananarivo,0,Betafo,Vakinankaratra
+RPT13,RPT_136_02,Après  Alakamisindrianovona PK18,Ambohimasina,0,18.000,24.000,6.000,RT,Antananarivo,0,Betafo,Vakinankaratra
+RPT13,RPT_137_01,Antsoso,Maritampona car RP140,0,0.000,7.000,7.000,RT,Antananarivo,0,Betafo / Tsiroanomandidy,Vakinankaratra / Bongolava
+RPT13,RPT_139_01,Betafo: car RNS34,Antsoso,0,0.000,4.000,4.000,RT,Antananarivo,0,Betafo,Vakinankaratra
+RPT14,RPT_140_01,Car  RNS_34 (Betafo),Farihimena,0,0.000,25.000,25.000,RT,Antananarivo,0,Betafo,Vakinankaratra
+RPT14,RPT_141_01,Près Inanantona: car RP143,Ambohimasina  car RP136T,0,0.000,13.000,13.000,RT,Antananarivo,0,Betafo,Vakinankaratra
+RPT14,RPT_142_01,ALakamisy,Mahaiza,0,0.000,17.000,17.000,RT,Antananarivo,0,Antsirabe II,Vakinankaratra
+RPT14,RPT_143_01,Car  RNS_34 (Ankazomiriotra),Fidirana,0,0.000,27.000,27.000,RT,Antananarivo,0,Mandoto,Vakinankaratra
+RPT14,RPT_144_01,Trivira (_l_  RIP134 _l_ RIP135),Bemaha,0,0.000,45.000,45.000,RT,Antananarivo,0,Betafo,Vakinankaratra
+RPT14,RPT_145_01,Matieloana  :car RNS34,Ambohimanambola,0,0.000,12.000,12.000,RT,Antananarivo,0,Betafo,Vakinankaratra
+RPT14,RPT_146_01,Antsampanimahazo,Car  RNT_43,0,0.000,10.000,10.000,RT,Antananarivo,0,Faratsiho,Vakinankaratra
+RPT14,RPT_146_02,Antsampanimahazo,Ambatofotsy: car RP_75,0,10.000,25.000,15.000,RT,Antananarivo,0,Faratsiho,Vakinankaratra
+RPT14,RPT_147_01,Car:  RNS_43 (près Ankafotra),Bongatsara,0,0.000,7.000,7.000,RT,Antananarivo,0,Faratsiho,Vakinankaratra
+RPT14,RPT_147_02,Bongatsara,Vinaninohy,0,7.000,23.000,16.000,RT,Antananarivo,0,Faratsiho,Vakinankaratra
+RPT14,RPT_148_01,Faratsiho :car RN_S43,Miandrivazo,0,0.000,29.000,29.000,RT,Antananarivo,0,Faratsiho,Vakinankaratra
+RPT14,RPT_149_01,Miandrarivo,Vohibazaha,0,0.000,16.000,16.000,RT,Antananarivo,0,Faratsiho,Vakinankaratra
+RPT15,RPT_15_01,car RNP2,Fieferana,0,0.000,6.000,6.000,RT,Antananarivo,0,Antananarivo Avaradrano,Analamanga
+RPT15,RPT_15_02,Fieferana,Talata/volonondry: car RNS3,0,6.000,19.000,13.000,RT,Antananarivo,0,Antananarivo Avaradrano,Analamanga
+RPT15,RPT_150_01,Car RNS43,Valabetokana,0,0.000,9.000,9.000,RT,Antananarivo,0,Faratsiho,Vakinankaratra
+RPT15,RPT_151_01,Vinaninony: car  RP_127,Ambatondradama: car  RNS_43,0,0.000,14.000,14.000,RT,Antananarivo,0,Antsirabe II,Vakinankaratra
+RPT15,RPT_152_01,Itaosy,Andohafaly,0,0.000,5.000,5.000,RT,Antananarivo,0,Antananarivo Atsimondrano,Analamanga
+RPT15,RPT_154_01,Andoranofotsy,Ambohijanaka,0,0.000,4.000,4.000,RB,Antananarivo,0,Antananarivo Atsimondrano,Analamanga
+RPT15,RPT_157_01,Ambatolampy: car RNP_7,Tsiafajavona (Ankaratra),0,0.000,14.000,14.000,RT,Antananarivo,0,Ambatolampy,Vakinankaratra
+RPT15,RPT_157_02,Tsiafajavona (Ankaratra),Lim Fivondronana,0,14.000,28.000,14.000,RT,Antananarivo,0,Ambatolampy,Vakinankaratra
+RPT15,RPT_157_03,Lim Fivondronana,Manalalondo,0,28.000,50.000,22.000,RT,Antananarivo,0,Arivonimamo,Itasy
+RPT15,RPT_158_01,Ambatolaona: car RNP2,Ampasimpotsy,0,0.000,4.000,4.000,RB,Antananarivo,0,Manjakandriana,Analamanga
+RPT15,RPT_158_02,Ampasimpotsy,Mantasoa,0,0.000,8.000,8.000,RT,Antananarivo,0,Manjakandriana,Analamanga
+RPT16,RPT_16_01,Car RNS3 (PK8),Fieferana car RP_15,0,0.000,15.000,15.000,RT,Antananarivo,0,Antananarivo Avaradrano,Analamanga
+RPT16,RPT_16_02,Fieferana: car RP_15,Viahazo,0,15.000,17.000,2.000,RT,Antananarivo,0,Antananarivo Avaradrano,Analamanga
+RPT17,RPT_17_01,Ambatofotsy: car RNP7,Ankazobe: car RP21 et RP 17,0,0.000,10.000,10.000,RT,Antananarivo,0,Andramasina,Analamanga
+RPT17,RPT_17_02,Ankazobe: car RP21 et RP 17,Mandrosoa,0,10.000,20.000,10.000,RT,Antananarivo,0,Andramasina,Analamanga
+RPT17,RPT_17_03,Mandrosoa,Anosibe Tsimoloharano: car RP60,0,20.000,38.000,18.000,RT,Antananarivo,0,Andramasina,Analamanga
+RPT18,RPT_18_01,Car RNS3 (PK14),Lazaina,0,0.000,2.000,2.000,RB,Antananarivo,0,Antananarivo Avaradrano,Analamanga
+RPT18,RPT_18_02,Lazaina,Merimandroso,0,2.000,7.000,5.000,RB,Antananarivo,0,Ambohidratrimo,Analamanga
+RPT19,RPT_19_01,Talata Volonondry: car RNS3,Sadabe,0,0.000,20.000,20.000,RT,Antananarivo,0,Antananarivo Avaradrano / Manjakandriana,Analamanga
+0,0,0,0,0,0,0,0,0,0,0,,
+'ARM/DG/DT/DEGR,23/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,0,0,,
+0,0,0,0,0,0,0,0,0,0,0,,
+Route,Section,0,Debut,0,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,District,Région
+RPT19,RPT_19_02,Sadabe,0,Analaroa,0,20.000,50.000,30.000,RT,Antananarivo,Manjakandriana / Anjozorobe,Analamanga
+RPT19,RPT_19_03,Analaroa,0,Ambatomanoina,0,50.000,69.000,19.000,RB,Antananarivo,Anjozorobe,Analamanga
+RPT20,RPT_20_01,Pont Ambatofotsy: car RNP7 (PK22),0,Andramasina,0,0.000,18.000,18.000,RT,Antananarivo,Andramasina,Analamanga
+RPT21,RPT_21_01,Ankazobe : car RP17,0,Ankadinandriana: car  RP5,0,0.000,15.000,15.000,RT,Antananarivo,Ankazobe / Antananarivo Avaradrano,Analamanga
+RPT29,RPT_29_01,Ambodihady: car RNS58a,0,Ambohitrimanjaka,0,0.000,8.000,8.000,RB,Antananarivo,Ambohidratrimo,Analamanga
+RPT3,RPT_3_01,Car RNP2 (PK16),0,Ambohimalaza,0,0.000,2.000,2.000,RB,Antananarivo,Manjakandriana,Analamanga
+RPT3,RPT_3_02,Ambohimalaza,0,Anjeva,0,2.000,9.000,7.000,RT,Antananarivo,Manjakandriana,Analamanga
+RPT3,RPT_3_03,Anjeva,0,Ambatomanga,0,9.000,21.000,12.000,RT,Antananarivo,Manjakandriana,Analamanga
+RPT3,RPT_3_04,Ambatomanga,0,Analamalemy,0,21.000,29.000,8.000,RT,Antananarivo,Manjakandriana,Analamanga
+RPT3,RPT_3_05,Analamalemy,0,Mantasoa,0,29.000,34.000,5.000,RT,Antananarivo,Manjakandriana,Analamanga
+RPT31,RPT_31_01,Mahitsikely car RNP4,0,Iarinarivo,0,0.000,9.000,9.000,RT,Antananarivo,Ambohidratrimo,Analamanga
+RPT31,RPT_31_02,Iarinarivo,0,Mahitsy,0,9.000,23.000,14.000,RT,Antananarivo,Ambohidratrimo,Analamanga
+RPT32,RPT_32_01,Ambohidratrimo,0,Car RP31,0,0.000,6.000,6.000,RT,Antananarivo,Ambohidratrimo,Analamanga
+RPT33,RPT_33_01,Ambohidratrimo: car RNP4,0,Bretelle sur Ivato,0,0.000,4.000,4.000,RT,Antananarivo,Ambohidratrimo,Analamanga
+RPT33,RPT_33_02,Bretelle sur Ivato,0,Car RP6  Anjomakely -> Alatsinainy,0,4.000,12.000,8.000,RB,Antananarivo,Ambohidratrimo,Analamanga
+RPT33,RPT_33_03,Car RP6  Anjomakely -> Alatsinainy,0,Ambato,0,12.000,33.000,21.000,RT,Antananarivo,Ambohidratrimo,Analamanga
+RPT34,RPT_34_01,Ivato: car  RNT_52,0,Car  RP_33 (Bout de piste),0,0.000,2.000,2.000,RT,Antananarivo,Ambohidratrimo,Analamanga
+RPT35,RPT_35_01,Ambohibao: car RNS4,0,Piscine provinciale,0,0.000,1.000,1.000,RB,Antananarivo,Ambohidratrimo,Analamanga
+RPT37,RPT_37_01,Andakana car RNP4,0,Car RP31,0,0.000,5.000,5.000,RT,Antananarivo,Ambohidratrimo,Analamanga
+RPT38,RPT_38_01,Ankazobe: car RNP4,0,Talata Angavo,0,0.000,17.000,17.000,RT,Antananarivo,Ankazobe,Analamanga
+RPT38,RPT_38_02,Talata Angavo,0,Kiangara,0,17.000,54.000,37.000,RT,Antananarivo,Ankazobe,Analamanga
+RPT38,RPT_38_03,Kiangara,0,Ankarabe: car RNP4,0,54.000,71.000,17.000,RT,Antananarivo,Ankazobe,Analamanga
+RPT39,RPT_39_01,Talata Angavo: car RP38,0,Bac  PK23,0,0.000,23.000,23.000,RT,Antananarivo,Ankazobe,Analamanga
+RPT39,RPT_39_02,Bac  PK23,0,Fiadanana,0,23.000,37.000,14.000,RT,Antananarivo,Ankazobe,Analamanga
+RPT4,RPT_4_01,Anjeva :car RP3,0,Antelomita,0,0.000,10.000,10.000,RT,Antananarivo,Manjakandriana,Analamanga
+RPT40,RPT_40_01,Car  RNP4 (PK 109),0,Maharidaza,0,0.000,22.000,22.000,RT,Antananarivo,Ankazobe,Analamanga
+RPT41,RPT_41_01,Car RNP4,0,Tsaramasoandro,0,0.000,11.000,11.000,RT,Antananarivo,Ankazobe,Analamanga
+RPT42,RPT_42_01,Car RNP4,0,Mahavelona,0,0.000,9.000,9.000,RT,Antananarivo,Ankazobe,Analamanga
+RPT42,RPT_42_02,Mahavelona,0,Ambohitromby,0,9.000,16.000,7.000,RT,Antananarivo,Ankazobe,Analamanga
+RPT42,RPT_42_03,Ambohitromby,0,Car RNP4,0,16.000,26.000,10.000,RT,Antananarivo,Ankazobe,Analamanga
+RPT43,RPT_43_01,Car RNP4,0,Fihaonana,0,0.000,5.000,5.000,RT,Antananarivo,Ankazobe,Analamanga
+RPT43,RPT_43_02,Fihaonana,0,Antambolo,0,5.000,20.000,15.000,RT,Antananarivo,Ankazobe / Arivonimamo,Analamanga / Itasy
+RPT44,RPT_44_01,Car RNP4,0,Fihaonana,0,0.000,10.000,10.000,RT,Antananarivo,Ankazobe,Analamanga
+RPT44,RPT_44_02,Fihaonana,0,Car RNP4,0,9.000,15.000,6.000,RT,Antananarivo,Ankazobe,Analamanga
+RPT45,RPT_45_01,Ambohitriniandriana car RNT46,0,Ranomafana,0,0.000,22.000,22.000,RT,Antananarivo,Ambohidratrimo,Analamanga
+RPT46,RPT_46_01,Miadana : car RNP4,0,Antotohazo,0,0.000,17.000,17.000,RT,Antananarivo,Ankazobe,Analamanga
+RPT46,RPT_46_02,Antotohazo,0,Ranomafana,0,17.000,41.000,24.000,RT,Antananarivo,Ankazobe,Analamanga
+RPT49,RPT_49_01,Fiadanana,0,Fiadanana,0,0.000,23.000,23.000,RT,Antananarivo,Ambohidratrimo,Analamanga
+RPT5,RPT_5_01,Ambohimangakely: car RNP2,0,Ambohimanambola: car RNS58b,0,0.000,9.000,9.000,RT,Antananarivo,Antananarivo Avaradrano,Analamanga
+RPT5,RPT_5_02,Ambohimanambola : car RN58b,0,Masindray,0,9.000,15.000,6.000,RT,Antananarivo,Antananarivo Avaradrano,Analamanga
+RPT5,RPT_5_03,Masindray,0,Androrohoro -> Ankadinandriana,0,15.000,31.000,16.000,RT,Antananarivo,Antananarivo Avaradrano,Analamanga
+RPT50,RPT_50_01,Anjozorobe,0,Andreba,0,0.000,13.000,13.000,RT,Antananarivo,Anjozorobe,Analamanga
+RPT50,RPT_50_02,Andreba,0,Betatao,0,13.000,26.000,13.000,RT,Antananarivo,Anjozorobe,Analamanga
+RPT51,RPT_51_01,Andreba,0,Amboasary N,0,0.000,31.000,31.000,RT,Antananarivo,Anjozorobe,Analamanga
+RPT52,RPT_52_01,Ambohibary,0,Tanambao,0,0.000,10.000,10.000,RT,Antananarivo,Manjakandriana,Analamanga
+0,0,0,0,0,0,0,0,0,0,0,,
+'ARM/DG/DT/DEGR,24/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,0,0,,
+0,0,0,0,0,0,0,0,0,0,0,,
+Route,Section,0,Debut,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,0,District,Région
+RPT53,RPT_53_01,Ambatomanoina : car RP19,0,Andakana,0.000,12.000,12.000,RT,Antananarivo,0,Anjozorobe,Analamanga
+RPT53,RPT_53_02,Andakana,0,Ambohibary,12.000,18.000,6.000,RT,Antananarivo,0,Anjozorobe / Manjakandriana,Analamanga
+RPT55,RPT_55_01,Mangamila:car RNS3,0,Andranomadio,0.000,14.000,14.000,RT,Antananarivo,0,Anjozorobe,Analamanga
+RPT55,RPT_55_02,Andranomadio,0,Antranomay,14.000,21.000,7.000,RT,Antananarivo,0,Anjozorobe,Analamanga
+RPT56,RPT_56_01,Anjozorobe,0,Amboasary Est,0.000,13.000,13.000,RT,Antananarivo,0,Anjozorobe,Analamanga
+RPT57,RPT_57_01,Anjozorobe: car RNS3,0,Analaroa: car RP19,0.000,27.000,27.000,RT,Antananarivo,0,Anjozorobe,Analamanga
+RPT58,RPT_58_01,Mangamila: car RNS3,0,Soavinarivo,0.000,16.000,16.000,RT,Antananarivo,0,Anjozorobe,Analamanga
+RPT59,RPT_59_01,Ambatomanoina,0,Antanetibe,0.000,14.000,14.000,RT,Antananarivo,0,Anjozorobe,Analamanga
+RPT6,RPT_6_01,Ambohimanga,0,Merimandroso,0.000,10.000,10.000,RT,Antananarivo,0,Ambohidratrimo,Analamanga
+RPT6,RPT_6_02,Merimandroso : car RP_18,0,Car RP_33,10.000,19.000,9.000,RT,Antananarivo,0,Ambohidratrimo,Analamanga
+RPT6,RPT_6_03,Car RP_33,0,Ambohijanaka,19.000,23.000,4.000,RT,Antananarivo,0,Ambohidratrimo / Antananarivo Atsimondrano,Analamanga
+RPT6,RPT_6_04,Ambohimanjaka,0,Mahitsy: car RNP4,23.000,34.000,11.000,RT,Antananarivo,0,Ambohidratrimo,Analamanga
+RPT60,RPT_60_01,Andriambazaha,0,Mantasoa,0.000,6.000,6.000,RB,Antananarivo,0,Manjakandriana,Analamanga
+RPT60,RPT_60_02,Mantasoa,0,Merimanjaka,6.000,23.000,17.000,RT,Antananarivo,0,Manjakandriana,Analamanga
+RPT61,RPT_61_01,Manjakandriana: car RNP2,0,Andriambazaha,0.000,6.000,6.000,RT,Antananarivo,0,Manjakandriana,Analamanga
+RPT61,RPT_61_02,Andriambazaha,0,Ambohitrandriamanitra,6.000,21.000,15.000,RT,Antananarivo,0,Manjakandriana,Analamanga
+RPT62,RPT_62_01,Ambatolaona,0,Mantasoa,0.000,10.000,10.000,RT,Antananarivo,0,Manjakandriana,Analamanga
+RPT63,RPT_63_01,Ambohimahandry : car RNP2,0,Ranovao Ambohitseheno ->Ambatomena: car RP64,0.000,32.000,32.000,RT,Antananarivo,0,Manjakandriana,Analamanga
+RPT64,RPT_64_01,Maharidaza: car RNP2,0,Anjepy  ->  Andriampamaky,0.000,22.000,22.000,RT,Antananarivo,0,Manjakandriana,Analamanga
+RPT65,RPT_65_01,Car RNP2 (PK23),0,Manakavaly,0.000,5.000,5.000,RT,Antananarivo,0,Manjakandriana,Analamanga
+RPT66,RPT_66_01,Ankazondandy: car RNS3,0,Sadabe car RP_19,0.000,16.000,16.000,RT,Antananarivo,0,Manjakandriana,Analamanga
+RPT67,RPT_67_01,Ambatomanga,0,Miadanandriana,0.000,11.000,11.000,RT,Antananarivo,0,Manjakandriana,Analamanga
+RPT69,RPT_69_01,Car RNS3/ RP19,0,Ambohitrolomahitsy,0.000,3.000,3.000,RT,Antananarivo,0,Manjakandriana,Analamanga
+RPT7,RPT_7_01,Fenoarivo: car RNS1,0,Ambohijafy(-> Fiadanana),0.000,3.000,3.000,RT,Antananarivo,0,Antananarivo Atsimondrano,Analamanga
+RPT7,RPT_7_02,Ambohijafy(-> Fiadanana),0,Limite subdi 02/01,3.000,8.000,5.000,RT,Antananarivo,0,Antananarivo Atsimondrano / Ambohidratrimo,Analamanga
+RPT7,RPT_7_03,Limite subdi 02/01,0,Ampangabe,8.000,20.000,12.000,RT,Antananarivo,0,Ambohidratrimo,Analamanga
+RPT70,RPT_70_01,Manjakandriana: car RNP2,0,Ambatomanga,0.000,12.000,12.000,RT,Antananarivo,0,Manjakandriana,Analamanga
+RPT71,RPT_71_01,Behejy: car RNP7,0,Ankady,0.000,9.000,9.000,RT,Antananarivo,0,Ambatolampy / Arivonimamo,Vakinankaratra / Itasy
+RPT71,RPT_71_02,Ankady,0,Sabotsy,9.000,30.000,21.000,RT,Antananarivo,0,Arivonimamo,Itasy
+RPT71,RPT_71_03,Sabotsy,0,Imerintsiatosika :car RNS1,30.000,50.000,20.000,RT,Antananarivo,0,Arivonimamo,Itasy
+RPT72,RPT_72_01,Ambatolampy: car RNP7,0,Ambatondrakalavao,0.000,11.000,11.000,RT,Antananarivo,0,Ambatolampy,Vakinankaratra
+RPT72,RPT_72_02,Ambatondrakalavao,0,Tsinjoarivo,11.000,46.000,35.000,RT,Antananarivo,0,Ambatolampy,Vakinankaratra
+RPT74,RPT_74_01,Andramasina,0,lim fivondronana,0.000,10.000,10.000,RT,Antananarivo,0,Andramasina,Analamanga
+RPT74,RPT_74_02,lim fivondronana,0,Behenjy car RNP7,10.000,17.000,7.000,RT,Antananarivo,0,Andramasina / Ambatolampy,Analamanga / Vakinankaratra
+RPT75,RPT_75_01,Tsiafajavona,0,lim fivondronana,0.000,17.000,17.000,RT,Antananarivo,0,Ambatolampy,Vakinankaratra
+RPT75,RPT_75_02,lim fivondronana,0,Ambatofotsy,17.000,34.000,17.000,RT,Antananarivo,0,Ambatolampy,Vakinankaratra
+RPT76,RPT_76_01,Ambatolampy: car RNP7,0,Manjakatompo,0.000,13.000,13.000,RT,Antananarivo,0,Ambatolampy,Vakinankaratra
+RPT77,RPT_77_01,Andriambilany car RNP7,0,Manjakatompo,0.000,5.000,5.000,RT,Antananarivo,0,Ambatolampy,Vakinankaratra
+RPT78,RPT_78_01,Ambatondrakalavao: car RP72,0,Alarobia Antanamalaza,0.000,17.000,17.000,RT,Antananarivo,0,Ambatolampy,Vakinankaratra
+RPT79,RPT_79_01,Manjakatompo,0,Sabotsy Namotoana,0.000,7.000,7.000,RT,Antananarivo,0,Ambatolampy,Vakinankaratra
+RPT8,RPT_8_01,Car RNP7 (PK22),0,Ambohijoky,0.000,9.000,9.000,RT,Antananarivo,0,Antananarivo Atsimondrano,Analamanga
+RPT8,RPT_8_02,Ambohijoky,0,Car vers Ankadivoribe,9.000,22.000,13.000,RT,Antananarivo,0,Antananarivo Atsimondrano,Analamanga
+RPT8,RPT_8_03,Car vers Ankadivoribe,0,Anosizato: car RNS1,22.000,27.000,5.000,RT,Antananarivo,0,Antananarivo Atsimondrano,Analamanga
+RPT80,RPT_80_01,Andramasina: car RP20,0,Ambohimiadana,0.000,26.000,26.000,RT,Antananarivo,0,Andramasina,Analamanga
+RPT81,RPT_81_01,Andramasina,0,Alatsinnainy Barako,0.000,17.000,17.000,RT,Antananarivo,0,Andramasina,Analamanga
+0,0,0,0,0,0,0,0,0,0,0,,
+'ARM/DG/DT/DEGR,25/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,0,0,,
+0,0,0,0,0,0,0,0,0,0,0,,
+Route,Section,0,Debut,0,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,District,Région
+RPT82,RPT_82_01,Alatsinainy Bakaro,0,Ambohimiadina,0,0.000,16.000,16.000,RT,Antananarivo,Andramasina,Analamanga
+RPT83,RPT_83a_01,Ambatofolaka: car  RNS_1,0,Mandiavato,0,0.000,18.000,18.000,RT,Antananarivo,Miarinarivo,Itasy
+RPT84,RPT_84_01,Faratsiho: car RNS43,0,Limite subdi 05/02,0,0.000,48.000,48.000,RT,Antananarivo,Faratsiho / Arivonimamo,Vakinankaratra / Itasy
+RPT84,RPT_84_02,Limite subdi 05/02,0,Manalalondo -> Arivonimamo: car RNS1,0,48.000,92.000,44.000,RT,Antananarivo,Arivonimamo,Itasy
+RPT85,RPT_85_01,Imeritsiatosika: car RNS1,0,Antanifasika,0,0.000,15.000,15.000,RT,Antananarivo,Arivonimamo,Itasy
+RPT85,RPT_85_02,Antanifasika,0,Ambohijanamasoandro,0,15.000,44.000,29.000,RT,Antananarivo,Arivonimamo,Itasy
+RPT85,RPT_85_03,Ambohijanamasoandro,0,Ambohitrambo,0,44.000,53.000,9.000,RT,Antananarivo,Arivonimamo,Itasy
+RPT85,RPT_85_04,Ambohitrambo,0,Arivonimamo,0,53.000,65.000,12.000,RT,Antananarivo,Arivonimamo,Itasy
+RPT86,RPT_86_01,Manalalondo,0,Ambatofotsy,0,0.000,23.000,23.000,RT,Antananarivo,Arivonimamo,Itasy
+RPT88,RPT_88_01,Car RNS1,0,Fenomanana,0,0.000,10.000,10.000,RT,Antananarivo,Arivonimamo,Itasy
+RPT89,RPT_89_01,Car RNS1bis,0,Kiranomena,0,10.000,44.000,34.000,RT,Antananarivo,Fenoarivobe,Bongolava
+RPT9,RPT_9_01,Alatsinainy Ambazaha,0,Ampitatafika: car RNS1,0,0.000,4.000,4.000,RB,Antananarivo,Antananarivo Atsimondrano,Analamanga
+RPT90,RPT_90_01,Manakambahiny: car RNS1,0,Bevato,0,0.000,6.000,6.000,RT,Antananarivo,Tsiroanomandidy,Bongolava
+RPT90,RPT_90_02,Bevato,0,Lim Fivondronana,0,6.000,42.000,36.000,RT,Antananarivo,Tsiroanomandidy,Bongolava
+RPT90,RPT_90_03,Lim Fivondronana,0,Car RP90,0,42.000,47.000,5.000,RT,Antananarivo,Tsiroanomandidy,Bongolava
+RPT91,RPT_91_01,Fenoarivo Be,0,Manamido,0,0.000,71.000,71.000,RT,Antananarivo,Fenoarivobe,Bongolava
+RPT91,RPT_91_02,Manamido,0,Kiranomena,0,71.000,96.000,25.000,RT,Antananarivo,Fenoarivobe,Bongolava
+RPT92,RPT_92_01,Miarinarivo: car RNS1,0,Manazary,0,0.000,16.000,16.000,RT,Antananarivo,Miarinarivo,Itasy
+RPT93,RPT_93_01,Analavory: car RNS1,0,Anosibe Ifanja,0,0.000,15.000,15.000,RT,Antananarivo,Miarinarivo,Itasy
+RPT94,RPT_94_01,Miarinarivo: car  RNS_1,0,Ambatomanjaka,0,0.000,13.000,13.000,RT,Antananarivo,Miarinarivo,Itasy
+RPT94,RPT_94_02,Ambatomanjaka,0,Firavahana : car RNT_36),0,13.000,55.000,42.000,RT,Antananarivo,Miarinarivo / Fenoarivobe,Itasy / Bongolava
+RPT95,RPT_95_01,Car RNS1 (PK60),0,Zoma Bealoka -> Soavimbazaha,0,0.000,31.000,31.000,RT,Antananarivo,Miarinarivo,Itasy
+RPT95,RPT_95_02,Zoma Bealoka -> Soavimbazaha,0,Morarano: car RNT36,0,31.000,49.000,18.000,RT,Antananarivo,Miarinarivo,Itasy
+RPT96,RPT_96_01,Alakamisy: car RNS1,0,Andolofotsy,0,0.000,18.000,18.000,RT,Antananarivo,Miarinarivo,Itasy
+RPT97,RPT_97_01,Car RP94 (  PK19),0,Fialofa -> Ifanja,0,0.000,15.000,15.000,RT,Antananarivo,Miarinarivo,Itasy
+RPT98,RPT_98_01,Manazary: car  RP99 -RP92,0,Ankorondrano: car RNS43,0,0.000,26.000,26.000,RT,Antananarivo,Miarinarivo,Itasy
+RPT99,RPT_99_01,Manazary,0,Amboniazy -> Ilot sacré,0,0.000,14.000,14.000,RT,Antananarivo,Miarinarivo,Itasy
+RPTXX,RPT_XXX_01,Alatsinainy,0,Manjakavaradrano,0,0.000,5.000,5.000,RT,Antananarivo,Ambohidratrimo,Analamanga
+RPU10,RPU_101_01,Belo / Tsiribihina,0,Masoarivo,0,0.000,31.000,31.000,RT,Toliara,Belo sur Tsiribihina,Menabe
+RPU10,RPU_101_02,Masoarivo,0,Betombo,0,31.000,64.000,33.000,RT,Toliara,Belo sur Tsiribihina,Menabe
+RPU10,RPU_101_03,Betombo,0,Antsianihy,0,64.000,109.000,45.000,RT,Toliara,Belo sur Tsiribihina,Menabe
+RPU10,RPU_101_04,Antsianihy,0,Bemahatazana,0,109.000,131.000,22.000,RT,Toliara,Miandrivazo,Menabe
+RPU10,RPU_101_05,Bemahatazana,0,Car : RP_201U,0,131.000,138.000,7.000,RT,Toliara,Miandrivazo,Menabe
+RPU10,RPU_106_01,Ambatry: car RNS_10,0,Soamanonga ( -> Fotadrevo),0,0.000,88.000,88.000,RT,Toliara,Betioky Sud,Atsimo-Andrefana
+RPU10,RPU_106_02,Soamanonga ( -> Fotadrevo),0,Limite 44/43,0,88.000,128.000,40.000,RT,Toliara,Ampanihy Ouest,Atsimo-Andrefana
+RPU10,RPU_106_03,Limite 44/43,0,Bekily,0,128.000,152.000,24.000,RT,Toliara,Bekily,Androy
+RPU10,RPU_107_01,(Amboasary S: car RNS_13,0,Behara  (-> Tranomaro),0,0.000,53.000,53.000,RT,Toliara,Amboasary Sud,Anosy
+RPU10,RPU_107_02,Behara  (-> Tranomaro),0,Car : RP_258U  (> Esira),0,53.000,64.000,11.000,RT,Toliara,Amboasary Sud,Anosy
+RPU10,RPU_107_03,Car : RP_258U  (> Esira),0,Tsivory,0,64.000,149.000,85.000,RT,Toliara,Amboasary Sud,Anosy
+RPU11,RPU_110_01,Inanavy car RNS_10,0,Bezaha,0,0.000,17.000,17.000,RT,Toliara,Betioky Sud,Atsimo-Andrefana
+RPU11,RPU_111_01,Morondava: car RNS_35,0,Bekoaka,0,0.000,5.000,5.000,RT,Toliara,Morondava,Menabe
+RPU11,RPU_111_02_a,Bekoaka,0,Belo sur mer,0,5.000,79.000,74.000,RT,Toliara,Morondava,Menabe
+RPU11,RPU_111_02_b,Belo sur mer,0,Antevamena,0,79.000,105.000,26.000,RT,Toliara,Morondava / Manja,Menabe
+RPU11,RPU_111_03,Antevamena,0,Soaserana,0,105.000,109.000,4.000,RT,Toliara,Manja,Menabe
+RPU11,RPU_111_04,Soaserana,0,Manja: car RNT_9,0,109.000,155.000,46.000,RT,Toliara,Manja,Menabe
+0,0,0,0,0,0,0,0,0,0,0,,
+'ARM/DG/DT/DEGR,26/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,0,0,,
+0,0,0,0,0,0,0,0,0,0,0,,
+Route,Section,0,Debut,0,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,District,Région
+RPU11,RPU_112_01,Manometimay car RP111,0,Befasy,0,0.000,27.000,27.000,RT,Toliara,Morondava,Menabe
+RPU11,RPU_113_01,Manja car RNT_9,0,Andranopasy,0,0.000,78.000,78.000,RT,Toliara,Manja,Menabe
+RPU11,RPU_114_01,Namatoa,0,Ankilifolo,0,0.000,18.000,18.000,RT,Toliara,Morombe,Atsimo-Andrefana
+RPU11,RPU_114_02,Ankilifolo,0,Antongo,0,18.000,44.000,26.000,RT,Toliara,Morombe,Atsimo-Andrefana
+RPU11,RPU_115_01,Tsihombe: car RNS_10,0,Faux Cap (Betnty),0,0.000,30.000,30.000,RT,Toliara,Tsihombe,Androy
+RPU11,RPU_117_01,Ampata: car RNS_13,0,Imanombo,0,0.000,22.000,22.000,RT,Toliara,Ambovombe Androy,Androy
+RPU11,RPU_117_02,Imanombo,0,Amboasarikely  (  Ebelo),0,22.000,49.000,27.000,RT,Toliara,Ambovombe Androy / Amboasary Sud,Androy / Anosy
+RPU11,RPU_117_03,Amboasarikely  (  Ebelo),0,Tsivory,0,49.000,87.000,38.000,RT,Toliara,Amboasary Sud,Anosy
+RPU11,RPU_118_01,Soanierana: car RNS_13,0,Ifarantsa,0,0.000,11.000,11.000,RT,Toliara,Tôlanaro,Anosy
+RPU11,RPU_118_02,Ifarantsa,0,Isaka Ivondro,0,11.000,29.000,18.000,RT,Toliara,Tôlanaro,Anosy
+RPU11,RPU_118_03,Isaka Ivondro,0,Ranomafana,0,29.000,68.000,39.000,RT,Toliara,Tôlanaro,Anosy
+RPU11,RPU_119_01,Beroroha,0,Antanamary,0,0.000,72.000,72.000,RT,Toliara,Beroroha,Atsimo-Andrefana
+RPU11,RPU_119_02,Antanamary,0,Mandronarivo,0,72.000,99.000,27.000,RT,Toliara,Beroroha,Atsimo-Andrefana
+RPU11,RPU_119x_01,Beroroha,0,Marerano,0,0.000,54.000,54.000,RT,Toliara,Beroroha,Atsimo-Andrefana
+RPU20,RPU_201_01,Miandrivazo: car RNS34,0,Manandaza,0,0.000,45.000,45.000,RT,Toliara,Miandrivazo,Menabe
+RPU20,RPU_201_02,Manandaza,0,Ankavandra,0,45.000,135.000,90.000,RT,Toliara,Miandrivazo,Menabe
+RPU20,RPU_205_01,Tsimafana: car RNT8,0,Antsetaka -> Antsoha,0,0.000,42.000,42.000,RT,Toliara,Belo sur Tsiribihina,Menabe
+RPU20,RPU_205_02,Antsetaka -> Antsoha,0,Berevo,0,42.000,72.000,30.000,RT,Toliara,Belo sur Tsiribihina,Menabe
+RPU20,RPU_206_01,car N35,0,Bevoay,0,0.000,17.000,17.000,RT,Toliara,Mahabo,Menabe
+RPU20,RPU_206_02,Bevoay,0,Marofandilia,0,17.000,35.000,18.000,RT,Toliara,Mahabo / Morondava,Menabe
+RPU20,RPU_207_01,Bevoay,0,Andranomena,0,0.000,20.000,20.000,RT,Toliara,Mahabo / Belo sur Tsiribihina,Menabe
+RPU20,RPU_207_02,Andranomena,0,Antsoha,0,20.000,58.000,38.000,RT,Toliara,Belo sur Tsiribihina,Menabe
+RPU20,RPU_208_01,Anjatelo: car RNS35,0,Befotaka,0,0.000,13.000,13.000,RT,Toliara,Mahabo,Menabe
+RPU21,RPU_210_01,Manja: car RNT9,0,Malandira,0,0.000,25.000,25.000,RT,Toliara,Manja,Menabe
+RPU21,RPU_210_02,Malandira,0,Vondrove,0,25.000,53.000,28.000,RT,Toliara,Manja,Menabe
+RPU21,RPU_214_01,Car  RNT_9,0,Nosy Ambositra,0,0.000,12.000,12.000,RT,Toliara,Morombe,Atsimo-Andrefana
+RPU21,RPU_214_02,Nosy Ambositra,0,Andranomafana,0,12.000,67.000,55.000,RT,Toliara,Morombe / Ankazoabo Sud,Atsimo-Andrefana
+RPU21,RPU_214_03,Andranomafana,0,Ankazoabo,0,67.000,406.000,339.000,RT,Toliara,Ankazoabo Sud,Atsimo-Andrefana
+RPU21,RPU_217_01,Beroroha car RNT_15,0,Menamaty Iloto car RP_305,0,0.000,29.000,29.000,RT,Toliara,Beroroha,Atsimo-Andrefana
+RPU21,RPU_218_01,Ankazoabo,0,Tandrano,0,0.000,50.000,50.000,RT,Toliara,Ankazoabo Sud,Atsimo-Andrefana
+RPU21,RPU_219_01,car RNT15,0,Andranomanitsy,0,0.000,10.000,10.000,RT,Toliara,Ankazoabo Sud,Atsimo-Andrefana
+RPU21,RPU_219_02,Andranomanitsy,0,Betaratsy,0,10.000,55.000,45.000,RT,Toliara,Ankazoabo Sud,Atsimo-Andrefana
+RPU22,RPU_220_01,car RNT15,0,Berenty (Bara et Betsileo),0,0.000,50.000,50.000,RT,Toliara,Ankazoabo Sud,Atsimo-Andrefana
+RPU22,RPU_221_01,Morombe: car RNT55,0,Andavadoaka,0,0.000,47.000,47.000,RT,Toliara,Morombe,Atsimo-Andrefana
+RPU22,RPU_222_01,Car RNT9,0,Basibasy,0,0.000,22.000,22.000,RT,Toliara,Morombe,Atsimo-Andrefana
+RPU22,RPU_223_01,Car RNT9,0,Andoharano,0,0.000,13.000,13.000,RT,Toliara,Toliara II,Atsimo-Andrefana
+RPU22,RPU_224_01,Toliara,0,Miara,0,0.000,12.000,12.000,RT,Toliara,Toliara I / Toliara II,Atsimo-Andrefana
+RPU22,RPU_224_02,Miara,0,Behompy,0,12.000,32.000,20.000,RT,Toliara,Toliara II,Atsimo-Andrefana
+RPU22,RPU_224_03,Behompy,0,Anjamala,0,32.000,47.000,15.000,RT,Toliara,Toliara II,Atsimo-Andrefana
+RPU22,RPU_225_01,Vatolatsaka: car RNs10,0,Bereketa,0,0.000,35.000,35.000,RT,Toliara,Betioky Sud,Atsimo-Andrefana
+RPU22,RPU_226_01,car RNP7,0,Mihaiky,0,0.000,23.000,23.000,RT,Toliara,Sakaraha,Atsimo-Andrefana
+RPU22,RPU_226_02,Mihaiky,0,Bereketa,0,23.000,34.000,11.000,RT,Toliara,Sakaraha,Atsimo-Andrefana
+RPU22,RPU_227_01,car RP230,0,Bereketa,0,0.000,14.000,14.000,RT,Toliara,Sakaraha,Atsimo-Andrefana
+RPU22,RPU_228_01,Car RNP7,0,Ambohimahavelona,0,0.000,13.000,13.000,RT,Toliara,Toliara II,Atsimo-Andrefana
+RPU22,RPU_229_01,ankoronga :car RNP7,0,St Augustin,0,0.000,27.000,27.000,RT,Toliara,Toliara II,Atsimo-Andrefana
+0,0,0,0,0,0,0,0,0,0,0,,
+'ARM/DG/DT/DEGR,27/29,Registre des routes nationales et des routes provinciales à Madagascar selon les décrets N°99/776 et N°99/777,0,0,0,0,0,0,0,0,,
+0,0,0,0,0,0,0,0,0,0,0,,
+Route,Section,0,Debut,0,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,District,Région
+RPU23,RPU_230_01,Sakaraha,0,Antanimora,0,0.000,19.000,19.000,RT,Toliara,Sakaraha / Betioky Sud,Atsimo-Andrefana
+RPU23,RPU_230_02,Antanimora,0,Ankilivalo,0,19.000,30.000,11.000,RT,Toliara,Betioky Sud,Atsimo-Andrefana
+RPU23,RPU_230_03,Ankilivalo,0,Bezaha car RNT17a,0,30.000,65.000,35.000,RT,Toliara,Betioky Sud,Atsimo-Andrefana
+RPU23,RPU_231_02,Miary,0,Savazy,0,27.000,81.000,54.000,RT,Toliara,Toliara II,Atsimo-Andrefana
+RPU23,RPU_232_01,Ambatry: car RNS10,0,Beheloka,0,0.000,80.000,80.000,RT,Toliara,Toliara II,Atsimo-Andrefana
+RPU23,RPU_233_01,Bekily,0,Ambahitra,0,0.000,27.000,27.000,RT,Toliara,Bekily,Androy
+RPU23,RPU_233_02,Ambahitra,0,Loilava,0,27.000,57.000,30.000,RT,Toliara,Bekily,Androy
+RPU23,RPU_233_03,Liolava,0,Sakalava Ambony,0,57.000,83.000,26.000,RT,Toliara,Benenitra,Atsimo-Andrefana
+RPU23,RPU_233_04,Sakalava Ambony,0,Benenitra,0,83.000,111.000,28.000,RT,Toliara,Benenitra,Atsimo-Andrefana
+RPU23,RPU_234_01,Ejeda: car RNS10,0,Gogogogo,0,0.000,37.000,37.000,RT,Toliara,Ampanihy Ouest,Atsimo-Andrefana
+RPU23,RPU_234_02,Gogogogo,0,Fotadrevo,0,37.000,91.000,54.000,RT,Toliara,Ampanihy Ouest,Atsimo-Andrefana
+RPU23,RPU_235_01,Ampanihy: car RNS10,0,Etrobeke,0,0.000,27.000,27.000,RT,Toliara,Ampanihy Ouest,Atsimo-Andrefana
+RPU23,RPU_235_02,Etrobeke,0,Androka - Ankiliambany,0,27.000,94.000,67.000,RT,Toliara,Ampanihy Ouest,Atsimo-Andrefana
+RPU23,RPU_235_03,Androka - Ankiliambany,0,Itampolo,0,94.000,141.000,47.000,RT,Toliara,Ampanihy Ouest,Atsimo-Andrefana
+RPU23,RPU_236_01,Ampanihy: car RNS10,0,Besakoa -> Bevoalavo,0,0.000,85.000,85.000,RT,Toliara,Ampanihy Ouest,Atsimo-Andrefana
+RPU23,RPU_236_02,Besakoa -> Bevoalavo,0,Ambaladoda: car RP_235U,0,85.000,134.000,49.000,RT,Toliara,Ampanihy Ouest,Atsimo-Andrefana
+RPU23,RPU_237_01,Beloha car RNS10,0,Sampeza car RP238,0,0.000,46.000,46.000,RT,Toliara,Beloha Androy,Androy
+RPU23,RPU_237_02,Sampeza car RP238,0,Ampotaka Avar,0,46.000,57.000,11.000,RT,Toliara,Beloha Androy,Androy
+RPU23,RPU_237_03,Ampotaka Avar,0,Marolinta,0,57.000,67.000,10.000,RT,Toliara,Beloha Androy,Androy
+RPU23,RPU_237_04,Marolinta,0,Ankaboa,0,67.000,77.000,10.000,RT,Toliara,Beloha Androy,Androy
+RPU23,RPU_238_01,Sampeza: car RP237,0,Tranovato: car RP226,0,0.000,21.000,21.000,RT,Toliara,Beloha Androy / Tsihombe,Androy
+RPU23,RPU_238_02,Tranovato: car RP226,0,Marovato: car RP239,0,21.000,73.000,52.000,RT,Toliara,Tsihombe,Androy
+RPU23,RPU_238_03,Marovato: car RP239,0,Soramena : car RP271,0,73.000,76.000,3.000,RT,Toliara,Tsihombe,Androy
+RPU23,RPU_238_04,Soramena : car RP271,0,Tsihombe: car RNS10,0,76.000,106.000,30.000,RT,Toliara,Tsihombe,Androy
+RPU23,RPU_239_01,Marovato: car RP238,0,Ankaratravitra,0,0.000,8.000,8.000,RT,Toliara,Tsihombe,Androy
+RPU24,RPU_240_01,Car RNS13,0,Fandranarivo,0,0.000,7.000,7.000,RT,Toliara,Betroka,Anosy
+RPU24,RPU_240_02,Fandranarivo,0,Jangany (via Bepeha),0,7.000,81.000,74.000,RT,Toliara,Betroka,Anosy
+RPU24,RPU_240_03,Jangany (via Bepeha),0,Andriandampy,0,81.000,105.000,24.000,RT,Toliara,Betroka,Anosy
+RPU24,RPU_241_01,Marovato: car RNS13,0,Analamary -> Ianakafy,0,0.000,90.000,90.000,RT,Toliara,Betroka,Anosy
+RPU24,RPU_242_01,Betroka: car RNS13,0,Ivahona,0,0.000,25.000,25.000,RT,Toliara,Betroka,Anosy
+RPU24,RPU_243_01,Betroka: car RNS13,0,Mahabo,0,0.000,54.000,54.000,RT,Toliara,Betroka,Anosy
+RPU24,RPU_244_01,Car N13,0,Sakorihy -> Vohitramboa,0,0.000,15.000,15.000,RT,Toliara,Betroka,Anosy
+RPU24,RPU_245_01,Isoanala car RNS13,0,Anivorano,0,0.000,23.000,23.000,RT,Toliara,Betroka,Anosy
+RPU24,RPU_246_01,Bekily car RNT17,0,Besohihy,0,0.000,33.000,33.000,RT,Toliara,Bekily,Androy
+RPU24,RPU_246_02,Besohihy,0,Proche beraketa,0,33.000,49.000,16.000,RT,Toliara,Bekily,Androy
+RPU24,RPU_248_01,Bekitro,0,Manakompy,0,0.000,32.000,32.000,RT,Toliara,Bekily,Androy
+RPU24,RPU_249_01,Andalatanosy: car RNS13,0,Bekitro,0,0.000,40.000,40.000,RT,Toliara,Bekily,Androy
+RPU25,RPU_250_01,Tranoroa: car RNS10,0,Bekitro : car RP248/RP 249,0,0.000,30.000,30.000,RT,Toliara,Beloha Androy / Bekily,Androy
+RPU25,RPU_251_01,Antanimora: car RNS13,0,Anjeba,0,0.000,21.000,21.000,RT,Toliara,Ambovombe Androy / Tsihombe,Androy
+RPU25,RPU_251_01,Anjeba,0,Tsihombe :car  RNS10,0,21.000,62.000,41.000,RT,Toliara,Tsihombe,Androy
+RPU25,RPU_253_01,Antanimora: car RNS13,0,Ambia - >Imanombo: car RP117,0,0.000,42.000,42.000,RT,Toliara,Ambovombe Androy / Amboasary Sud,Androy / Anosy
+RPU25,RPU_254_01,Amboasary: car  RNS_13,0,Berenty,0,0.000,9.000,9.000,RT,Toliara,Amboasary Sud,Anosy
+RPU25,RPU_254_02,Berenty,0,Ifotaka :car RP255,0,9.000,34.000,25.000,RT,Toliara,Amboasary Sud,Anosy
+RPU25,RPU_254_03,Ifotaka :car RP255,0,Fenoarivo,0,34.000,45.000,11.000,RT,Toliara,Amboasary Sud,Anosy
+RPU25,RPU_254_04,Fenoarivo,0,Ambia car RP253,0,45.000,92.000,47.000,RT,Toliara,Amboasary Sud,Anosy
+0,0,0,0,0,0,0,0,0,0,0,,
+0,0,0,0,0,0,0,0,0,0,0,,
+Route,Section,0,Debut,0,Fin,PK Debut,PK Fin,Longueur (km),Surface,Province,District,Région
+RPU25,RPU_255_01,Ambovombe: car RNS13,0,Ifotaka,0,0.000,55.000,55.000,RT,Toliara,Ambovombe Androy / Amboasary Sud,Androy / Anosy
+RPU25,RPU_256_01,Behara car 107,0,Befaitsy,0,0.000,26.000,26.000,RT,Toliara,Amboasary Sud,Anosy
+RPU25,RPU_257_01,car RP107,0,Bezaha,0,0.000,45.000,45.000,RT,Toliara,Amboasary Sud,Anosy
+RPU25,RPU_258_01,Car RP107 (PK63),0,Esira,0,0.000,45.000,45.000,RT,Toliara,Amboasary Sud,Anosy
+RPU25,RPU_259_01,Amboasary S,0,Lac Anony,0,0.000,12.000,12.000,RT,Toliara,Amboasary Sud,Anosy
+RPU26,RPU_261_01,Manambaro: car RNS13,0,Analapatsa I,0,0.000,17.000,17.000,RT,Toliara,Tôlanaro,Anosy
+RPU26,RPU_265_01,Beloha  car RNS10,0,Anena,0,0.000,21.000,21.000,RT,Toliara,Beloha Androy,Androy
+RPU26,RPU_266_01,Tranovaho: car RP238,0,Lavanono,0,0.000,18.000,18.000,RT,Toliara,Beloha Androy,Androy
+RPU26,RPU_267_01,Car RNS10 (PK381),0,Antaritarika,0,0.000,22.000,22.000,RT,Toliara,Tsihombe,Androy
+RPU27,RPU_271_01,Faux Cap : car RP115,0,Soramena,0,0.000,25.000,25.000,RT,Toliara,Tsihombe,Androy
+RPU27,RPU_272_01,Ambovombe,0,Belaza -> Antaritarika,0,0.000,43.000,43.000,RT,Toliara,Ambovombe Androy,Androy
+RPU27,RPU_273_01,Ambondro: car RNS10,0,Antanimihery,0,0.000,20.000,20.000,RT,Toliara,Ambovombe Androy,Androy
+RPU27,RPU_274_01,Car RP251,0,Jafaro,0,0.000,17.000,17.000,RT,Toliara,Ambovombe Androy,Androy
+RPU27,RPU_275_01,Ambondro: car RNS10,0,Laparoy,0,0.000,22.000,22.000,RT,Toliara,Ambovombe Androy,Androy
+RPU27,RPU_275_02,Laparoy,0,Antanimora car RNS13,0,22.000,50.000,28.000,RT,Toliara,Ambovombe Androy,Androy
+RPU27,RPU_276_01,Ambovombe: car RNS13,0,Sampona -> car RNS13,0,0.000,35.000,35.000,RT,Toliara,Ambovombe Androy,Androy
+RPU27,RPU_277_01,Car RNS13,0,Antanifotsy,0,0.000,3.000,3.000,RT,Toliara,Ambovombe Androy,Androy
+0,0,0,0,0,0,0,0,0,0,0,,

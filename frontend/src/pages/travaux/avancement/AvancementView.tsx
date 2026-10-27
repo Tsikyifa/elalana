@@ -28,6 +28,7 @@ import {
   fetchMarches,
   fetchAxes,
   updateAvancement,
+  importRoutes,
 } from '../../../api/travaux.api'
 import type { DashboardStatsResponse, MarcheItem } from '../../../types/travaux'
 import type { PpmRow } from '../ppm/types'
@@ -78,8 +79,10 @@ type AvancementViewProps = {
   onNewMarche?: () => void
   canCreateMarche?: boolean
   canManageProgress?: boolean
+  isAdmin?: boolean
+  isSuperuser?: boolean
 }
-export default function AvancementView({ onNewMarche, canCreateMarche = true, canManageProgress = true }: AvancementViewProps) {
+export default function AvancementView({ onNewMarche, canCreateMarche = true, canManageProgress = true, isAdmin = false, isSuperuser = false }: AvancementViewProps) {
   const [stats, setStats] = useState<DashboardStatsResponse | null>(null)
   const [marches, setMarches] = useState<MarcheItem[]>([])
   const [loading, setLoading] = useState(true)
@@ -113,8 +116,17 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
     title: string
     value: string
   } | null>(null)
-  const [importMenuOpen, setImportMenuOpen] = useState<Record<string, boolean>>({})
-  const [templateMenuOpen, setTemplateMenuOpen] = useState<Record<string, boolean>>({})
+  const [importModalOpen, setImportModalOpen] = useState(false)
+  const [isImporting, setIsImporting] = useState(false)
+  const [exportMenuOpen, setExportMenuOpen] = useState(false)
+  const [importResult, setImportResult] = useState<{ success: number; errors: number } | null>(null)
+  const [selectedFile, setSelectedFile] = useState<File | null>(null)
+  const [parsedData, setParsedData] = useState<Array<{ num_marche: string; date_avancement: string; avancement_physique: number; avancement_financier: number; situation_w: string; detail_situation: string; observation: string }>>([])
+  const [routeImportModalOpen, setRouteImportModalOpen] = useState(false)
+  const [isRouteImporting, setIsRouteImporting] = useState(false)
+  const [routeImportResult, setRouteImportResult] = useState<{ created_axes: number; created_pk: number; errors: string[] } | null>(null)
+  const [selectedRouteFile, setSelectedRouteFile] = useState<File | null>(null)
+  const [parsedRouteData, setParsedRouteData] = useState<any[]>([])
   const [columnWidths, setColumnWidths] = useState<Record<string, number>>({
     index: 52,
     objet: 180,
@@ -216,6 +228,7 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
       if (!silent && statsRes.status === 'rejected' && marchesRes.status === 'rejected') {
         alert('Erreur lors du chargement des données. Veuillez réessayer.')
       }
+
     } finally {
       if (!silent) setLoading(false)
     }
@@ -224,6 +237,20 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
   useEffect(() => {
     loadData()
   }, [loadData])
+
+  // Close export menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (exportMenuOpen) {
+        const target = e.target as HTMLElement
+        if (!target.closest('[data-export-menu]')) {
+          setExportMenuOpen(false)
+        }
+      }
+    }
+    document.addEventListener('click', handleClickOutside)
+    return () => document.removeEventListener('click', handleClickOutside)
+  }, [exportMenuOpen])
 
   // Listen for external create/update events and persist edit-mode
   useEffect(() => {
@@ -249,18 +276,9 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
 
     document.addEventListener('visibilitychange', onVisibilityChange)
 
-    // Close dropdown menus when clicking outside
-    const handleClickOutside = () => {
-      setImportMenuOpen({})
-      setTemplateMenuOpen({})
-    }
-
-    document.addEventListener('click', handleClickOutside)
-
     return () => {
       window.clearInterval(timer)
       document.removeEventListener('visibilitychange', onVisibilityChange)
-      document.removeEventListener('click', handleClickOutside)
       if (typeof window !== 'undefined') {
         window.removeEventListener('marche:created', handler)
         window.removeEventListener('avancement:deleted', handler)
@@ -533,6 +551,225 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
     if (refresh) loadData()
   }
 
+  const handleExportMarches = (format: 'csv' | 'excel') => {
+    const today = new Date().toISOString().slice(0, 10)
+    
+    if (format === 'csv') {
+      const csvContent = [
+        'num_marche,description,axe,region,titulaire,responsable,financement,date_avancement,avancement_physique,avancement_financier,situation_w,detail_situation,observation',
+        ...marches.map((m) => {
+          const av = m.dernier_avancement
+          return `${m.num_marche || ''},"${m.resume || m.description || ''}","${m.axe_detail?.designation || m.axe || ''}","${m.region || ''}","${m.titulaire || ''}","${m.responsable || ''}","${m.financement_display || m.financement || ''}",${av?.date_avancement || today},${av?.avancement_physique || 0},${av?.avancement_financier || 0},${av?.situation_w || 'En_cours'},"${av?.detail_situation || ''}","${av?.observation || ''}"`
+        })
+      ].join('\n')
+      const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `modele_avancements_${today}.csv`
+      a.click()
+      URL.revokeObjectURL(url)
+    } else {
+      // Excel format
+      const headers = ['num_marche', 'description', 'axe', 'region', 'titulaire', 'responsable', 'financement', 'date_avancement', 'avancement_physique', 'avancement_financier', 'situation_w', 'detail_situation', 'observation']
+      const data = [
+        headers,
+        ...marches.map((m) => {
+          const av = m.dernier_avancement
+          return [
+            m.num_marche || '',
+            m.resume || m.description || '',
+            m.axe_detail?.designation || m.axe || '',
+            m.region || '',
+            m.titulaire || '',
+            m.responsable || '',
+            m.financement_display || m.financement || '',
+            av?.date_avancement || today,
+            av?.avancement_physique || 0,
+            av?.avancement_financier || 0,
+            av?.situation_w || 'En_cours',
+            av?.detail_situation || '',
+            av?.observation || ''
+          ]
+        })
+      ]
+      const worksheet = XLSX.utils.aoa_to_sheet(data)
+      const workbook = XLSX.utils.book_new()
+      XLSX.utils.book_append_sheet(workbook, worksheet, 'Avancements')
+      XLSX.writeFile(workbook, `modele_avancements_${today}.xlsx`)
+    }
+    
+    setExportMenuOpen(false)
+  }
+
+  const handleParseFile = async (file: File) => {
+    const name = file.name.toLowerCase()
+    const data: Array<{ num_marche: string; date_avancement: string; avancement_physique: number; avancement_financier: number; situation_w: string; detail_situation: string; observation: string }> = []
+    
+    try {
+      if (name.endsWith('.xlsx') || name.endsWith('.xls')) {
+        // Excel file
+        const buffer = await file.arrayBuffer()
+        const workbook = XLSX.read(buffer, { type: 'array' })
+        const sheetName = workbook.SheetNames[0]
+        const worksheet = workbook.Sheets[sheetName]
+        const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 }) as any[][]
+
+        console.log('Excel data:', jsonData)
+
+        // Skip header row
+        for (let i = 1; i < jsonData.length; i++) {
+          const row = jsonData[i]
+          if (!row || row.length === 0) continue
+          
+          const numMarche = row[0]
+          if (!numMarche) continue
+
+          data.push({
+            num_marche: String(numMarche),
+            date_avancement: row[7] || new Date().toISOString().slice(0, 10),
+            avancement_physique: parseFloat(row[8]) || 0,
+            avancement_financier: parseFloat(row[9]) || 0,
+            situation_w: row[10] || 'En_cours',
+            detail_situation: row[11] || '',
+            observation: row[12] || '',
+          })
+        }
+      } else {
+        // CSV file
+        const text = await file.text()
+        const lines = text.split(/\r?\n/).filter(Boolean)
+        if (lines.length < 2) {
+          alert('Le fichier doit contenir au moins une ligne de données')
+          return
+        }
+
+        for (let i = 1; i < lines.length; i++) {
+          // Parse CSV line handling quoted fields
+          const values: string[] = []
+          let current = ''
+          let inQuotes = false
+          
+          for (const char of lines[i]) {
+            if (char === '"') {
+              inQuotes = !inQuotes
+            } else if (char === ',' && !inQuotes) {
+              values.push(current.trim())
+              current = ''
+            } else {
+              current += char
+            }
+          }
+          values.push(current.trim())
+
+          const headers = ['num_marche', 'description', 'axe', 'region', 'titulaire', 'responsable', 'financement', 'date_avancement', 'avancement_physique', 'avancement_financier', 'situation_w', 'detail_situation', 'observation']
+          const rowData: Record<string, string> = {}
+          headers.forEach((h, idx) => { rowData[h] = values[idx] || '' })
+
+          if (!rowData.num_marche) continue
+          data.push({
+            num_marche: rowData.num_marche,
+            date_avancement: rowData.date_avancement || new Date().toISOString().slice(0, 10),
+            avancement_physique: parseFloat(rowData.avancement_physique) || 0,
+            avancement_financier: parseFloat(rowData.avancement_financier) || 0,
+            situation_w: rowData.situation_w || 'En_cours',
+            detail_situation: rowData.detail_situation || '',
+            observation: rowData.observation || '',
+          })
+        }
+      }
+
+      console.log('Parsed data:', data)
+      setParsedData(data)
+    } catch (error) {
+      console.error('Error parsing file:', error)
+      alert('Erreur lors de la lecture du fichier : ' + (error instanceof Error ? error.message : 'Erreur inconnue'))
+    }
+  }
+
+  const handleImportAvancements = async () => {
+    setIsImporting(true)
+    setImportResult(null)
+    let successCount = 0
+    let errorCount = 0
+    
+    try {
+      for (const row of parsedData) {
+        const market = marches.find((m) => m.num_marche === row.num_marche)
+        if (!market) {
+          errorCount++
+          continue
+        }
+
+        try {
+          const payload = {
+            marche: market.id,
+            date_avancement: row.date_avancement,
+            avancement_physique: row.avancement_physique,
+            avancement_financier: row.avancement_financier,
+            situation_w: row.situation_w as 'En_cours' | 'Arrete' | 'Acheve' | 'Résilié',
+            detail_situation: row.detail_situation,
+            observation: row.observation,
+          }
+
+          await createAvancement(payload)
+          successCount++
+        } catch {
+          errorCount++
+        }
+      }
+
+      setImportResult({ success: successCount, errors: errorCount })
+      if (successCount > 0) {
+        loadData()
+      }
+    } catch (error) {
+      alert('Erreur lors de l\'import : ' + (error instanceof Error ? error.message : 'Erreur inconnue'))
+    } finally {
+      setIsImporting(false)
+    }
+  }
+
+  const handleRouteImport = async (file: File) => {
+    setSelectedRouteFile(file)
+    setParsedRouteData([])
+    setRouteImportResult(null)
+    
+    try {
+      const data = await file.arrayBuffer()
+      const workbook = XLSX.read(data, { type: 'array' })
+      const sheetName = workbook.SheetNames[0]
+      const worksheet = workbook.Sheets[sheetName]
+      const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 }) as any[][]
+      
+      // Skip header row
+      const rows = jsonData.slice(1).filter(row => row.length > 0 && row[0])
+      setParsedRouteData(rows)
+    } catch (error) {
+      alert('Erreur lors de la lecture du fichier: ' + (error instanceof Error ? error.message : 'Erreur inconnue'))
+    }
+  }
+
+  const handleValidateRouteImport = async () => {
+    if (!selectedRouteFile) return
+    
+    setIsRouteImporting(true)
+    setRouteImportResult(null)
+    
+    try {
+      const data = await importRoutes(selectedRouteFile)
+      setRouteImportResult({
+        created_axes: data.created_axes,
+        created_pk: data.created_pk,
+        errors: data.errors || [],
+      })
+    } catch (error) {
+      alert('Erreur lors de l\'import: ' + (error instanceof Error ? error.message : 'Erreur inconnue'))
+    } finally {
+      setIsRouteImporting(false)
+    }
+  }
+
   const summaryCards = [
     {
       label: 'Marchés actifs',
@@ -794,11 +1031,142 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
 
       {/* ─── Liste Interactive des Marchés et de leur Avancement ─── */}
       <div className="panel" style={{ margin: 0 }}>
-        <div className="panel-header" style={{ padding: '14px 18px' }}>
+        <div className="panel-header" style={{ padding: '14px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div>
             <h4 style={{ margin: 0, fontSize: '1.05rem' }}>État d'Avancement des Marchés</h4>
             <span className="small text-muted">{filteredGroups.reduce((s, g) => s + g.items.length, 0)} marché(s) affiché(s)</span>
           </div>
+          {canManageProgress && (
+            <div style={{ display: 'flex', gap: 8 }}>
+              {(isAdmin || isSuperuser) && (
+                <button
+                  type="button"
+                  onClick={() => setRouteImportModalOpen(true)}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    padding: '8px 14px',
+                    background: 'rgba(147, 51, 234, 0.1)',
+                    color: '#a78bfa',
+                    border: '1px solid rgba(147, 51, 234, 0.3)',
+                    borderRadius: 8,
+                    fontSize: '0.82rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                  }}
+                >
+                  <ArrowsOut size={16} weight="bold" />
+                  <span>Importer Axes</span>
+                </button>
+              )}
+              <div style={{ position: 'relative', display: 'inline-block' }} data-export-menu>
+                <button
+                  type="button"
+                  onClick={() => setExportMenuOpen(!exportMenuOpen)}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    padding: '8px 14px',
+                    background: 'rgba(16, 185, 129, 0.08)',
+                    color: '#10b981',
+                    border: '1px solid rgba(16, 185, 129, 0.28)',
+                    borderRadius: 8,
+                    fontSize: '0.82rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                  }}
+                >
+                  <DownloadSimple size={16} weight="bold" />
+                  <span>Exporter</span>
+                </button>
+
+                {exportMenuOpen && (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: '100%',
+                      right: 0,
+                      marginTop: 6,
+                      background: 'var(--panel)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 8,
+                      boxShadow: 'var(--shadow-md)',
+                      zIndex: 100,
+                      minWidth: 140,
+                    }}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <button
+                      type="button"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 8,
+                        width: '100%',
+                        padding: '10px 14px',
+                        background: 'none',
+                        border: 'none',
+                        borderRadius: 0,
+                        color: 'var(--text)',
+                        fontSize: '0.85rem',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                        textAlign: 'left',
+                      }}
+                      onClick={() => handleExportMarches('csv')}
+                    >
+                      <FileText size={16} />
+                      <span>CSV</span>
+                    </button>
+                    <button
+                      type="button"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 8,
+                        width: '100%',
+                        padding: '10px 14px',
+                        background: 'none',
+                        border: 'none',
+                        borderRadius: 0,
+                        color: 'var(--text)',
+                        fontSize: '0.85rem',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                        textAlign: 'left',
+                      }}
+                      onClick={() => handleExportMarches('excel')}
+                    >
+                      <FileXls size={16} />
+                      <span>Excel</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setImportModalOpen(true)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  padding: '8px 14px',
+                  background: 'rgba(59, 130, 246, 0.1)',
+                  color: '#60a5fa',
+                  border: '1px solid rgba(59, 130, 246, 0.3)',
+                  borderRadius: 8,
+                  fontSize: '0.82rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                <CloudArrowUp size={16} weight="bold" />
+                <span>Importer</span>
+              </button>
+            </div>
+          )}
         </div>
 
           <div className="table-card" style={{ margin: 0, border: 'none' }}>
@@ -1225,330 +1593,7 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
                                         )}
                                       </button>
 
-                                      {/* ── Boutons Importer et Modèle avec menus déroulants Excel/CSV ── */}
-                                      {(() => {
-                                        const importRef = { current: null as HTMLInputElement | null }
 
-                                        const handleImportCSV = async (file: File) => {
-                                          try {
-                                            const text = await file.text()
-                                            const lines = text.split(/\r?\n/).filter(Boolean)
-                                            if (lines.length < 2) return
-                                            const headers = lines[0].split(/[,;]/).map((h) => h.trim().replace(/^"|"$/g, ''))
-                                            const values = lines[1].split(/[,;]/).map((v) => v.trim().replace(/^"|"$/g, ''))
-                                            const data: Record<string, string> = {}
-                                            headers.forEach((h, i) => { data[h] = values[i] ?? '' })
-
-                                            if (data['avancement_physique'] !== undefined && data['avancement_physique'] !== '') {
-                                              setDraftProgress((prev) => ({
-                                                ...prev,
-                                                [row.id]: {
-                                                  physique: parseFloat(data['avancement_physique'].replace(',', '.')) || prev[row.id]?.physique || 0,
-                                                  financier: data['avancement_financier'] !== undefined && data['avancement_financier'] !== ''
-                                                    ? parseFloat(data['avancement_financier'].replace(',', '.')) || prev[row.id]?.financier || 0
-                                                    : prev[row.id]?.financier ?? 0,
-                                                },
-                                              }))
-                                            }
-                                            if (data['date_avancement']) {
-                                              const raw = data['date_avancement']
-                                              let normalized = raw
-                                              const m = raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/)
-                                              if (m) normalized = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`
-                                              setDraftDate((prev) => ({ ...prev, [row.id]: normalized }))
-                                            }
-                                            if (data['detail_situation']) {
-                                              setDraftDetailSituation((prev) => ({ ...prev, [row.id]: data['detail_situation'] }))
-                                            }
-                                            if (data['observation']) {
-                                              setDraftObservation((prev) => ({ ...prev, [row.id]: data['observation'] }))
-                                            }
-                                          } catch {
-                                            alert('Impossible de lire le fichier CSV.')
-                                          }
-                                        }
-
-                                        const handleImportExcel = async (file: File) => {
-                                          try {
-                                            const data = await file.arrayBuffer()
-                                            const workbook = XLSX.read(data, { type: 'array' })
-                                            const sheetName = workbook.SheetNames[0]
-                                            const worksheet = workbook.Sheets[sheetName]
-                                            const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 }) as any[][]
-                                            if (jsonData.length < 2) return
-                                            const headers = jsonData[0].map((h: any) => String(h).trim())
-                                            const values = jsonData[1].map((v: any) => v !== undefined ? String(v).trim() : '')
-                                            const dataMap: Record<string, string> = {}
-                                            headers.forEach((h, i) => { dataMap[h] = values[i] ?? '' })
-
-                                            if (dataMap['avancement_physique'] !== undefined && dataMap['avancement_physique'] !== '') {
-                                              setDraftProgress((prev) => ({
-                                                ...prev,
-                                                [row.id]: {
-                                                  physique: parseFloat(dataMap['avancement_physique'].replace(',', '.')) || prev[row.id]?.physique || 0,
-                                                  financier: dataMap['avancement_financier'] !== undefined && dataMap['avancement_financier'] !== ''
-                                                    ? parseFloat(dataMap['avancement_financier'].replace(',', '.')) || prev[row.id]?.financier || 0
-                                                    : prev[row.id]?.financier ?? 0,
-                                                },
-                                              }))
-                                            }
-                                            if (dataMap['date_avancement']) {
-                                              const raw = dataMap['date_avancement']
-                                              let normalized = raw
-                                              const m = raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/)
-                                              if (m) normalized = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`
-                                              setDraftDate((prev) => ({ ...prev, [row.id]: normalized }))
-                                            }
-                                            if (dataMap['detail_situation']) {
-                                              setDraftDetailSituation((prev) => ({ ...prev, [row.id]: dataMap['detail_situation'] }))
-                                            }
-                                            if (dataMap['observation']) {
-                                              setDraftObservation((prev) => ({ ...prev, [row.id]: dataMap['observation'] }))
-                                            }
-                                          } catch {
-                                            alert('Impossible de lire le fichier Excel.')
-                                          }
-                                        }
-
-                                        const downloadCSVTemplate = () => {
-                                          const today = new Date().toISOString().slice(0, 10)
-                                          const csvContent = [
-                                            'date_avancement,avancement_physique,avancement_financier,situation_w,detail_situation,observation',
-                                            `${today},0,0,En_cours,Travaux en cours de réalisation,Aucune observation particulière`,
-                                          ].join('\n')
-                                          const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' })
-                                          const url = URL.createObjectURL(blob)
-                                          const a = document.createElement('a')
-                                          a.href = url
-                                          a.download = `modele_avancement_${row.id.slice(0, 8)}.csv`
-                                          a.click()
-                                          URL.revokeObjectURL(url)
-                                        }
-
-                                        const downloadExcelTemplate = () => {
-                                          const today = new Date().toISOString().slice(0, 10)
-                                          const headers = ['date_avancement', 'avancement_physique', 'avancement_financier', 'situation_w', 'detail_situation', 'observation']
-                                          const example = [today, 0, 0, 'En_cours', 'Travaux en cours de réalisation', 'Aucune observation particulière']
-                                          const worksheet = XLSX.utils.aoa_to_sheet([headers, example])
-                                          const workbook = XLSX.utils.book_new()
-                                          XLSX.utils.book_append_sheet(workbook, worksheet, 'Avancement')
-                                          XLSX.writeFile(workbook, `modele_avancement_${row.id.slice(0, 8)}.xlsx`)
-                                        }
-
-                                        return (
-                                          <>
-                                            <input
-                                              type="file"
-                                              accept=".csv,.xlsx,.xls"
-                                              style={{ display: 'none' }}
-                                              ref={(el) => { importRef.current = el }}
-                                              onChange={(e) => {
-                                                const f = e.target.files?.[0]
-                                                if (f) {
-                                                  if (f.name.endsWith('.csv')) {
-                                                    void handleImportCSV(f)
-                                                  } else {
-                                                    void handleImportExcel(f)
-                                                  }
-                                                }
-                                                e.target.value = ''
-                                              }}
-                                            />
-
-                                            {/* Bouton Importer avec menu */}
-                                            <div style={{ position: 'relative', display: 'inline-block' }}>
-                                              <button
-                                                type="button"
-                                                title="Pré-remplir depuis un fichier"
-                                                style={{
-                                                  display: 'inline-flex',
-                                                  alignItems: 'center',
-                                                  justifyContent: 'center',
-                                                  gap: 4,
-                                                  background: 'rgba(59, 130, 246, 0.1)',
-                                                  color: '#60a5fa',
-                                                  border: '1px solid rgba(59, 130, 246, 0.3)',
-                                                  borderRadius: 8,
-                                                  padding: '6px 10px',
-                                                  fontSize: 12,
-                                                  fontWeight: 600,
-                                                  cursor: 'pointer',
-                                                  transition: 'all 0.15s ease',
-                                                }}
-                                                onClick={() => setImportMenuOpen((prev) => ({ ...prev, [row.id]: !prev[row.id] }))}
-                                              >
-                                                <CloudArrowUp size={13} weight="bold" />
-                                                <span>Importer</span>
-                                              </button>
-
-                                              {importMenuOpen[row.id] && (
-                                                <div
-                                                  style={{
-                                                    position: 'absolute',
-                                                    top: '100%',
-                                                    left: 0,
-                                                    marginTop: 4,
-                                                    background: 'var(--panel)',
-                                                    border: '1px solid var(--border)',
-                                                    borderRadius: 8,
-                                                    boxShadow: 'var(--shadow-md)',
-                                                    zIndex: 100,
-                                                    minWidth: 120,
-                                                  }}
-                                                  onClick={(e) => e.stopPropagation()}
-                                                >
-                                                  <button
-                                                    type="button"
-                                                    style={{
-                                                      display: 'flex',
-                                                      alignItems: 'center',
-                                                      gap: 8,
-                                                      width: '100%',
-                                                      padding: '8px 12px',
-                                                      background: 'none',
-                                                      border: 'none',
-                                                      borderRadius: 0,
-                                                      color: 'var(--text)',
-                                                      fontSize: 12,
-                                                      fontWeight: 600,
-                                                      cursor: 'pointer',
-                                                      textAlign: 'left',
-                                                    }}
-                                                    onClick={() => {
-                                                      setImportMenuOpen((prev) => ({ ...prev, [row.id]: false }))
-                                                      importRef.current?.click()
-                                                    }}
-                                                  >
-                                                    <FileText size={14} />
-                                                    <span>CSV</span>
-                                                  </button>
-                                                  <button
-                                                    type="button"
-                                                    style={{
-                                                      display: 'flex',
-                                                      alignItems: 'center',
-                                                      gap: 8,
-                                                      width: '100%',
-                                                      padding: '8px 12px',
-                                                      background: 'none',
-                                                      border: 'none',
-                                                      borderRadius: 0,
-                                                      color: 'var(--text)',
-                                                      fontSize: 12,
-                                                      fontWeight: 600,
-                                                      cursor: 'pointer',
-                                                      textAlign: 'left',
-                                                    }}
-                                                    onClick={() => {
-                                                      setImportMenuOpen((prev) => ({ ...prev, [row.id]: false }))
-                                                      importRef.current?.click()
-                                                    }}
-                                                  >
-                                                    <FileXls size={14} />
-                                                    <span>Excel</span>
-                                                  </button>
-                                                </div>
-                                              )}
-                                            </div>
-
-                                            {/* Bouton Modèle avec menu */}
-                                            <div style={{ position: 'relative', display: 'inline-block' }}>
-                                              <button
-                                                type="button"
-                                                title="Télécharger le modèle à remplir"
-                                                style={{
-                                                  display: 'inline-flex',
-                                                  alignItems: 'center',
-                                                  justifyContent: 'center',
-                                                  gap: 4,
-                                                  background: 'rgba(16, 185, 129, 0.08)',
-                                                  color: '#10b981',
-                                                  border: '1px solid rgba(16, 185, 129, 0.28)',
-                                                  borderRadius: 8,
-                                                  padding: '6px 10px',
-                                                  fontSize: 12,
-                                                  fontWeight: 600,
-                                                  cursor: 'pointer',
-                                                  transition: 'all 0.15s ease',
-                                                }}
-                                                onClick={() => setTemplateMenuOpen((prev) => ({ ...prev, [row.id]: !prev[row.id] }))}
-                                              >
-                                                <DownloadSimple size={13} weight="bold" />
-                                                <span>Modèle</span>
-                                              </button>
-
-                                              {templateMenuOpen[row.id] && (
-                                                <div
-                                                  style={{
-                                                    position: 'absolute',
-                                                    top: '100%',
-                                                    left: 0,
-                                                    marginTop: 4,
-                                                    background: 'var(--panel)',
-                                                    border: '1px solid var(--border)',
-                                                    borderRadius: 8,
-                                                    boxShadow: 'var(--shadow-md)',
-                                                    zIndex: 100,
-                                                    minWidth: 120,
-                                                  }}
-                                                  onClick={(e) => e.stopPropagation()}
-                                                >
-                                                  <button
-                                                    type="button"
-                                                    style={{
-                                                      display: 'flex',
-                                                      alignItems: 'center',
-                                                      gap: 8,
-                                                      width: '100%',
-                                                      padding: '8px 12px',
-                                                      background: 'none',
-                                                      border: 'none',
-                                                      borderRadius: 0,
-                                                      color: 'var(--text)',
-                                                      fontSize: 12,
-                                                      fontWeight: 600,
-                                                      cursor: 'pointer',
-                                                      textAlign: 'left',
-                                                    }}
-                                                    onClick={() => {
-                                                      setTemplateMenuOpen((prev) => ({ ...prev, [row.id]: false }))
-                                                      downloadCSVTemplate()
-                                                    }}
-                                                  >
-                                                    <FileText size={14} />
-                                                    <span>CSV</span>
-                                                  </button>
-                                                  <button
-                                                    type="button"
-                                                    style={{
-                                                      display: 'flex',
-                                                      alignItems: 'center',
-                                                      gap: 8,
-                                                      width: '100%',
-                                                      padding: '8px 12px',
-                                                      background: 'none',
-                                                      border: 'none',
-                                                      borderRadius: 0,
-                                                      color: 'var(--text)',
-                                                      fontSize: 12,
-                                                      fontWeight: 600,
-                                                      cursor: 'pointer',
-                                                      textAlign: 'left',
-                                                    }}
-                                                    onClick={() => {
-                                                      setTemplateMenuOpen((prev) => ({ ...prev, [row.id]: false }))
-                                                      downloadExcelTemplate()
-                                                    }}
-                                                  >
-                                                    <FileXls size={14} />
-                                                    <span>Excel</span>
-                                                  </button>
-                                                </div>
-                                              )}
-                                            </div>
-                                          </>
-                                        )
-                                      })()}
 
                                       <button
                                         type="button"
@@ -1867,6 +1912,572 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
               {activeModal === 'edit' && (
                 <EditMarcheModal market={selectedRow} onClose={(r: boolean | undefined) => closeModal(r)} />
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal d'import d'avancements en lot */}
+      {importModalOpen && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.55)',
+            backdropFilter: 'blur(3px)',
+            zIndex: 1000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px',
+          }}
+          onClick={(e) => { if (e.target === e.currentTarget) setImportModalOpen(false) }}
+        >
+          <div
+            style={{
+              background: 'var(--panel, #1a2235)',
+              border: '1px solid var(--border)',
+              borderRadius: 20,
+              width: '100%',
+              maxWidth: 580,
+              maxHeight: '90vh',
+              overflowY: 'auto',
+              boxShadow: '0 24px 60px rgba(0,0,0,0.4)',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '20px 24px 16px',
+                borderBottom: '1px solid var(--border)',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div
+                  style={{
+                    width: 38,
+                    height: 38,
+                    borderRadius: 10,
+                    background: 'rgba(59, 130, 246, 0.15)',
+                    border: '1px solid rgba(59, 130, 246, 0.3)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <CloudArrowUp size={20} weight="bold" color="#60a5fa" />
+                </div>
+                <div>
+                  <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: 'var(--text)' }}>
+                    Importer des avancements en lot
+                  </h2>
+                  <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-2)' }}>
+                    Importez plusieurs avancements pour différents marchés
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setImportModalOpen(false)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  color: 'var(--text-2)',
+                  padding: 4,
+                  borderRadius: 8,
+                  display: 'flex',
+                }}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div style={{ padding: '20px 24px 24px', display: 'grid', gap: 16 }}>
+              <div>
+                <p style={{ margin: '0 0 8px', fontSize: '0.88rem', fontWeight: 700, color: 'var(--text)' }}>
+                  Sélectionner le fichier (CSV ou Excel)
+                </p>
+                <input
+                  type="file"
+                  accept=".csv,.xlsx,.xls"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0]
+                    if (file) {
+                      setSelectedFile(file)
+                      setParsedData([])
+                      setImportResult(null)
+                      handleParseFile(file)
+                    }
+                  }}
+                  style={{
+                    width: '100%',
+                    padding: '10px',
+                    border: '1px solid var(--border)',
+                    borderRadius: 8,
+                    background: 'var(--panel-soft)',
+                  }}
+                />
+              </div>
+
+              {parsedData.length > 0 && !importResult && (
+                <div
+                  style={{
+                    padding: '16px',
+                    background: 'rgba(59, 130, 246, 0.08)',
+                    border: '1px solid rgba(59, 130, 246, 0.25)',
+                    borderRadius: 12,
+                    maxHeight: '300px',
+                    overflowY: 'auto',
+                  }}
+                >
+                  <p style={{ margin: '0 0 12px', fontSize: '0.85rem', fontWeight: 700, color: 'var(--text)' }}>
+                    Modifications prévues ({parsedData.length} avancement(s))
+                  </p>
+                  <div style={{ display: 'grid', gap: 8 }}>
+                    {parsedData.map((item, idx) => {
+                      const market = marches.find((m) => m.num_marche === item.num_marche)
+                      const isValid = !!market
+                      return (
+                        <div
+                          key={idx}
+                          style={{
+                            padding: '10px 12px',
+                            background: isValid ? 'rgba(16, 185, 129, 0.05)' : 'rgba(239, 68, 68, 0.05)',
+                            border: `1px solid ${isValid ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)'}`,
+                            borderRadius: 8,
+                            fontSize: '0.8rem',
+                          }}
+                        >
+                          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                            <span style={{ fontWeight: 700, color: isValid ? '#10b981' : '#f87171' }}>
+                              {isValid ? '✓' : '✗'} Marché n°{item.num_marche}
+                            </span>
+                            <span style={{ color: 'var(--text-2)' }}>
+                              {item.date_avancement}
+                            </span>
+                          </div>
+                          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, fontSize: '0.75rem', color: 'var(--text-2)' }}>
+                            <div>Physique: <span style={{ color: 'var(--text)', fontWeight: 600 }}>{item.avancement_physique}%</span></div>
+                            <div>Financier: <span style={{ color: 'var(--text)', fontWeight: 600 }}>{item.avancement_financier}%</span></div>
+                            <div>Situation: <span style={{ color: 'var(--text)', fontWeight: 600 }}>{item.situation_w}</span></div>
+                            {item.detail_situation && <div>Détail: <span style={{ color: 'var(--text)', fontWeight: 600 }}>{item.detail_situation.substring(0, 30)}{item.detail_situation.length > 30 ? '...' : ''}</span></div>}
+                          </div>
+                          {!isValid && (
+                            <p style={{ margin: '6px 0 0', fontSize: '0.72rem', color: '#f87171' }}>
+                              Marché introuvable
+                            </p>
+                          )}
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {importResult && (
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                  <div
+                    style={{
+                      padding: '14px 16px',
+                      background: 'rgba(16, 185, 129, 0.08)',
+                      border: '1px solid rgba(16, 185, 129, 0.25)',
+                      borderRadius: 12,
+                      textAlign: 'center',
+                    }}
+                  >
+                    <CheckCircle size={24} weight="fill" color="#10b981" style={{ marginBottom: 4 }} />
+                    <p style={{ margin: 0, fontSize: '1.5rem', fontWeight: 800, color: '#10b981' }}>
+                      {importResult.success}
+                    </p>
+                    <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-2)' }}>
+                      avancements importés
+                    </p>
+                  </div>
+                  <div
+                    style={{
+                      padding: '14px 16px',
+                      background: importResult.errors > 0 ? 'rgba(239, 68, 68, 0.08)' : 'rgba(255,255,255,0.03)',
+                      border: `1px solid ${importResult.errors > 0 ? 'rgba(239, 68, 68, 0.25)' : 'var(--border)'}`,
+                      borderRadius: 12,
+                      textAlign: 'center',
+                    }}
+                  >
+                    <WarningCircle
+                      size={24}
+                      weight="fill"
+                      color={importResult.errors > 0 ? '#f87171' : 'var(--text-2)'}
+                      style={{ marginBottom: 4 }}
+                    />
+                    <p style={{ margin: 0, fontSize: '1.5rem', fontWeight: 800, color: importResult.errors > 0 ? '#f87171' : 'var(--text-2)' }}>
+                      {importResult.errors}
+                    </p>
+                    <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-2)' }}>
+                      erreur(s)
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              <div style={{ display: 'flex', gap: 10 }}>
+                {importResult ? (
+                  <button
+                    type="button"
+                    onClick={() => setImportModalOpen(false)}
+                    style={{
+                      flex: 1,
+                      padding: '11px 18px',
+                      background: 'none',
+                      border: '1px solid var(--border)',
+                      borderRadius: 12,
+                      color: 'var(--text-2)',
+                      fontWeight: 600,
+                      fontSize: '0.9rem',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Fermer
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedFile(null)
+                        setParsedData([])
+                        setImportResult(null)
+                      }}
+                      style={{
+                        flex: 1,
+                        padding: '11px 18px',
+                        background: 'none',
+                        border: '1px solid var(--border)',
+                        borderRadius: 12,
+                        color: 'var(--text-2)',
+                        fontWeight: 600,
+                        fontSize: '0.9rem',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      Annuler
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleImportAvancements}
+                      disabled={parsedData.length === 0 || isImporting}
+                      style={{
+                        flex: 1,
+                        padding: '11px 18px',
+                        background: 'rgba(16, 185, 129, 0.12)',
+                        border: '1px solid rgba(16, 185, 129, 0.35)',
+                        borderRadius: 12,
+                        color: '#10b981',
+                        fontWeight: 700,
+                        fontSize: '0.9rem',
+                        cursor: parsedData.length === 0 || isImporting ? 'not-allowed' : 'pointer',
+                        opacity: parsedData.length === 0 || isImporting ? 0.5 : 1,
+                      }}
+                    >
+                      {isImporting ? 'Import en cours...' : 'Valider'}
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal d'import d'axes/routes */}
+      {routeImportModalOpen && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.55)',
+            backdropFilter: 'blur(3px)',
+            zIndex: 1000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px',
+          }}
+          onClick={(e) => { if (e.target === e.currentTarget) setRouteImportModalOpen(false) }}
+        >
+          <div
+            style={{
+              background: 'var(--panel, #1a2235)',
+              border: '1px solid var(--border)',
+              borderRadius: 20,
+              width: '100%',
+              maxWidth: 580,
+              maxHeight: '90vh',
+              overflowY: 'auto',
+              boxShadow: '0 24px 60px rgba(0,0,0,0.4)',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '20px 24px 16px',
+                borderBottom: '1px solid var(--border)',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div
+                  style={{
+                    width: 38,
+                    height: 38,
+                    borderRadius: 10,
+                    background: 'rgba(147, 51, 234, 0.15)',
+                    border: '1px solid rgba(147, 51, 234, 0.3)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <ArrowsOut size={20} weight="bold" color="#a78bfa" />
+                </div>
+                <div>
+                  <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: 'var(--text)' }}>
+                    Importer les axes/routes
+                  </h2>
+                  <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-2)' }}>
+                    Importer les données du registre routier (Excel)
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setRouteImportModalOpen(false)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  color: 'var(--text-2)',
+                  padding: 4,
+                  borderRadius: 8,
+                  display: 'flex',
+                }}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div style={{ padding: '20px 24px 24px', display: 'grid', gap: 16 }}>
+              <div>
+                <p style={{ margin: '0 0 8px', fontSize: '0.88rem', fontWeight: 700, color: 'var(--text)' }}>
+                  Sélectionner le fichier Excel
+                </p>
+                <input
+                  type="file"
+                  accept=".xlsx,.xls"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0]
+                    if (file) {
+                      handleRouteImport(file)
+                    }
+                  }}
+                  disabled={isRouteImporting}
+                  style={{
+                    width: '100%',
+                    padding: '10px',
+                    border: '1px solid var(--border)',
+                    borderRadius: 8,
+                    background: 'var(--panel-soft)',
+                  }}
+                />
+              </div>
+
+              {parsedRouteData.length > 0 && !routeImportResult && (
+                <div
+                  style={{
+                    padding: '16px',
+                    background: 'rgba(147, 51, 234, 0.08)',
+                    border: '1px solid rgba(147, 51, 234, 0.25)',
+                    borderRadius: 12,
+                    maxHeight: '300px',
+                    overflowY: 'auto',
+                  }}
+                >
+                  <p style={{ margin: '0 0 12px', fontSize: '0.85rem', fontWeight: 700, color: 'var(--text)' }}>
+                    Résumé de l'import ({parsedRouteData.length} route(s))
+                  </p>
+                  <div style={{ display: 'grid', gap: 8 }}>
+                    {parsedRouteData.slice(0, 20).map((row, idx) => (
+                      <div
+                        key={idx}
+                        style={{
+                          padding: '10px 12px',
+                          background: 'rgba(147, 51, 234, 0.05)',
+                          border: '1px solid rgba(147, 51, 234, 0.2)',
+                          borderRadius: 8,
+                          fontSize: '0.8rem',
+                        }}
+                      >
+                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                          <span style={{ fontWeight: 700, color: '#a78bfa' }}>
+                            Route: {row[0] || 'N/A'}
+                          </span>
+                          <span style={{ color: 'var(--text-2)' }}>
+                            Section: {row[1] || 'N/A'}
+                          </span>
+                        </div>
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, fontSize: '0.75rem', color: 'var(--text-2)' }}>
+                          <div>Début: <span style={{ color: 'var(--text)', fontWeight: 600 }}>{String(row[2] || '').substring(0, 30)}</span></div>
+                          <div>Fin: <span style={{ color: 'var(--text)', fontWeight: 600 }}>{String(row[3] || '').substring(0, 30)}</span></div>
+                          <div>PK Début: <span style={{ color: 'var(--text)', fontWeight: 600 }}>{row[4] || 0}</span></div>
+                          <div>PK Fin: <span style={{ color: 'var(--text)', fontWeight: 600 }}>{row[5] || 0}</span></div>
+                          <div>Longueur: <span style={{ color: 'var(--text)', fontWeight: 600 }}>{row[6] || 0} km</span></div>
+                          <div>District: <span style={{ color: 'var(--text)', fontWeight: 600 }}>{row[11] || 'N/A'}</span></div>
+                          <div>Région: <span style={{ color: 'var(--text)', fontWeight: 600 }}>{row[12] || 'N/A'}</span></div>
+                        </div>
+                      </div>
+                    ))}
+                    {parsedRouteData.length > 20 && (
+                      <p style={{ margin: '12px 0 0', fontSize: '0.75rem', color: 'var(--text-2)', textAlign: 'center' }}>
+                        ... et {parsedRouteData.length - 20} autres routes
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {routeImportResult && (
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                  <div
+                    style={{
+                      padding: '14px 16px',
+                      background: 'rgba(16, 185, 129, 0.08)',
+                      border: '1px solid rgba(16, 185, 129, 0.25)',
+                      borderRadius: 12,
+                      textAlign: 'center',
+                    }}
+                  >
+                    <CheckCircle size={24} weight="fill" color="#10b981" style={{ marginBottom: 4 }} />
+                    <p style={{ margin: 0, fontSize: '1.5rem', fontWeight: 800, color: '#10b981' }}>
+                      {routeImportResult.created_axes}
+                    </p>
+                    <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-2)' }}>
+                      axes créés
+                    </p>
+                  </div>
+                  <div
+                    style={{
+                      padding: '14px 16px',
+                      background: 'rgba(59, 130, 246, 0.08)',
+                      border: '1px solid rgba(59, 130, 246, 0.25)',
+                      borderRadius: 12,
+                      textAlign: 'center',
+                    }}
+                  >
+                    <ArrowsOut size={24} weight="fill" color="#60a5fa" style={{ marginBottom: 4 }} />
+                    <p style={{ margin: 0, fontSize: '1.5rem', fontWeight: 800, color: '#60a5fa' }}>
+                      {routeImportResult.created_pk}
+                    </p>
+                    <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-2)' }}>
+                      PK créés
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {routeImportResult && routeImportResult.errors.length > 0 && (
+                <div
+                  style={{
+                    padding: '12px',
+                    background: 'rgba(239, 68, 68, 0.08)',
+                    border: '1px solid rgba(239, 68, 68, 0.25)',
+                    borderRadius: 8,
+                    fontSize: '0.8rem',
+                    color: '#f87171',
+                  }}
+                >
+                  <p style={{ margin: '0 0 8px', fontWeight: 700 }}>Erreurs:</p>
+                  <ul style={{ margin: 0, paddingLeft: 20 }}>
+                    {routeImportResult.errors.slice(0, 5).map((err, idx) => (
+                      <li key={idx}>{err}</li>
+                    ))}
+                    {routeImportResult.errors.length > 5 && (
+                      <li>... et {routeImportResult.errors.length - 5} autres erreurs</li>
+                    )}
+                  </ul>
+                </div>
+              )}
+
+              <div style={{ display: 'flex', gap: 10 }}>
+                {routeImportResult ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setRouteImportModalOpen(false)
+                      setRouteImportResult(null)
+                      setSelectedRouteFile(null)
+                      setParsedRouteData([])
+                    }}
+                    style={{
+                      flex: 1,
+                      padding: '11px 18px',
+                      background: 'none',
+                      border: '1px solid var(--border)',
+                      borderRadius: 12,
+                      color: 'var(--text-2)',
+                      fontWeight: 600,
+                      fontSize: '0.9rem',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Fermer
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedRouteFile(null)
+                        setParsedRouteData([])
+                        setRouteImportResult(null)
+                      }}
+                      style={{
+                        flex: 1,
+                        padding: '11px 18px',
+                        background: 'none',
+                        border: '1px solid var(--border)',
+                        borderRadius: 12,
+                        color: 'var(--text-2)',
+                        fontWeight: 600,
+                        fontSize: '0.9rem',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      Annuler
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleValidateRouteImport}
+                      disabled={parsedRouteData.length === 0 || isRouteImporting}
+                      style={{
+                        flex: 1,
+                        padding: '11px 18px',
+                        background: 'rgba(147, 51, 234, 0.12)',
+                        border: '1px solid rgba(147, 51, 234, 0.35)',
+                        borderRadius: 12,
+                        color: '#a78bfa',
+                        fontWeight: 700,
+                        fontSize: '0.9rem',
+                        cursor: parsedRouteData.length === 0 || isRouteImporting ? 'not-allowed' : 'pointer',
+                        opacity: parsedRouteData.length === 0 || isRouteImporting ? 0.5 : 1,
+                      }}
+                    >
+                      {isRouteImporting ? 'Import en cours...' : 'Valider'}
+                    </button>
+                  </>
+                )}
+              </div>
             </div>
           </div>
         </div>

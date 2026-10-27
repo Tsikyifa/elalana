@@ -254,3 +254,12 @@ export function deleteConventionProgramme(id: string | number) {
   return apiDelete(`/travaux/conventions/${id}/`)
 }
 
+// ==========================================
+// IMPORT ROUTES
+// ==========================================
+export function importRoutes(file: File) {
+  const formData = new FormData()
+  formData.append('file', file)
+  return apiPostForm<{ created_axes: number; created_pk: number; errors: string[] }>('/routes/import_excel/', formData)
+}
+

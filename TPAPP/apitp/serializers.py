@@ -241,12 +241,18 @@ class MediaAvancementSerializer(serializers.ModelSerializer):
     def get_fichier_url(self, obj):
         if not obj.fichier:
             return None
-        url = obj.fichier.url
-        request = self.context.get('request')
-        return request.build_absolute_uri(url) if request else url
+        # Retourne l'URL relative (ex: /media/...)
+        # Le frontend construira l'URL absolue avec l'API_BASE_URL
+        return obj.fichier.url
 
     def get_est_image(self, obj):
-        return bool(obj.fichier) and obj.fichier.name.lower().endswith(EXTENSIONS_IMAGE)
+        if not obj.fichier:
+            return False
+        import os
+        # Extraire juste le nom du fichier (sans le chemin)
+        filename = os.path.basename(obj.fichier.name).lower()
+        # Vérifier si le nom du fichier se termine par l'une des extensions d'image
+        return any(filename.endswith(ext) for ext in EXTENSIONS_IMAGE)
 
 
 class AvancementSerializer(serializers.ModelSerializer):
@@ -305,9 +311,11 @@ class MarcheListSerializer(serializers.ModelSerializer):
         ]
 
     def get_dernier_avancement(self, obj):
-        # On s'assure de récupérer le dernier avancement par date
-        last_av = obj.avancements.order_by('-date_avancement').first()
-        if last_av:
+        # Les avancements sont préchargés via prefetch_related
+        # dans la vue, donc on peut utiliser .all() pour les récupérer.
+        all_avs = obj.avancements.all()
+        if all_avs and len(all_avs) > 0:
+            last_av = all_avs[0]
             return AvancementSerializer(last_av).data
         return {
             'avancement_physique': 0,
@@ -571,9 +579,9 @@ class MessageMarcheSerializer(serializers.ModelSerializer):
     def get_fichier_url(self, obj):
         if not obj.fichier:
             return None
-        request = self.context.get('request')
-        url = obj.fichier.url
-        return request.build_absolute_uri(url) if request else url
+        # Retourne l'URL relative (ex: /media/...)
+        # Le frontend construira l'URL absolue avec l'API_BASE_URL
+        return obj.fichier.url
 
     def get_fichier_nom(self, obj):
         if not obj.fichier:
@@ -592,6 +600,10 @@ class MessageMarcheSerializer(serializers.ModelSerializer):
     def get_est_image(self, obj):
         if not obj.fichier:
             return False
-        return obj.fichier.name.lower().endswith(EXTENSIONS_IMAGE)
+        import os
+        # Extraire juste le nom du fichier (sans le chemin)
+        filename = os.path.basename(obj.fichier.name).lower()
+        # Vérifier si le nom du fichier se termine par l'une des extensions d'image
+        return any(filename.endswith(ext) for ext in EXTENSIONS_IMAGE)
 
 

@@ -1285,15 +1285,14 @@ class MarcheViewSet(viewsets.ModelViewSet):
     pagination_class = None
 
     def get_queryset(self):
-        # Précharge explicitement le dernier avancement (par date) pour éviter
-        # les problèmes d'ordre lors du rendu côté frontend.
+        # Précharge explicitement tous les avancements avec leurs médias
+        # pour l'onglet Rapport, et le dernier avancement séparément pour la liste.
         queryset = Marche.objects.select_related('axe').prefetch_related(
             'segments_pk',
             'ordres_service',
             Prefetch(
                 'avancements',
-                queryset=Avancement.objects.order_by('-date_avancement').prefetch_related('medias'),
-                to_attr='dernier_avancement'
+                queryset=Avancement.objects.select_related('marche').prefetch_related('medias').order_by('-date_avancement'),
             ),
         ).order_by('axe__designation', 'resume')
 
