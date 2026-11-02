@@ -133,6 +133,28 @@ class AvancementAttachmentTests(TestCase):
         self.assertTrue(MediaAvancement.objects.filter(avancement=avancement).exists())
 
 
+class ProfilePhotoUploadTests(TestCase):
+    def test_user_can_upload_profile_photo(self):
+        User = get_user_model()
+        user = User.objects.create_user(username='profile-photo-user', password='secret123')
+
+        client = APIClient()
+        client.force_authenticate(user=user)
+
+        image = SimpleUploadedFile('avatar.png', b'fake-image-data', content_type='image/png')
+        response = client.patch(
+            f'/api/users/{user.id}/',
+            {'profile_image': image},
+            format='multipart',
+        )
+
+        self.assertEqual(response.status_code, 200, response.data)
+        user.refresh_from_db()
+        profile = user.profile
+        self.assertTrue(profile.profile_image)
+        self.assertTrue(profile.profile_image.name.endswith('.png'))
+
+
 class DashboardPeriodTests(SimpleTestCase):
     def test_future_date_in_current_year_is_kept_for_annual_dashboard(self):
         future_date = __import__('datetime').date(2026, 10, 12)

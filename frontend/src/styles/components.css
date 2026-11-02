@@ -305,6 +305,13 @@
   justify-content: center;
   font-weight: 700;
   font-size: 0.8rem;
+  object-fit: cover;
+}
+
+.sidebar__avatar--image {
+  display: block;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
 }
 
 .sidebar__profile-name {
@@ -4082,6 +4089,13 @@ input[type="submit"]:focus-visible {
   color: var(--on-primary, var(--text));
   border: 1px solid var(--border);
   flex: 0 0 auto;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--inverse-bg), var(--primary-hover));
+}
+
+.discussion-avatar--image {
+  object-fit: cover;
+  display: block;
 }
 
 /* Fil de discussion : défilement vertical fluide sans masquer le haut */

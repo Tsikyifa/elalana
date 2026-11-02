@@ -220,6 +220,10 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
           const troncons = m.segments_pk && m.segments_pk.length > 0
             ? m.segments_pk.map((s: any) => `${s.pk_debut} au ${s.pk_fin}`).join(', ')
             : ''
+
+          // Récupérer le dernier avancement depuis l'API
+          const dernierAvancement = m.dernier_avancement || null
+
           return {
             'N° Marché': m.num_marche || '',
             'Description': m.description || m.resume || '',
@@ -238,6 +242,14 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
             'Montant total': m.montant || '',
             'Détails financement': m.detail_financement || '',
             'Tronçons': troncons,
+            'Date dernier avancement': dernierAvancement?.date_avancement ? new Date(dernierAvancement.date_avancement).toLocaleDateString('fr-FR') : '',
+            'Avancement physique (%)': dernierAvancement?.avancement_physique || 0,
+            'Avancement financier (%)': dernierAvancement?.avancement_financier || 0,
+            'Avancement temporel (%)': dernierAvancement?.avancement_temporel || 0,
+            'Situation': dernierAvancement?.situation_w_display || dernierAvancement?.situation_w || '',
+            'Détail situation': dernierAvancement?.detail_situation || '',
+            'Observation': dernierAvancement?.observation || '',
+            'En retard': dernierAvancement?.est_en_retard ? 'Oui' : 'Non',
           }
         })
       }
@@ -347,7 +359,7 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
             startY += 10
 
             const headers = Object.keys(items[0])
-            const rows = items.map((item: any) => Object.values(item))
+            const rows = items.map((item: any) => Object.values(item)) as any[][]
 
             autoTable(doc, {
               startY: startY,
@@ -734,7 +746,7 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
                 <button
                   type="button"
                   onClick={() => {
-                    window.location.hash = buildHash({ page: 'travaux', detailId: retardModal.related_id, detailTab: 'rapport' })
+                    window.location.hash = buildHash({ page: 'travaux', tab: null, detailId: retardModal.related_id, detailTab: 'rapport' })
                     setRetardModal(null)
                   }}
                   style={{

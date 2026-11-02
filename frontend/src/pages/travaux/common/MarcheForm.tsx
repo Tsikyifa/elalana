@@ -150,12 +150,10 @@ export default function MarcheForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    
+    // Validation de l'axe (champ custom avec dropdown)
     if (!axe) {
       setErrorMessage('Veuillez sélectionner un axe routier.')
-      return
-    }
-    if (!resume.trim()) {
-      setErrorMessage("Veuillez renseigner l'objet / résumé du marché.")
       return
     }
 
@@ -230,9 +228,7 @@ export default function MarcheForm({
       onClose()
     } catch (err) {
       if (err instanceof ApiError) {
-        // Affiche le message principal et les erreurs par champ si présentes
-        const details = Object.keys(err.fields).length ? Object.entries(err.fields).map(([k, v]) => `${k}: ${v.join(', ')}`).join(' | ') : ''
-        setErrorMessage(details ? `${err.message} — ${details}` : err.message)
+        setErrorMessage(err.message)
       } else {
         setErrorMessage(err instanceof Error ? err.message : "Erreur lors de l'enregistrement du marché")
       }
@@ -430,25 +426,25 @@ export default function MarcheForm({
 
                     <div className="mb-3">
                       <label className="form-label fw-bold small">N° DU MARCHÉ</label>
-                      <input className="filter-select" placeholder="Ex : 012/2026/MID" value={numMarche} onChange={(e) => setNumMarche(e.target.value)} />
+                      <input className="filter-select" placeholder="Ex : 012/2026/MID" value={numMarche} onChange={(e) => setNumMarche(e.target.value)} required />
                     </div>
 
                     <div className="mb-3">
                       <label className="form-label fw-bold small">Montant total (Ar)</label>
                       <div className="input-group marche-input-group">
-                        <input className="filter-select" inputMode="decimal" placeholder="0" value={montant} onChange={(e) => setMontant(e.target.value)} />
+                        <input className="filter-select" inputMode="decimal" placeholder="0" value={montant} onChange={(e) => setMontant(e.target.value)} required />
                         <span className="input-group-text">Ar</span>
                       </div>
                     </div>
 
                     <div className="mb-3">
                       <label className="form-label fw-bold small">Détails financement</label>
-                      <input className="filter-select" placeholder="Ex : BAD 60 % / Budget national 40 %" value={detailFinancement} onChange={(e) => setDetailFinancement(e.target.value)} />
+                      <input className="filter-select" placeholder="Ex : BAD 60 % / Budget national 40 %" value={detailFinancement} onChange={(e) => setDetailFinancement(e.target.value)} required />
                     </div>
 
                     <div>
                       <label className="form-label fw-bold small">Entreprise titulaire</label>
-                      <input className="filter-select" placeholder="Ex : SOCOBAT SA" value={titulaire} onChange={(e) => setTitulaire(e.target.value)} />
+                      <input className="filter-select" placeholder="Ex : SOCOBAT SA" value={titulaire} onChange={(e) => setTitulaire(e.target.value)} required />
                     </div>
                   </div>
                 </div>
@@ -462,13 +458,13 @@ export default function MarcheForm({
 
                     <div className="mb-3">
                       <label className="form-label fw-bold small">Maître d'œuvre / Contrôle</label>
-                      <input className="filter-select" placeholder="Ex : Mission de contrôle / Bureau d'études" value={tiers} onChange={(e) => setTiers(e.target.value)} />
+                      <input className="filter-select" placeholder="Ex : Mission de contrôle / Bureau d'études" value={tiers} onChange={(e) => setTiers(e.target.value)} required />
                     </div>
 
                     <div className="row g-3">
                       <div className="col-md-4">
                         <label className="form-label fw-bold small">Date OS N°1</label>
-                        <input type="date" className="filter-select" value={osCom} onChange={(e) => setOsCom(e.target.value)} />
+                        <input type="date" className="filter-select" value={osCom} onChange={(e) => setOsCom(e.target.value)} required />
                       </div>
 
                       <div className="col-md-8">
@@ -481,6 +477,7 @@ export default function MarcheForm({
                             aria-label="Nombre de l'unité de délai"
                             value={delaiNombre}
                             onChange={(e) => setDelaiNombre(e.target.value)}
+                            required
                           />
                           <select
                             className="filter-select marche-input-group__unit"

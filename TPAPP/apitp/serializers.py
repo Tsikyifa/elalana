@@ -34,9 +34,11 @@ class IntervenantSerializer(serializers.ModelSerializer):
 
 
 class UserProfileSerializer(serializers.ModelSerializer):
+    profile_image = serializers.ImageField(read_only=True)
+
     class Meta:
         model = UserProfile
-        fields = ['phone_number']
+        fields = ['phone_number', 'profile_image']
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -538,6 +540,7 @@ class MessageMarcheSerializer(serializers.ModelSerializer):
     `request.user`, le client ne peut donc pas usurper une identité.
     """
     auteur_nom = serializers.SerializerMethodField()
+    auteur_profile_image = serializers.SerializerMethodField()
     est_moi = serializers.SerializerMethodField()
     fichier_url = serializers.SerializerMethodField()
     fichier_nom = serializers.SerializerMethodField()
@@ -547,11 +550,11 @@ class MessageMarcheSerializer(serializers.ModelSerializer):
     class Meta:
         model = MessageMarche
         fields = [
-            'id', 'marche', 'auteur', 'auteur_nom', 'contenu',
+            'id', 'marche', 'auteur', 'auteur_nom', 'auteur_profile_image', 'contenu',
             'fichier', 'fichier_url', 'fichier_nom', 'fichier_taille', 'est_image',
             'created_at', 'est_moi'
         ]
-        read_only_fields = ['auteur', 'created_at', 'fichier_url', 'fichier_nom', 'fichier_taille', 'est_image']
+        read_only_fields = ['auteur', 'auteur_profile_image', 'created_at', 'fichier_url', 'fichier_nom', 'fichier_taille', 'est_image']
         extra_kwargs = {
             'contenu': {'required': False, 'allow_blank': True},
             'fichier': {'required': False, 'allow_null': True},
@@ -568,7 +571,18 @@ class MessageMarcheSerializer(serializers.ModelSerializer):
         return attrs
 
     def get_auteur_nom(self, obj):
-        return obj.auteur.username if obj.auteur else 'Utilisateur supprimé'
+        if not obj.auteur:
+            return 'Utilisateur supprimé'
+        full_name = ' '.join(filter(None, [obj.auteur.first_name, obj.auteur.last_name])).strip()
+        return full_name or obj.auteur.username
+
+    def get_auteur_profile_image(self, obj):
+        if not obj.auteur:
+            return None
+        profile = getattr(obj.auteur, 'profile', None)
+        if profile and getattr(profile, 'profile_image', None):
+            return profile.profile_image.url
+        return None
 
     def get_est_moi(self, obj):
         request = self.context.get('request')

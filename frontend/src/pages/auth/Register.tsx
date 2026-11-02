@@ -477,7 +477,7 @@ export function Register({ onNavigateLogin }: RegisterProps) {
                         type={showPassword ? 'text' : 'password'}
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
-                        placeholder="Répétez"
+                        placeholder="Comfirmer votre mots de passe"
                         autoComplete="new-password"
                         required
                       />

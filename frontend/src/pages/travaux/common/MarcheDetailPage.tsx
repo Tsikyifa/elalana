@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Building, MapPin, Ruler, SpinnerGap, User } from '@phosphor-icons/react'
-import { deleteAvancement, fetchAxe, fetchMarche } from '../../../api/travaux.api'
+import { deleteAvancement, fetchAxe, fetchMarche, fetchMessages } from '../../../api/travaux.api'
 import { fetchCurrentUser } from '../../../api/users.api'
 import { buildHash, parseHash } from '../../../routes/hashRoute'
 import type { AvancementItem, OSItem } from '../../../types/travaux'
@@ -69,6 +69,10 @@ export default function MarcheDetailPage({ marcheId, initialTab = 'detail' }: Ma
   const [avancements, setAvancements] = useState<AvancementItem[]>([])
   const [ordres, setOrdres] = useState<OSItem[]>([])
   const [detail, setDetail] = useState<{ longueur_totale?: number; axe_detail?: { designation?: string } } | null>(null)
+  const [messages, setMessages] = useState<any[]>([])
+  const [unreadCount, setUnreadCount] = useState(0)
+  const [lastViewedMessageId, setLastViewedMessageId] = useState<number | null>(null)
+  const [currentUserId, setCurrentUserId] = useState<number | null>(null)
 
   useEffect(() => {
     setTab(initialTab)
@@ -140,6 +144,99 @@ export default function MarcheDetailPage({ marcheId, initialTab = 'detail' }: Ma
     }
   }
 
+  const getDiscussionSeenKey = (userId: number | null) => {
+    if (typeof window === 'undefined' || userId === null) return null
+    return `marche-discussion-seen-${marcheId}-${userId}`
+  }
+
+  const readSeenMessageId = (userId: number | null): number | null => {
+    const key = getDiscussionSeenKey(userId)
+    if (!key || typeof window === 'undefined') return null
+
+    try {
+      const raw = window.localStorage.getItem(key)
+      if (raw == null || raw === '') return null
+      const value = Number(raw)
+      return Number.isFinite(value) ? value : null
+    } catch {
+      return null
+    }
+  }
+
+  const persistSeenMessageId = (userId: number | null, value: number | null) => {
+    const key = getDiscussionSeenKey(userId)
+    if (!key || typeof window === 'undefined') return
+
+    try {
+      if (value === null) {
+        window.localStorage.removeItem(key)
+      } else {
+        window.localStorage.setItem(key, String(value))
+      }
+    } catch {
+      // Ignore storage errors silently.
+    }
+  }
+
+  // Charger les messages pour le compteur de non-lus.
+  // On se base sur le dernier message vu par utilisateur pour éviter que le badge
+  // réapparaisse à chaque retour sur la page.
+  const loadMessages = async (initial = false, userIdOverride: number | null = currentUserId) => {
+    try {
+      const msgs = await fetchMessages(marcheId)
+      setMessages(msgs)
+
+      const effectiveUserId = userIdOverride ?? currentUserId
+
+      const isMessageFromOtherUser = (m: any) => {
+        if (typeof m.est_moi === 'boolean') {
+          return !m.est_moi
+        }
+
+        const auteurId = m.auteur ?? m.user_id ?? null
+        if (auteurId === null || auteurId === undefined || auteurId === '') {
+          return true
+        }
+
+        return Number(auteurId) !== effectiveUserId
+      }
+
+      if (effectiveUserId === null) {
+        setUnreadCount(0)
+        return
+      }
+
+      const latestMessageId = msgs.length > 0 ? Number(msgs[msgs.length - 1].id) : null
+      const seenMessageId = readSeenMessageId(effectiveUserId)
+
+      if (initial) {
+        const nextLastSeen = seenMessageId ?? null
+        setLastViewedMessageId(nextLastSeen)
+
+        const unreadMessages = msgs.filter((m: any) => {
+          const isFromOtherUser = isMessageFromOtherUser(m)
+          const isAfterLastSeen = nextLastSeen === null || Number(m.id) > nextLastSeen
+          return isFromOtherUser && isAfterLastSeen
+        })
+        setUnreadCount(unreadMessages.length)
+        return
+      }
+
+      const unreadMessages = msgs.filter((m: any) => {
+        const isFromOtherUser = isMessageFromOtherUser(m)
+        const isAfterLastViewed = lastViewedMessageId === null || Number(m.id) > lastViewedMessageId
+        return isFromOtherUser && isAfterLastViewed
+      })
+      setUnreadCount(unreadMessages.length)
+
+      if (latestMessageId !== null && lastViewedMessageId !== null && latestMessageId <= lastViewedMessageId) {
+        persistSeenMessageId(effectiveUserId, lastViewedMessageId)
+      }
+    } catch (e) {
+      console.error('Erreur chargement messages:', e)
+    }
+  }
+
   useEffect(() => {
     void fetchCurrentUser()
       .then((response) => {
@@ -148,6 +245,9 @@ export default function MarcheDetailPage({ marcheId, initialTab = 'detail' }: Ma
         const isReadOnlyViewer = roles.some((role) => ['visiteur', 'ministre', 'viewer', 'audience_ministre'].includes(role))
         setCanManageMarche(!(isProjectManager || isReadOnlyViewer))
         setCanManageProgress(!isReadOnlyViewer)
+        setCurrentUserId(response.user.id)
+        // On passe explicitement l'ID utilisateur pour éviter un stale closure sur le state.
+        void loadMessages(true, response.user.id)
       })
       .catch(() => {
         setCanManageMarche(true)
@@ -161,21 +261,35 @@ export default function MarcheDetailPage({ marcheId, initialTab = 'detail' }: Ma
       void loadMarche(true)
     }
 
+    const handleMessageCreatedEvent = (event: Event) => {
+      const detail = (event as CustomEvent<{ type?: string; related_model?: string; related_id?: string | number }>).detail
+      const isCurrentMarcheMessage = detail?.type === 'message_nouveau'
+        && detail?.related_model === 'Marche'
+        && String(detail.related_id) === String(marcheId)
+
+      if (isCurrentMarcheMessage) {
+        void loadMessages(false)
+      }
+    }
+
     if (typeof window !== 'undefined') {
       window.addEventListener('avancement:created', handleAvancementEvent)
       window.addEventListener('avancement:updated', handleAvancementEvent)
       window.addEventListener('avancement:deleted', handleAvancementEvent)
+      window.addEventListener('message:created', handleMessageCreatedEvent as EventListener)
     }
 
     const timer = window.setInterval(() => {
       if (document.visibilityState !== 'hidden') {
         void loadMarche(true)
+        void loadMessages(false)
       }
     }, 5000)
 
     const onVisibilityChange = () => {
       if (document.visibilityState !== 'hidden') {
         void loadMarche(true)
+        void loadMessages(false)
       }
     }
 
@@ -188,6 +302,7 @@ export default function MarcheDetailPage({ marcheId, initialTab = 'detail' }: Ma
         window.removeEventListener('avancement:created', handleAvancementEvent)
         window.removeEventListener('avancement:updated', handleAvancementEvent)
         window.removeEventListener('avancement:deleted', handleAvancementEvent)
+        window.removeEventListener('message:created', handleMessageCreatedEvent as EventListener)
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -233,7 +348,7 @@ export default function MarcheDetailPage({ marcheId, initialTab = 'detail' }: Ma
             {[
               { key: 'detail', label: 'Détail de marché' },
               { key: 'rapport', label: 'Rapport' },
-              { key: 'discussion', label: 'Discussion' },
+              { key: 'discussion', label: 'Discussion', showBadge: true },
             ].map((option) => {
               const actif = tab === option.key
               return (
@@ -246,6 +361,13 @@ export default function MarcheDetailPage({ marcheId, initialTab = 'detail' }: Ma
                     onClick={() => {
                       const nextTab = option.key as 'detail' | 'rapport' | 'discussion'
                       setTab(nextTab)
+                      // Si on clique sur Discussion, marquer tous les messages comme lus
+                      if (nextTab === 'discussion') {
+                        const latestMessageId = messages.length > 0 ? Number(messages[messages.length - 1].id) : null
+                        setUnreadCount(0)
+                        setLastViewedMessageId(latestMessageId)
+                        persistSeenMessageId(currentUserId, latestMessageId)
+                      }
                       // Un clic sur l'onglet est une navigation libre : on oublie
                       // le relevé mis en avant depuis l'historique.
                       setRapportFocus(null)
@@ -260,6 +382,23 @@ export default function MarcheDetailPage({ marcheId, initialTab = 'detail' }: Ma
                     }}
                   >
                     {option.label}
+                    {option.showBadge && unreadCount > 0 && (
+                      <span
+                        style={{
+                          marginLeft: 6,
+                          background: 'var(--danger)',
+                          color: 'white',
+                          borderRadius: 999,
+                          padding: '2px 6px',
+                          fontSize: '11px',
+                          fontWeight: 'bold',
+                          minWidth: '18px',
+                          textAlign: 'center',
+                        }}
+                      >
+                        {unreadCount > 9 ? '9+' : unreadCount}
+                      </span>
+                    )}
                   </button>
                 </li>
               )
@@ -597,7 +736,7 @@ export default function MarcheDetailPage({ marcheId, initialTab = 'detail' }: Ma
               />
             )}
 
-            {tab === 'discussion' && <DiscussionTab marcheId={marcheId} />}
+            {tab === 'discussion' && <DiscussionTab marcheId={marcheId} currentUserId={currentUserId} />}
 
             {tab === 'detail' && (
               <div className="card border-0 shadow-sm" style={{ border: '1px solid var(--border)' }}>

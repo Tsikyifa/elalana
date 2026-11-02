@@ -8,6 +8,7 @@ import MarcheDetailPage from '../pages/travaux/common/MarcheDetailPage'
 import { UserManagementPage } from '../pages/users/UserManagementPage'
 import { NotificationsPage } from '../pages/notifications/NotificationsPage'
 import { ArchivesPage } from '../pages/archives/ArchivesPage'
+import { ProfilePage } from '../pages/profile/ProfilePage'
 import type { Route } from './hashRoute'
 
 type AppRoutesProps = {
@@ -22,7 +23,11 @@ function isPageAllowedForUser(page: Route['page'], userRoles: string[] = [], isS
   const isAdmin = userRoles.includes('admin') || userRoles.includes('superadmin') || isSuperuser
 
   if (isProjectManager && !isAdmin) {
-    return ['dashboard', 'travaux', 'cartographie', 'notifications'].includes(page)
+    return ['dashboard', 'travaux', 'cartographie', 'notifications', 'profile'].includes(page)
+  }
+
+  if (page === 'profile') {
+    return true
   }
 
   // Archives are only for admins
@@ -54,6 +59,8 @@ export function AppRoutes({ route, userRoles = [], isSuperuser = false }: AppRou
       return <BacList />
     case 'cp':
       return <ConventionProgrammeList />
+    case 'profile':
+      return <ProfilePage />
     case 'users':
       return <UserManagementPage />
     case 'notifications':

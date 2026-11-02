@@ -158,6 +158,7 @@ export type MessageMarcheItem = {
   marche: string
   auteur?: number | null
   auteur_nom: string
+  auteur_profile_image?: string | null
   contenu: string
   fichier?: string | null
   fichier_url?: string | null

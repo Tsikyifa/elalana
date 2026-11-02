@@ -206,6 +206,28 @@ export async function apiPut<T>(path: string, body: unknown): Promise<T> {
   return response.json() as Promise<T>
 }
 
+export async function apiPatchForm<T>(path: string, form: FormData): Promise<T> {
+  const headers: Record<string, string> = {}
+  const csrf = getCsrfToken()
+  if (csrf) {
+    headers['X-CSRFToken'] = csrf
+  }
+
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    method: 'PATCH',
+    credentials: 'include',
+    headers,
+    body: form,
+    cache: 'no-store',
+  })
+
+  if (!response.ok) {
+    throw await toApiError(response)
+  }
+
+  return response.json() as Promise<T>
+}
+
 export async function apiPatch<T>(path: string, body: unknown): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method: 'PATCH',

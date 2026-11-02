@@ -3,7 +3,7 @@ import type { AppPage } from '../../App'
 import { AnchorSimple, Archive as ArchiveIcon, BookOpen, Briefcase, ChartBar, House, MapTrifold, UsersThree } from '@phosphor-icons/react'
 import { PanelLeft } from 'lucide-react'
 import { MOBILE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery'
-import { ProfileMenu } from './ProfileMenu'
+import { getMediaUrl } from '../../api/client'
 
 const itemsBase: Array<{ key: AppPage; label: string; icon: typeof House }> = [
   { key: 'dashboard', label: 'Tableau de bord', icon: House },
@@ -26,12 +26,6 @@ const adminItem: { key: AppPage; label: string; icon: typeof House } = {
   icon: ArchiveIcon,
 }
 
-const shortcuts: Array<{ key: AppPage; label: string }> = [
-  { key: 'travaux', label: 'Suivi' },
-  { key: 'bac', label: 'Bacs' },
-  { key: 'cp', label: 'Rapports' },
-]
-
 type SidebarProps = {
   activePage: AppPage
   onPageChange: (page: AppPage) => void
@@ -40,6 +34,7 @@ type SidebarProps = {
   canManageUsers?: boolean
   userRoles?: string[]
   userDisplayName?: string
+  userAvatarUrl?: string | null
   isSuperuser?: boolean
 }
 
@@ -73,7 +68,7 @@ function getRoleLabel(userRoles: string[] = []) {
   return matchingRole ? roleMap[matchingRole] : 'Utilisateur'
 }
 
-export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, canManageUsers = false, userRoles = [], userDisplayName, isSuperuser = false }: SidebarProps) {
+export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, canManageUsers = false, userRoles = [], userDisplayName, userAvatarUrl = null, isSuperuser = false }: SidebarProps) {
   const [collapsed, setCollapsed] = useState(false)
   const isMobile = useMediaQuery(MOBILE_QUERY)
   const isMobileOpen = Boolean(mobileOpen)
@@ -81,6 +76,7 @@ export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, c
   const items = getVisibleMenuItems(userRoles, canManageUsers, isSuperuser)
   const profileRoleLabel = getRoleLabel(userRoles)
   const profileName = userDisplayName?.trim() || 'Utilisateur'
+  const profileAvatar = userAvatarUrl ? getMediaUrl(userAvatarUrl) : null
   const profileInitials = profileName
     .split(/\s+/)
     .filter(Boolean)
@@ -171,35 +167,37 @@ export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, c
         </nav>
       </div>
 
-      <div className="sidebar__shortcuts">
-        {!isCollapsed && <span className="sidebar__section-label sidebar__section-label--small">Raccourcis</span>}
-        <div className="sidebar__shortcut-list">
-          {shortcuts.map((shortcut) => (
-            <button
-              key={shortcut.key}
-              type="button"
-              className="sidebar__shortcut"
-              onClick={() => {
-                if (isMobileOpen && onCloseMobile) onCloseMobile()
-                onPageChange(shortcut.key)
-              }}
-              title={isCollapsed ? shortcut.label : undefined}
-            >
-              {!isCollapsed && shortcut.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="sidebar__profile">
-        <div className="sidebar__avatar" aria-label={`Profil de ${profileName}`}>{profileInitials}</div>
+      <button
+        type="button"
+        className="sidebar__profile"
+        aria-label={`Accéder au profil de ${profileName}`}
+        onClick={() => onPageChange('profile')}
+        style={{
+          background: 'transparent',
+          border: 'none',
+          padding: 0,
+          width: '100%',
+          textAlign: 'left',
+          cursor: 'pointer',
+        }}
+      >
+        {profileAvatar ? (
+          <img
+            className="sidebar__avatar sidebar__avatar--image"
+            src={profileAvatar}
+            alt={`Profil de ${profileName}`}
+            title={`Profil de ${profileName}`}
+          />
+        ) : (
+          <div className="sidebar__avatar" aria-label={`Profil de ${profileName}`}>{profileInitials}</div>
+        )}
         {!isCollapsed && (
           <div>
             <small className="sidebar__profile-role">{profileRoleLabel}</small>
             <div className="sidebar__profile-name">{profileName}</div>
           </div>
         )}
-      </div>
+      </button>
     </aside>
     </>
   )

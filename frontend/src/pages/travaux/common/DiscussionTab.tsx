@@ -69,6 +69,7 @@ const EMOJIS_CHANTIER = [
 
 type DiscussionTabProps = {
   marcheId: string
+  currentUserId: number | null
 }
 
 /**
@@ -76,17 +77,18 @@ type DiscussionTabProps = {
  * marché. Les messages sont persistés côté API, donc partagés et conservés
  * au rechargement. Supporte le texte, les photos/fichiers et les émojis.
  */
-export default function DiscussionTab({ marcheId }: DiscussionTabProps) {
+export default function DiscussionTab({ marcheId, currentUserId: currentUserIdProp }: DiscussionTabProps) {
   const [messages, setMessages] = useState<MessageMarcheItem[]>([])
   const [loading, setLoading] = useState(true)
   const [contenu, setContenu] = useState('')
   const [envoi, setEnvoi] = useState(false)
   const [erreur, setErreur] = useState<string | null>(null)
-  const [currentUserId, setCurrentUserId] = useState<number | null>(null)
+  const [currentUserId, setCurrentUserId] = useState<number | null>(currentUserIdProp)
 
   // Pièce jointe en cours
   const [fichier, setFichier] = useState<File | null>(null)
   const [fichierPreview, setFichierPreview] = useState<string | null>(null)
+  const [currentUserAvatar, setCurrentUserAvatar] = useState<string | null>(null)
 
   // Sélecteur d'émojis
   const [showEmoji, setShowEmoji] = useState(false)
@@ -139,9 +141,13 @@ export default function DiscussionTab({ marcheId }: DiscussionTabProps) {
       .then((me) => {
         if (!active) return
         setCurrentUserId(me.user.id)
+        setCurrentUserAvatar(me.user.profile_image ? getMediaUrl(me.user.profile_image) : null)
       })
       .catch(() => {
-        if (active) setCurrentUserId(null)
+        if (active) {
+          setCurrentUserId(null)
+          setCurrentUserAvatar(null)
+        }
       })
 
     return () => {
@@ -517,6 +523,7 @@ export default function DiscussionTab({ marcheId }: DiscussionTabProps) {
 
             // Messages des autres utilisateurs
             const showAvatar = lastInGroup
+            const authorAvatar = m.auteur_profile_image ? getMediaUrl(m.auteur_profile_image) : null
             return (
               <div key={m.id} className="discussion-message">
                 <div className="discussion-row-inner is-other" style={{ display: 'flex', gap: 8, alignItems: 'flex-end' }}>
@@ -532,7 +539,18 @@ export default function DiscussionTab({ marcheId }: DiscussionTabProps) {
                       alignSelf: 'flex-end',
                     }}
                   >
-                    {showAvatar ? initiales(m.auteur_nom) : ''}
+                    {showAvatar ? (
+                      authorAvatar ? (
+                        <img
+                          src={authorAvatar}
+                          alt={m.auteur_nom}
+                          className="discussion-avatar discussion-avatar--image"
+                          style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }}
+                        />
+                      ) : (
+                        initiales(m.auteur_nom)
+                      )
+                    ) : ''}
                   </div>
 
                   <div className="discussion-content">

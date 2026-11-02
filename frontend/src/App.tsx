@@ -79,6 +79,7 @@ type AppUser = {
   email?: string
   first_name?: string
   last_name?: string
+  profile_image?: string | null
   is_superuser: boolean
   is_project_manager?: boolean
   roles: string[]
@@ -234,7 +235,7 @@ function App() {
     const isProjectManager = currentUser.roles.includes('chef_de_projet')
     const isAdmin = currentUser.roles.includes('admin') || currentUser.roles.includes('superadmin')
 
-    if (isProjectManager && !isAdmin && !['dashboard', 'travaux', 'cartographie', 'notifications'].includes(route.page)) {
+    if (isProjectManager && !isAdmin && !['dashboard', 'travaux', 'cartographie', 'notifications', 'profile'].includes(route.page)) {
       navigate({ page: 'dashboard', tab: null })
     }
   }, [currentUser, route.page, navigate])
@@ -319,6 +320,7 @@ function App() {
               .join(' ') || currentUser.username
           : 'Utilisateur'
       }
+      userAvatarUrl={currentUser?.profile_image ?? null}
       isSuperuser={currentUser?.is_superuser ?? false}
     >
       <AppRoutes

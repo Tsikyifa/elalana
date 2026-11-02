@@ -1037,7 +1037,7 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
             <span className="small text-muted">{filteredGroups.reduce((s, g) => s + g.items.length, 0)} marché(s) affiché(s)</span>
           </div>
           {canManageProgress && (
-            <div style={{ display: 'flex', gap: 8 }}>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               {(isAdmin || isSuperuser) && (
                 <button
                   type="button"

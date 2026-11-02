@@ -703,15 +703,6 @@ class CurrentUserView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request):
-        # ============ DEBUG 3 ============
-        print("=" * 60)
-        print("=== /auth/me/ CALLED ===")
-        print("COOKIES REÇUS:", dict(request.COOKIES))
-        print("request.user:", request.user.username if request.user.is_authenticated else "anon", "| ID:", getattr(request.user, 'id', None))
-        print("=" * 60)
-        # ============ FIN DEBUG 3 ============
-
-        # HTTP cache control to avoid stale responses being reused
         response = Response()
         response['Cache-Control'] = 'no-cache, no-store, must-revalidate, private'
         response['Pragma'] = 'no-cache'
@@ -731,6 +722,11 @@ class CurrentUserView(APIView):
             if canonical is not None and canonical not in roles:
                 roles.append(canonical)
 
+        profile = getattr(user, 'profile', None)
+        profile_image = None
+        if profile is not None and getattr(profile, 'profile_image', None):
+            profile_image = profile.profile_image.url
+
         response.data = {
             'user': {
                 'id': user.id,
@@ -743,6 +739,7 @@ class CurrentUserView(APIView):
                 'is_project_manager': is_project_manager_user(user),
                 'is_active': user.is_active,
                 'roles': roles,
+                'profile_image': profile_image,
             },
             'can_manage_users': user.is_superuser or is_admin_like_user(user),
         }
@@ -799,6 +796,7 @@ class NotificationViewSet(mixins.DestroyModelMixin, viewsets.ReadOnlyModelViewSe
 @method_decorator(never_cache, name='dispatch')
 class UserManagementView(APIView):
     permission_classes = [permissions.IsAuthenticated]
+    parser_classes = [parsers.MultiPartParser, parsers.FormParser, parsers.JSONParser]
 
     def get(self, request):
         if not (request.user.is_superuser or is_admin_like_user(request.user)):
@@ -905,9 +903,6 @@ class UserManagementView(APIView):
         return response
 
     def patch(self, request, user_id=None):
-        if not (request.user.is_superuser or is_admin_like_user(request.user)):
-            raise PermissionDenied('Accès réservé au superutilisateur ou à l’admin.')
-
         if user_id is None:
             return Response({'detail': 'Identifiant utilisateur requis.'}, status=400)
 
@@ -915,7 +910,13 @@ class UserManagementView(APIView):
         if target_user is None:
             return Response({'detail': 'Utilisateur introuvable.'}, status=404)
 
-        if 'is_active' in request.data:
+        can_manage_user = request.user.is_superuser or is_admin_like_user(request.user)
+        is_self_update = target_user.pk == request.user.pk
+
+        if not (can_manage_user or is_self_update):
+            raise PermissionDenied('Accès réservé au superutilisateur, à l’admin ou à votre propre compte.')
+
+        if 'is_active' in request.data and can_manage_user:
             new_is_active = bool(request.data['is_active'])
             if target_user.pk == request.user.pk and not new_is_active:
                 return Response({'detail': 'Vous ne pouvez pas désactiver votre propre compte.'}, status=400)
@@ -930,7 +931,25 @@ class UserManagementView(APIView):
         if 'email' in request.data:
             target_user.email = str(request.data['email'] or '').strip()
 
-        if 'roles' in request.data or 'role' in request.data:
+        if 'phone_number' in request.data and (can_manage_user or is_self_update):
+            from .models import UserProfile
+            profile, _ = UserProfile.objects.get_or_create(user=target_user)
+            profile.phone_number = str(request.data.get('phone_number') or '').strip() or None
+            profile.save()
+
+        if 'profile_image' in request.FILES and (can_manage_user or is_self_update):
+            from .models import UserProfile
+            profile, _ = UserProfile.objects.get_or_create(user=target_user)
+            profile.profile_image = request.FILES['profile_image']
+            profile.save()
+
+        if 'password' in request.data and is_self_update:
+            new_password = str(request.data.get('password') or '').strip()
+            if len(new_password) < 4:
+                return Response({'detail': 'Le mot de passe doit comporter au moins 4 caractères.'}, status=400)
+            target_user.set_password(new_password)
+
+        if (('roles' in request.data or 'role' in request.data) and can_manage_user):
             raw_roles = request.data.get('roles') or request.data.get('role') or []
             if isinstance(raw_roles, str):
                 raw_roles = [raw_roles]
@@ -953,12 +972,17 @@ class UserManagementView(APIView):
             if canonical is not None and canonical not in user_roles:
                 user_roles.append(canonical)
 
+        from .models import UserProfile
+        profile = UserProfile.objects.filter(user=target_user).first()
+
         response = Response({
             'id': target_user.id,
             'username': target_user.username,
             'email': target_user.email,
             'first_name': target_user.first_name,
             'last_name': target_user.last_name,
+            'phone_number': profile.phone_number if profile else None,
+            'profile_image': profile.profile_image.url if profile and profile.profile_image else None,
             'is_active': target_user.is_active,
             'is_staff': target_user.is_staff,
             'is_superuser': target_user.is_superuser,

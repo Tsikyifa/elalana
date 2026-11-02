@@ -151,6 +151,8 @@ class PasswordResetCode(models.Model):
 class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
     phone_number = models.CharField(max_length=20, blank=True, null=True, verbose_name="Numéro de téléphone")
+    profile_image = models.ImageField(upload_to='profile_photos/', blank=True, null=True, verbose_name='Photo de profil')
 
     def __str__(self):
         return f"Profile de {self.user.username}"
+
