@@ -66,6 +66,7 @@ urlpatterns = [
     path("api/",include('apitp.urls')),
     path("api/", include(archive_router.urls)),
     path("api/", include(route_router.urls)),
+    path("api/agents/", include('agents.urls')),
 
     path("travaux/",include('travaux.urls')),
      # 🔥 AJOUT IMPORTANT
