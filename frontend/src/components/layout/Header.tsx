@@ -3,7 +3,7 @@ import * as XLSX from 'xlsx'
 import jsPDF from 'jspdf'
 import autoTable from 'jspdf-autotable'
 import type { AppPage } from '../../App'
-import { Bell, SignOut, List, Check, X, DownloadSimple, FileXls, FilePdf, WarningCircle } from '@phosphor-icons/react'
+import { Bell, SignOut, List, Check, X, CheckCircle, DownloadSimple, FileXls, FilePdf, WarningCircle } from '@phosphor-icons/react'
 import {
   fetchNotifications,
   fetchUnreadNotificationsCount,
@@ -17,6 +17,7 @@ import { fetchMarches, fetchBacs, fetchConventionProgramme } from '../../api/tra
 import { fetchUserManagement } from '../../api/users.api'
 import { ProfileMenu } from './ProfileMenu'
 import { buildHash } from '../../routes/hashRoute'
+import { MOBILE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery'
 
 const NOTIFICATION_POLL_MS = 5000
 
@@ -29,7 +30,8 @@ const pageTitles: Record<AppPage, string> = {
   cp: 'Conventions programme',
   users: 'Gestion des utilisateurs',
   notifications: 'Notifications',
-  archives : 'Archives'
+  archives: 'Archives',
+  agent: 'Assistant IA ELALANA',
 }
 
 type HeaderProps = {
@@ -42,6 +44,7 @@ type HeaderProps = {
 }
 
 export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobileSidebar, isAdmin = false, isSuperuser = false }: HeaderProps) {
+  const isMobile = useMediaQuery(MOBILE_QUERY)
   const [notifications, setNotifications] = useState<NotificationItem[]>([])
   const [unreadCount, setUnreadCount] = useState(0)
   const [isOpen, setIsOpen] = useState(false)
@@ -55,6 +58,8 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
   })
   const [isExporting, setIsExporting] = useState(false)
   const [retardModal, setRetardModal] = useState<NotificationItem | null>(null)
+  const [agentToast, setAgentToast] = useState<string | null>(null)
+  const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false)
 
   const seenNotificationIdsRef = useRef<Set<number>>(new Set())
   const isInitialLoadRef = useRef(true)
@@ -119,6 +124,19 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
     }
     window.addEventListener('marche:retard', handleMarcheRetard as EventListener)
 
+    // Écouter les décisions IA approuvées → recharger les notifs + toast
+    const handleAgentApproved = (event: CustomEvent) => {
+      const { marcheTitle } = event.detail as { marcheTitle?: string }
+      void loadNotifications()
+      setAgentToast(
+        marcheTitle
+          ? `✓ Chef de projet notifié — ${marcheTitle}`
+          : '✓ Chef de projet notifié avec succès.'
+      )
+      window.setTimeout(() => setAgentToast(null), 4500)
+    }
+    window.addEventListener('agent:decision_approved', handleAgentApproved as EventListener)
+
     // Close dropdown menus when clicking outside
     const handleClickOutside = () => {
       setExportMenuOpen(false)
@@ -133,6 +151,7 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
       document.removeEventListener('visibilitychange', onVisibilityChange)
       document.removeEventListener('click', handleClickOutside)
       window.removeEventListener('marche:retard', handleMarcheRetard as EventListener)
+      window.removeEventListener('agent:decision_approved', handleAgentApproved as EventListener)
     }
   }, [])
 
@@ -668,11 +687,132 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
         <ProfileMenu />
 
         <div className="app-header__actions">
-          <button type="button" className="app-header__logout" onClick={onLogout} aria-label="Se déconnecter" title="Se déconnecter">
+          <button 
+            type="button" 
+            className="app-header__logout" 
+            onClick={() => setLogoutConfirmOpen(true)} 
+            aria-label="Se déconnecter" 
+            title="Se déconnecter"
+            style={{ display: isMobile ? 'none' : 'flex' }}
+          >
             <SignOut size={17} />
           </button>
         </div>
       </div>
+
+      {logoutConfirmOpen && onLogout && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(15, 23, 42, 0.52)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 20,
+            zIndex: 2000,
+          }}
+          onClick={() => setLogoutConfirmOpen(false)}
+        >
+          <div
+            style={{
+              width: '100%',
+              maxWidth: 420,
+              background: 'var(--panel)',
+              border: '1px solid var(--border)',
+              borderRadius: 18,
+              padding: 20,
+              boxShadow: 'var(--shadow-md)',
+            }}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div style={{ display: 'grid', gap: 8, marginBottom: 18 }}>
+              <div style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-strong)' }}>Déconnexion</div>
+              <div style={{ color: 'var(--muted)', lineHeight: 1.5 }}>
+                Voulez-vous vraiment vous déconnecter ?
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                onClick={() => setLogoutConfirmOpen(false)}
+                style={{
+                  border: '1px solid var(--border)',
+                  background: 'transparent',
+                  color: 'var(--text)',
+                  borderRadius: 10,
+                  padding: '10px 14px',
+                  cursor: 'pointer',
+                  fontWeight: 600,
+                }}
+              >
+                Annuler
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setLogoutConfirmOpen(false)
+                  onLogout()
+                }}
+                style={{
+                  background: 'var(--danger)',
+                  color: '#fff',
+                  border: 'none',
+                  borderRadius: 10,
+                  padding: '10px 14px',
+                  cursor: 'pointer',
+                  fontWeight: 700,
+                }}
+              >
+                Oui, me déconnecter
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Toast de confirmation — décision IA approuvée, chef de projet notifié */}
+      {agentToast && (
+        <div
+          style={{
+            position: 'fixed',
+            bottom: 24,
+            right: 24,
+            zIndex: 99998,
+            background: 'var(--panel)',
+            border: '1px solid var(--border)',
+            borderLeft: '4px solid var(--success)',
+            borderRadius: 10,
+            padding: '12px 18px',
+            boxShadow: 'var(--shadow-md)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 10,
+            minWidth: 280,
+            maxWidth: 380,
+            animation: 'fadeInUp 0.25s ease',
+          }}
+        >
+          <CheckCircle size={18} weight="fill" style={{ color: 'var(--success)', flexShrink: 0 }} />
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-strong)' }}>
+              Notification envoyée
+            </div>
+            <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>
+              {agentToast}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setAgentToast(null)}
+            style={{ marginLeft: 'auto', background: 'none', border: 'none', color: 'var(--muted)', cursor: 'pointer', padding: 2, flexShrink: 0 }}
+            aria-label="Fermer"
+          >
+            ×
+          </button>
+        </div>
+      )}
 
       {/* Modal de notification de retard */}
       {retardModal && (

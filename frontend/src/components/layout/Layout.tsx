@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Header } from './Header'
 import { Sidebar } from './Sidebar'
+import { AgentChatWidget } from '../AgentChatWidget'
 import type { ReactNode } from 'react'
 import type { AppPage } from '../../App'
 import { MOBILE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery'
@@ -51,6 +52,7 @@ export function Layout({ children, activePage, onPageChange, onLogout, canManage
         userDisplayName={userDisplayName}
         userAvatarUrl={userAvatarUrl}
         isSuperuser={isSuperuser}
+        onLogout={onLogout}
       />
       <div className="layout-content">
         <Header
@@ -63,6 +65,7 @@ export function Layout({ children, activePage, onPageChange, onLogout, canManage
         />
         <main>{children}</main>
       </div>
+      {activePage !== 'agent' && <AgentChatWidget />}
     </div>
   )
 }

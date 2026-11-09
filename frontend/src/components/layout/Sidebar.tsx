@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import type { AppPage } from '../../App'
-import { AnchorSimple, Archive as ArchiveIcon, BookOpen, Briefcase, ChartBar, House, MapTrifold, UsersThree } from '@phosphor-icons/react'
+import { AnchorSimple, Archive as ArchiveIcon, BookOpen, Briefcase, ChartBar, House, MapTrifold, SignOut, UsersThree } from '@phosphor-icons/react'
 import { PanelLeft } from 'lucide-react'
 import { MOBILE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery'
 import { getMediaUrl } from '../../api/client'
@@ -36,6 +36,7 @@ type SidebarProps = {
   userDisplayName?: string
   userAvatarUrl?: string | null
   isSuperuser?: boolean
+  onLogout?: () => void
 }
 
 function getVisibleMenuItems(userRoles: string[] = [], canManageUsers: boolean, isSuperuser: boolean = false) {
@@ -68,8 +69,9 @@ function getRoleLabel(userRoles: string[] = []) {
   return matchingRole ? roleMap[matchingRole] : 'Utilisateur'
 }
 
-export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, canManageUsers = false, userRoles = [], userDisplayName, userAvatarUrl = null, isSuperuser = false }: SidebarProps) {
+export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, canManageUsers = false, userRoles = [], userDisplayName, userAvatarUrl = null, isSuperuser = false, onLogout }: SidebarProps) {
   const [collapsed, setCollapsed] = useState(false)
+  const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false)
   const isMobile = useMediaQuery(MOBILE_QUERY)
   const isMobileOpen = Boolean(mobileOpen)
   const [brandHovered, setBrandHovered] = useState(false)
@@ -198,7 +200,105 @@ export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, c
           </div>
         )}
       </button>
+
+      {/* Bouton de déconnexion - seulement sur mobile */}
+      {isMobile && onLogout && (
+        <button
+          type="button"
+          onClick={() => setLogoutConfirmOpen(true)}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 12,
+            padding: '12px 16px',
+            margin: '0 12px 12px',
+            background: 'rgba(201, 77, 77, 0.1)',
+            border: '1px solid rgba(201, 77, 77, 0.3)',
+            borderRadius: 8,
+            color: '#f87171',
+            fontSize: 14,
+            fontWeight: 600,
+            cursor: 'pointer',
+            width: 'calc(100% - 24px)',
+          }}
+        >
+          <SignOut size={18} weight="bold" />
+          <span>Se déconnecter</span>
+        </button>
+      )}
     </aside>
+
+    {logoutConfirmOpen && onLogout && (
+      <div
+        style={{
+          position: 'fixed',
+          inset: 0,
+          background: 'rgba(15, 23, 42, 0.52)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: 20,
+          zIndex: 2000,
+        }}
+        onClick={() => setLogoutConfirmOpen(false)}
+      >
+        <div
+          style={{
+            width: '100%',
+            maxWidth: 420,
+            background: 'var(--panel)',
+            border: '1px solid var(--border)',
+            borderRadius: 18,
+            padding: 20,
+            boxShadow: 'var(--shadow-md)',
+          }}
+          onClick={(event) => event.stopPropagation()}
+        >
+          <div style={{ display: 'grid', gap: 8, marginBottom: 18 }}>
+            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-strong)' }}>Déconnexion</div>
+            <div style={{ color: 'var(--muted)', lineHeight: 1.5 }}>
+              Voulez-vous vraiment vous déconnecter ?
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => setLogoutConfirmOpen(false)}
+              style={{
+                border: '1px solid var(--border)',
+                background: 'transparent',
+                color: 'var(--text)',
+                borderRadius: 10,
+                padding: '10px 14px',
+                cursor: 'pointer',
+                fontWeight: 600,
+              }}
+            >
+              Annuler
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setLogoutConfirmOpen(false)
+                onLogout()
+              }}
+              style={{
+                background: 'var(--danger)',
+                color: '#fff',
+                border: 'none',
+                borderRadius: 10,
+                padding: '10px 14px',
+                cursor: 'pointer',
+                fontWeight: 700,
+              }}
+            >
+              Oui, me déconnecter
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
     </>
   )
 }

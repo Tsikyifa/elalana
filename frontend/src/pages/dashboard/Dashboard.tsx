@@ -17,6 +17,7 @@ import {
 } from '@phosphor-icons/react'
 import { fetchDashboardStats, fetchMarches } from '../../api/travaux.api'
 import type { DashboardStatsResponse, MarcheItem } from '../../types/travaux'
+import { AgentRecommendationsCard } from '../../components/AgentRecommendationsCard'
 
 type PeriodFilter = 'mois' | 'trimestre' | 'annee' | 'tout'
 
@@ -771,45 +772,7 @@ export function Dashboard({ userRoles = [] }: DashboardProps) {
             </table>
           </div>
 
-          <aside className="panel">
-            <div className="panel-header">
-              <div className="panel-header__title">
-                <span className="panel-header__icon"><CheckCircle size={15} weight="regular" /></span>
-                <h2>Indicateur de passation (AUC)</h2>
-              </div>
-            </div>
-
-            <div className="auc-box">
-              <div>
-                <strong>{stats?.auc_stats.obtenues ?? 0}</strong>
-                <span>AUC obtenues</span>
-              </div>
-              <div>
-                <strong>{stats?.auc_stats.en_attente ?? 0}</strong>
-                <span>En attente</span>
-              </div>
-            </div>
-
-            <div className="progress-wrap">
-              <div className="progress-labels">
-                <span>Progression des validations</span>
-                <strong>{aucProgress}%</strong>
-              </div>
-              <div className="progress-bar">
-                <span style={{ width: `${Math.min(aucProgress, 100)}%` }} />
-              </div>
-            </div>
-
-            <div className="alert-list">
-              {alerts.length === 0 ? (
-                <div className="alert-item">Aucune alerte en cours.</div>
-              ) : (
-                alerts.map((alert, idx) => (
-                  <div key={idx} className="alert-item">{alert}</div>
-                ))
-              )}
-            </div>
-          </aside>
+          <AgentRecommendationsCard />
         </div>
       )}
     </section>

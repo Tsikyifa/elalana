@@ -1,5 +1,6 @@
 @import './styles/variables.css';
 @import './styles/components.css';
+@import './components/AgentRecommendationsCard.css';
 
 :root {
   font-family: Inter, 'Segoe UI', sans-serif;

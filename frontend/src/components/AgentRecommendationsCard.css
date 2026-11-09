@@ -1,0 +1,134 @@
+/* =========================================================================
+   AgentRecommendationsCard.css - Assistant IA ELALANA
+   Style sobre et intégré aligné sur le thème institutionnel MTP
+   ========================================================================= */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.agent-recommendations-panel {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.agent-audit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  background: var(--panel) !important;
+  color: var(--text) !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.agent-audit-btn:hover:not(:disabled) {
+  background: var(--hover) !important;
+  border-color: var(--border-strong) !important;
+}
+
+.agent-audit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.agent-spin {
+  animation: agentSpin 0.8s linear infinite;
+}
+
+@keyframes agentSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Alerte de confirmation d'action */
+.agent-feedback-alert {
+  margin: 0.5rem 0 1rem;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.20);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--success);
+}
+
+/* Cellules du tableau */
+.agent-target-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.agent-target-name {
+  font-size: 0.88rem;
+  color: var(--text-strong);
+  font-weight: 700;
+}
+
+.agent-target-sub {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.agent-reasoning-cell {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.agent-action-cell {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-strong);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.agent-titulaire-cell {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Boutons d'action dans le tableau */
+.agent-actions-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.agent-btn-sm {
+  padding: 4px 10px !important;
+  font-size: 0.75rem !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+}
+
+.agent-btn-icon {
+  padding: 4px 8px !important;
+  font-size: 0.75rem !important;
+  border-radius: 6px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--muted) !important;
+  text-decoration: none !important;
+}
+
+.agent-btn-icon:hover {
+  color: var(--text) !important;
+  background: var(--hover) !important;
+}

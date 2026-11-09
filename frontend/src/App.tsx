@@ -240,13 +240,115 @@ function App() {
     }
   }, [currentUser, route.page, navigate])
 
-  if (session === 'checking') return null
-
-  if (
-    session === 'anonymous' ||
+  const isAuthRoute =
     route.page === LOGIN_PAGE ||
     route.page === REGISTER_PAGE ||
     route.page === FORGOT_PASSWORD_PAGE
+
+  if (session === 'checking') {
+    if (currentUser || isAuthRoute) {
+      if (isAuthRoute) {
+        if (route.page === FORGOT_PASSWORD_PAGE) {
+          return (
+            <ForgotPassword
+              onNavigateLogin={() => navigate({ page: LOGIN_PAGE, tab: null })}
+            />
+          )
+        }
+
+        if (route.page === REGISTER_PAGE) {
+          return (
+            <Register
+              onNavigateLogin={() => navigate({ page: LOGIN_PAGE, tab: null })}
+            />
+          )
+        }
+
+        return (
+          <Login
+            onNavigateRegister={() => navigate({ page: REGISTER_PAGE, tab: null })}
+            onNavigateForgotPassword={() => navigate({ page: FORGOT_PASSWORD_PAGE, tab: null })}
+            onLogin={async () => {
+              const requestId = ++authRequestIdRef.current
+              debugAuth('onLogin start', { requestId })
+
+              setCurrentUser(null)
+              setSession('checking')
+              window.localStorage.setItem(AUTH_STORAGE_KEY, 'authenticated')
+
+              try {
+                const data = await fetchCurrentUser()
+                if (requestId !== authRequestIdRef.current) {
+                  debugAuth('onLogin stale response ignored', { requestId })
+                  return
+                }
+                const user = data.user ?? null
+                debugAuth('onLogin /auth/me/ success', { user })
+                setCurrentUser(user)
+                setSession('authenticated')
+              } catch (error) {
+                debugAuth('onLogin /auth/me/ error', {
+                  error: error instanceof Error ? error.message : String(error),
+                })
+                if (requestId !== authRequestIdRef.current) return
+                window.localStorage.setItem(AUTH_STORAGE_KEY, 'anonymous')
+                setCurrentUser(null)
+                setSession('anonymous')
+              }
+            }}
+          />
+        )
+      }
+
+      return (
+        <Layout
+          activePage={route.page}
+          onPageChange={handlePageChange}
+          onLogout={handleLogout}
+          canManageUsers={Boolean(
+            currentUser?.is_superuser || currentUser?.roles.includes('admin'),
+          )}
+          userRoles={currentUser?.roles ?? []}
+          userDisplayName={
+            currentUser
+              ? [currentUser.first_name, currentUser.last_name]
+                  .filter(Boolean)
+                  .join(' ') || currentUser.username
+              : 'Utilisateur'
+          }
+          userAvatarUrl={currentUser?.profile_image ?? null}
+          isSuperuser={currentUser?.is_superuser ?? false}
+        >
+          <AppRoutes
+            route={route}
+            onNavigate={navigate}
+            userRoles={currentUser?.roles ?? []}
+            isSuperuser={currentUser?.is_superuser ?? false}
+          />
+        </Layout>
+      )
+    }
+
+    return (
+      <div
+        style={{
+          minHeight: '100vh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: 'var(--muted)',
+          background: 'var(--page-bg)',
+          fontWeight: 600,
+        }}
+      >
+        Chargement...
+      </div>
+    )
+  }
+
+  if (
+    session === 'anonymous' ||
+    isAuthRoute
   ) {
     if (route.page === FORGOT_PASSWORD_PAGE) {
       return (

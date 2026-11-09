@@ -9,6 +9,7 @@ import { UserManagementPage } from '../pages/users/UserManagementPage'
 import { NotificationsPage } from '../pages/notifications/NotificationsPage'
 import { ArchivesPage } from '../pages/archives/ArchivesPage'
 import { ProfilePage } from '../pages/profile/ProfilePage'
+import { AgentChatWidget } from '../components/AgentChatWidget'
 import type { Route } from './hashRoute'
 
 type AppRoutesProps = {
@@ -23,7 +24,7 @@ function isPageAllowedForUser(page: Route['page'], userRoles: string[] = [], isS
   const isAdmin = userRoles.includes('admin') || userRoles.includes('superadmin') || isSuperuser
 
   if (isProjectManager && !isAdmin) {
-    return ['dashboard', 'travaux', 'cartographie', 'notifications', 'profile'].includes(page)
+    return ['dashboard', 'travaux', 'cartographie', 'notifications', 'profile', 'agent'].includes(page)
   }
 
   if (page === 'profile') {
@@ -67,6 +68,8 @@ export function AppRoutes({ route, userRoles = [], isSuperuser = false }: AppRou
       return <NotificationsPage />
     case 'archives':
       return <ArchivesPage />
+    case 'agent':
+      return <AgentChatWidget variant="page" />
     default:
       return <Dashboard />
   }
