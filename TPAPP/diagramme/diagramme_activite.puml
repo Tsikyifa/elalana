@@ -1,0 +1,111 @@
+@startuml ELALANA_Activite_Suivi_Travaux_OS
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI", Arial, sans-serif
+skinparam defaultFontSize 11
+skinparam ActivityBorderColor #2C3E50
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #2C3E50
+skinparam ActivityDiamondBackgroundColor #F8F9FA
+skinparam ArrowColor #2C3E50
+skinparam SwimlaneBorderColor #BDC3C7
+skinparam SwimlaneTitleFontColor #2C3E50
+skinparam SwimlaneTitleFontStyle bold
+skinparam NoteBackgroundColor #FEF9E7
+skinparam NoteBorderColor #F39C12
+
+title Diagramme d'Activité : Cycle de Suivi d'un Marché Routier et Gestion des Ordres de Service (OS)
+
+|#EBF5FB|Chef de Projet / Contrôleur Terrain|
+|#FEFDE8|Système ELALANA (Plateforme Web)|
+|#EAFAF1|Direction Régionale (DRTP) / DSI|
+
+|Direction Régionale (DRTP) / DSI|
+start
+:Création et configuration du marché routier\n(Code marché, axe, tronçons PK, montant, entreprise);
+:Délivrance de l'Ordre de Service (OS) de Commencement\n(Fixe la date de démarrage officielle et le délai contractuel);
+
+|Système ELALANA (Plateforme Web)|
+:Enregistre le marché et l'OS initial;
+:Initialise le calendrier contractuel et la date d'échéance prévisionnelle;
+:Active la surveillance du marché sur la Cartographie et le Dashboard;
+
+|Chef de Projet / Contrôleur Terrain|
+repeat
+    :Visite d'inspection sur le chantier routier;
+    :Constat contradictoire des travaux réalisés\n(Métrés, couches de chaussée, ouvrages d'art);
+    :Connexion à ELALANA et saisie du Relevé d'Avancement\n(% physique, % financier, observations, photos du site);
+
+    |Système ELALANA (Plateforme Web)|
+    :Vérifie la cohérence des bornes PK et des pourcentages;
+    :Calcule le Délai Consommé (%) en intégrant les OS actifs;
+    :Compare Avancement Physique (%) vs Délai Consommé (%);
+
+    if (Écart entre Physique et Temporel ?) then (Physique >= Temporel)
+        :Affecte le statut "CONFORME";
+        :Affiche la jauge en VERT sur le Dashboard;
+    else (Physique < Temporel - Retard détecté)
+        :Affecte le statut "RETARD";
+        :Affiche la jauge en ROUGE avec indicateur d'alerte;
+        :Génère une Notification d'Alerte Retard automatique;
+        
+        |Direction Régionale (DRTP) / DSI|
+        :Consulte l'alerte de retard sur la plateforme;
+        :Analyse les causes (intempéries cycloniques, aléas géotechniques, défaillance entreprise);
+        
+        if (Décision d'arbitrage ?) then (Suspension légitime du chantier)
+            :Émet un Ordre de Service (OS) d'Arrêt des travaux;
+            
+            |Système ELALANA (Plateforme Web)|
+            :Passe le statut du marché à "SUSPENDU";
+            :Gèle le décompte des jours consommés;
+            
+            |Chef de Projet / Contrôleur Terrain|
+            :Attente de la levée des contraintes terrain;
+            
+            |Direction Régionale (DRTP) / DSI|
+            :Émet un Ordre de Service (OS) de Reprise des travaux;
+            
+            |Système ELALANA (Plateforme Web)|
+            :Réactive le décompte du calendrier;
+            :Recalcule la date de fin prévisionnelle au prorata de l'arrêt;
+        else if (Avenant contractuel accordé) then (Prorogation de délai)
+            |Direction Régionale (DRTP) / DSI|
+            :Enregistre un Avenant de Délai / Budget;
+            
+            |Système ELALANA (Plateforme Web)|
+            :Actualise le délai global effectif et le montant révisé;
+        else (Retard injustifié)
+            |Direction Régionale (DRTP) / DSI|
+            :Émet un ordre de rappel ou applique les pénalités contractuelles;
+        endif
+    endif
+
+    |Chef de Projet / Contrôleur Terrain|
+repeat while (Avancement physique < 100% ?) is (Travaux en cours)
+-> Travaux terminés (100%);
+
+:Organisation de la visite de Réception Provisoire;
+
+|Direction Régionale (DRTP) / DSI|
+:Inspection des ouvrages réalisés avec l'entreprise et la DRTP;
+
+if (Présence de malfaçons ou réserves ?) then (Oui - Réserves émises)
+    :Rédaction du procès-verbal avec réserves;
+    |Chef de Projet / Contrôleur Terrain|
+    :Supervision de la levée des réserves par l'entreprise;
+    |Direction Régionale (DRTP) / DSI|
+    :Validation de la levée des réserves;
+else (Non - Travaux conformes)
+endif
+
+:Prononciation de la Réception Définitive des travaux;
+
+|Système ELALANA (Plateforme Web)|
+:Passe le marché au statut "ACHEVÉ";
+:Génère le rapport de clôture récapitulatif (PDF / Excel);
+:Sauvegarde l'historique complet dans le module des Archives;
+
+stop
+
+@enduml
+

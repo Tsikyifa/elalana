@@ -1,0 +1,80 @@
+@startuml ELALANA_Sequence_Assistant_IA
+autonumber
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName "Segoe UI", Arial, sans-serif
+skinparam defaultFontSize 11
+skinparam ArrowColor #2C3E50
+skinparam ActorBorderColor #2C3E50
+skinparam ActorBackgroundColor #ECF0F1
+skinparam ParticipantBorderColor #2C3E50
+skinparam ParticipantBackgroundColor #F8F9FA
+skinparam SequenceLifeLineBorderColor #7F8C8D
+skinparam SequenceGroupBorderColor #27AE60
+skinparam SequenceGroupBackgroundColor #EAFAF1
+skinparam NoteBackgroundColor #FEF9E7
+skinparam NoteBorderColor #F39C12
+
+title Diagramme de Séquence : Traitement d'une Requête par le Système Multi-Agents IA
+
+actor "Décideur / Ingénieur" as User #LightBlue
+boundary "Widget Chat\n(AgentChatWidget.tsx)" as UI #White
+control "API QueryAgent\n(AgentQueryView)" as View #White
+entity "Superviseur IA\n(QueryAgent)" as Supervisor #White
+entity "Extracteur NLU\n(EntityExtractor)" as NLU #White
+collections "Agents Spécialisés\n(Budget / Retard / Alerte / Bac)" as Agents #White
+database "Base de Données\n(PostgreSQL ORM)" as DB #White
+
+== 1. Transmission de la Requête en Langage Naturel ==
+
+User -> UI : Saisit la question :\n"Quels sont les marchés en retard sur la RN7 ?"
+activate UI
+UI -> View : POST /api/agents/query/\n{"question": "Quels sont les marchés en retard sur la RN7 ?"}
+activate View
+
+View -> Supervisor : traiter_requete(question)
+activate Supervisor
+
+== 2. Analyse Syntaxique et Extraction d'Entités (NLU Local) ==
+
+Supervisor -> NLU : extraire_entites(texte)
+activate NLU
+NLU -> NLU : Détection intention : [RETARD, MARCHE]
+NLU -> NLU : Détection entité axe : "RN7" -> Code "RN 7"
+NLU -> NLU : Normalisation des filtres et critères
+NLU --> Supervisor : Entités extraites (Intention: RETARD, Axe: "RN 7")
+deactivate NLU
+
+== 3. Routage Dynamique vers l'Agent Métier Compétent ==
+
+Supervisor -> Supervisor : Sélectionne l'agent adéquat :\nRetardAgent (ou QueryAgent spécialisé)
+
+Supervisor -> Agents : RetardAgent.executer(filtres={"axe": "RN 7"})
+activate Agents
+
+Agents -> DB : Requête ORM optimisée :\nMarche.objects.filter(axe__nom="RN 7")\n.select_related('axe').prefetch_related('avancement_set', 'os_set')
+activate DB
+DB --> Agents : Liste des marchés sur la RN7 avec historique
+deactivate DB
+
+Agents -> Agents : Parcourt chaque marché :\n- Récupère dernier avancement\n- Calcule délai consommé dynamique\n- Filtre les chantiers ayant Statut == "RETARD"
+Agents -> Agents : Génère synthèse statistique et liste structurée
+
+Agents --> Supervisor : Résultats structurés (JSON formaté + métriques)
+deactivate Agents
+
+Supervisor -> Supervisor : Formate la réponse globale :\n- Message texte convivial\n- Données pour cartes UI (jauges, badges, liens directs)\n- Suggestions contextuelles de rebond (chips)
+
+Supervisor --> View : Payload complet de réponse
+deactivate Supervisor
+View --> UI : 200 OK + JSON réponse IA (< 100 ms)
+deactivate View
+
+== 4. Rendu Interactif Côté Client ==
+
+UI -> UI : Instancie les composants interactifs :\n- Bulle conversationnelle agent\n- Cartes marchés cliquables avec jauges colorées\n- Bouton "Fiche marché" et bouton "Voir sur carte"\n- Chips de suggestions rapides
+UI --> User : Affichage de la réponse enrichie
+deactivate UI
+
+@enduml
+

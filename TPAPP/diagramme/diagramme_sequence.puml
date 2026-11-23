@@ -1,0 +1,124 @@
+@startuml ELALANA_Sequence_Avancement
+autonumber
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName "Segoe UI", Arial, sans-serif
+skinparam defaultFontSize 11
+skinparam ArrowColor #2C3E50
+skinparam ActorBorderColor #2C3E50
+skinparam ActorBackgroundColor #ECF0F1
+skinparam ParticipantBorderColor #2C3E50
+skinparam ParticipantBackgroundColor #F8F9FA
+skinparam SequenceLifeLineBorderColor #7F8C8D
+skinparam SequenceGroupBorderColor #2980B9
+skinparam SequenceGroupBackgroundColor #EDF2F7
+skinparam NoteBackgroundColor #FEF9E7
+skinparam NoteBorderColor #F39C12
+
+title Diagramme de Séquence : Saisie d'un Avancement et Calcul Dynamique du Retard
+
+actor "Chef de Projet\n(Terrain / DRTP)" as User #LightBlue
+boundary "Interface Web\n(React 19 / Vite)" as UI #White
+control "Middleware Auth\n(JWT & Cookies)" as Auth #White
+control "API REST Django\n(AvancementViewSet)" as API #White
+entity "Service Métier\n(Calculateur Situation)" as Business #White
+database "Base de Données\n(PostgreSQL 16)" as DB #White
+entity "Système Notifications\n(Alertes Retard)" as Notif #White
+
+== 1. Accès au Marché et Formulaire d'Avancement ==
+
+User -> UI : Accède à la fiche du marché (ID: 42)
+activate UI
+UI -> Auth : Requête GET /api/marches/42/ (Cookie HttpOnly)
+activate Auth
+Auth -> API : Valide jeton access_v3 & droits RBAC
+activate API
+API -> DB : SELECT marché, derniers avancements, OS
+activate DB
+DB --> API : Données du marché et historique des OS
+deactivate DB
+API --> Auth : Données JSON sérialisées
+deactivate API
+Auth --> UI : 200 OK + Payload marché
+deactivate Auth
+UI --> User : Affichage fiche marché (Onglet Détail & Jauges)
+deactivate UI
+
+== 2. Saisie du Relevé d'Avancement et Envoi des Médias ==
+
+User -> UI : Ouvre la modale "Nouvel Avancement"\n(Saisit % physique, % financier, observations, photos)
+activate UI
+User -> UI : Clique sur "Enregistrer l'avancement"
+
+UI -> Auth : POST /api/avancements/ (multipart/form-data)
+activate Auth
+Auth -> API : Transmet requête authentifiée
+activate API
+
+API -> API : Valide les champs requis\n(0 <= % <= 100, date_releve <= aujourd'hui)
+
+alt Validation échouée
+    API --> UI : 400 Bad Request (erreurs de validation)
+    UI --> User : Affiche messages d'erreur sur les champs
+else Validation réussie
+
+    == 3. Calcul Dynamique du Délai Consommé et Détection du Retard ==
+
+    API -> Business : calculer_situation(marche, date_releve, pct_physique)
+    activate Business
+
+    Business -> DB : Récupère l'OS de commencement et les OS d'arrêt / reprise
+    activate DB
+    DB --> Business : Historique des Ordres de Service
+    deactivate DB
+
+    Business -> Business : Calcule le délai contractuel effectif :\n(Délai initial + Avenants - Jours de suspension validés)
+    Business -> Business : Calcule le délai consommé (%) :\n((Date relevé - Date début réelle) / Délai effectif) * 100
+    Business -> Business : Compare Avancement Physique vs Délai Consommé
+
+    alt Physique < Délai Consommé (Écart > Seuil Tolérance)
+        Business -> Business : Définit Statut = "RETARD"\nCouleur Jauge = ROUGE
+        Business --> API : Statut RETARD + Détails métriques
+        
+        API -> Notif : declencher_alerte_retard(marche, ecart)
+        activate Notif
+        Notif -> DB : Vérifie existence notification non lue pour ce marché
+        activate DB
+        DB --> Notif : Aucune notification active
+        Notif -> DB : INSERT NotificationRetard(marche, destinataires, date)
+        DB --> Notif : Enregistré
+        deactivate DB
+        deactivate Notif
+
+    else Physique >= Délai Consommé
+        Business -> Business : Définit Statut = "CONFORME"\nCouleur Jauge = VERT
+        Business --> API : Statut CONFORME + Détails métriques
+    end
+    deactivate Business
+
+    == 4. Persistance des Données et Médias ==
+
+    API -> DB : INSERT INTO Avancement (% physique, % financier, date, statut)
+    activate DB
+    DB --> API : ID nouvel avancement (id: 128)
+    deactivate DB
+
+    opt Photos jointes présentes
+        API -> DB : INSERT INTO MediaAvancement (avancement_id, fichier, geolocalisation)
+        activate DB
+        DB --> API : Médias enregistrés
+        deactivate DB
+    end
+
+    API --> Auth : 201 Created (Nouvel avancement + situation calculée)
+    deactivate API
+    Auth --> UI : 201 Created
+    deactivate Auth
+
+    UI -> UI : Met à jour dynamiquement les jauges,\nle graphe d'évolution et l'étiquette de situation
+    UI --> User : Affiche confirmation avec badge d'état actualisé
+end
+deactivate UI
+
+@enduml
+
