@@ -261,20 +261,26 @@ class CustomAuthToken(ObtainAuthToken):
     throttle_scope = 'login'
 
     def post(self, request, *args, **kwargs):
-        username = str(request.data.get('username') or '').strip()
+        identifier = str(request.data.get('username') or request.data.get('email') or '').strip()
         password = str(request.data.get('password') or '')
 
         # V-04: Dummy hash pour éviter l'énumération par timing
         # Hasher un mot de passe dummy même si l'utilisateur n'existe pas
         from django.contrib.auth.hashers import make_password
         User = get_user_model()
-        user_candidate = User.objects.filter(Q(username__iexact=username) | Q(email__iexact=username)).first()
+        user_candidate = User.objects.filter(username__iexact=identifier).first() if identifier else None
+        if not user_candidate and identifier:
+            email_matches = list(User.objects.filter(email__iexact=identifier).order_by('-is_active', 'id'))
+            for candidate in email_matches:
+                if candidate.check_password(password):
+                    user_candidate = candidate
+                    break
+            if not user_candidate and email_matches:
+                user_candidate = email_matches[0]
 
         if not user_candidate:
             # L'utilisateur n'existe pas : on hash un dummy password pour éviter le timing attack
             make_password('dummy_password_for_timing_protection')
-            # Laisser Django gérer l'erreur normalement
-            pass
 
         # Vérifier si l'utilisateur existe mais est encore inactif (en attente de confirmation admin)
         if user_candidate and user_candidate.check_password(password):
@@ -283,8 +289,15 @@ class CustomAuthToken(ObtainAuthToken):
                     "detail": "Votre compte a bien été créé mais il est en attente de validation par l'administrateur."
                 }, status=403)
 
-        serializer = self.serializer_class(data=request.data, context={'request': request})
-        serializer.is_valid(raise_exception=True)
+        resolved_username = user_candidate.username if user_candidate else identifier
+        serializer = self.serializer_class(
+            data={'username': resolved_username, 'password': password},
+            context={'request': request},
+        )
+        if not serializer.is_valid():
+            return Response({
+                "detail": "Identifiant, adresse email ou mot de passe incorrect."
+            }, status=400)
         user = serializer.validated_data['user']
 
         if not getattr(user, 'is_active', False):

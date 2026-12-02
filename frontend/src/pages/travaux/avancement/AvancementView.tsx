@@ -38,6 +38,14 @@ import OsAvenantModal from '../common/actions/OsAvenantModal'
 import EditMarcheModal from '../common/actions/EditMarcheModal'
 import RowActions from '../common/RowActions'
 
+function getTodayIsoDate() {
+  const now = new Date()
+  const year = now.getFullYear()
+  const month = String(now.getMonth() + 1).padStart(2, '0')
+  const day = String(now.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
 function shouldUpdateExistingAvancement(latestAvancement: { id?: string | number | null; date_avancement?: string | null } | null | undefined, selectedDate?: string | null) {
   if (!latestAvancement || !latestAvancement.id) {
     return false
@@ -442,7 +450,7 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
     const latest = market.dernier_avancement
     const selectedDetailSituation = draftDetailSituation[row.id] ?? (latest?.detail_situation ?? '')
     const selectedObservation = draftObservation[row.id] ?? (latest?.observation ?? '')
-    const selectedDate = draftDate[row.id] || latest?.date_avancement || new Date().toISOString().slice(0, 10)
+    const selectedDate = draftDate[row.id] || getTodayIsoDate()
     const selectedFiles = draftFiles[row.id] ?? []
     const payload = {
       marche: market.id,
@@ -1286,7 +1294,7 @@ export default function AvancementView({ onNewMarche, canCreateMarche = true, ca
                                       </label>
                                       <input
                                         type="date"
-                                        value={draftDate[row.id] ?? (latestAv?.date_avancement ?? new Date().toISOString().slice(0, 10))}
+                                        value={draftDate[row.id] ?? getTodayIsoDate()}
                                         className="form-control form-control-sm"
                                         style={{
                                           borderRadius: 8,

@@ -2550,6 +2550,14 @@ input[type="submit"]:focus-visible {
   line-height: 1.4;
 }
 
+.auth-error--plain {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 2px 4px;
+  text-align: center;
+}
+
 /* ---- Bouton Pillule de Connexion ---- */
 .auth-submit-pill {
   width: 100%;
@@ -4979,6 +4987,12 @@ input[type="submit"]:focus-visible {
 [data-theme='dark'] .auth-error {
   background: rgba(248, 113, 113, 0.12);
   border-color: rgba(248, 113, 113, 0.4);
+  color: #fca5a5;
+}
+
+[data-theme='dark'] .auth-error--plain {
+  background: transparent;
+  border-color: transparent;
   color: #fca5a5;
 }
 

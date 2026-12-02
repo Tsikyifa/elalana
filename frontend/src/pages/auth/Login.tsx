@@ -23,7 +23,7 @@ export function Login({ onLogin, onNavigateRegister, onNavigateForgotPassword }:
     const trimmedPassword = password.trim()
 
     if (!trimmedUsername || !trimmedPassword) {
-      setError('Veuillez saisir votre identifiant et votre mot de passe.')
+      setError('Veuillez saisir votre identifiant ou email et votre mot de passe.')
       return
     }
 
@@ -46,13 +46,20 @@ export function Login({ onLogin, onNavigateRegister, onNavigateForgotPassword }:
       })
 
       if (!response.ok) {
-        let msg = 'Identifiants invalides'
+        let msg =
+          response.status === 429
+            ? 'Trop de tentatives de connexion. Veuillez patienter avant de réessayer.'
+            : 'Identifiant, adresse email ou mot de passe incorrect.'
         try {
           const data = await response.json()
-          if (data?.detail) {
-            msg = data.detail
-          } else if (data?.non_field_errors?.[0]) {
-            msg = data.non_field_errors[0]
+          const rawMsg = data?.detail || data?.non_field_errors?.[0]
+          if (typeof rawMsg === 'string' && rawMsg.trim()) {
+            const normalized = rawMsg.trim()
+            if (normalized === 'Unable to log in with provided credentials.') {
+              msg = 'Identifiant, adresse email ou mot de passe incorrect.'
+            } else {
+              msg = normalized
+            }
           }
         } catch {
           // ignore parsing error
@@ -103,7 +110,7 @@ export function Login({ onLogin, onNavigateRegister, onNavigateForgotPassword }:
 
             <form className="auth-form" onSubmit={handleSubmit}>
               {error && (
-                <div className="auth-error" role="alert">
+                <div className="auth-error auth-error--plain" role="alert">
                   {error}
                 </div>
               )}
