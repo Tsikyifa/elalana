@@ -649,7 +649,7 @@ class MarcheCreateView(LoginRequiredMixin, CreateView):
             return self.render_to_response(self.get_context_data(form=form, segments=segments, glissement=glissement))
 # --- VUE : DÉTAIL DU MARCHÉ (Timeline) ---
 
-class MarcheDetailView(DetailView):
+class MarcheDetailView(LoginRequiredMixin, DetailView):
     model = Marche
     template_name = 'travaux/marche_detail.html'
     context_object_name = 'marche'
@@ -869,7 +869,7 @@ class BacDeleteView(LoginRequiredMixin, DeleteView):
     success_url = reverse_lazy('bac_list')
 
 
-class CPListView(ListView):
+class CPListView(LoginRequiredMixin, ListView):
     model = ConventionProgramme
     template_name = 'cp/cp_list.html'
     context_object_name = 'conventions'
@@ -972,7 +972,7 @@ class TravauxGlisseReportingView(LoginRequiredMixin, ListView):
     
 
 
-class StatistiqueDecisionnelleView(TemplateView):
+class StatistiqueDecisionnelleView(LoginRequiredMixin, TemplateView):
     template_name = 'stats/dashboard.html'
 
     def get_context_data(self, **kwargs):

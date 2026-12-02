@@ -33,22 +33,22 @@ from apitp.views import (
     ConfirmPasswordResetView,
 )
 from travaux.views import ArchiveViewSet, RouteImportViewSet
-from rest_framework.routers import DefaultRouter
+from rest_framework.routers import SimpleRouter
 
 from dj_rest_auth.views import LoginView
 from dj_rest_auth.registration.views import RegisterView
 from rest_framework_simplejwt.views import TokenRefreshView
 
-# Router pour les archives
-archive_router = DefaultRouter()
+# Router pour les archives (sans vue racine publique ; /api/ est géré par apitp.urls)
+archive_router = SimpleRouter()
 archive_router.register(r'archives', ArchiveViewSet, basename='archive')
 
 # Router pour les routes
-route_router = DefaultRouter()
+route_router = SimpleRouter()
 route_router.register(r'routes', RouteImportViewSet, basename='route')
 
-def redirect_to_admin(request) : 
-    return HttpResponseRedirect('/admin/')
+def redirect_to_admin(request) :
+    return HttpResponseRedirect('/gestion-7x2k9/')
 def redirect_to_reporting(request):
     return redirect('marche_reporting')
 
@@ -62,7 +62,8 @@ urlpatterns = [
     path('api/auth/password-reset/confirm/', ConfirmPasswordResetView.as_view()),
     #path('api/auth/refresh/', TokenRefreshView.as_view()),
     #########
-    path("admin/", admin.site.urls),
+    # V-05: Renommage de l'URL admin pour sécurité obscurcir (ne remplace pas la protection par IP)
+    path("gestion-7x2k9/", admin.site.urls),
     path("api/",include('apitp.urls')),
     path("api/", include(archive_router.urls)),
     path("api/", include(route_router.urls)),

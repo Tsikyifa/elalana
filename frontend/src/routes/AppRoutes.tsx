@@ -24,15 +24,15 @@ function isPageAllowedForUser(page: Route['page'], userRoles: string[] = [], isS
   const isAdmin = userRoles.includes('admin') || userRoles.includes('superadmin') || isSuperuser
 
   if (isProjectManager && !isAdmin) {
-    return ['dashboard', 'travaux', 'cartographie', 'notifications', 'profile', 'agent'].includes(page)
+    return ['dashboard', 'travaux', 'cartographie', 'notifications', 'profile'].includes(page)
   }
 
   if (page === 'profile') {
     return true
   }
 
-  // Archives are only for admins
-  if (page === 'archives' && !isAdmin) {
+  // Archives et chatbot agent réservés aux admins / superadmins
+  if ((page === 'archives' || page === 'agent') && !isAdmin) {
     return false
   }
 

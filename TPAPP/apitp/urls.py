@@ -1,6 +1,7 @@
 # urls.py
 from django.urls import path
-from rest_framework.routers import DefaultRouter
+from rest_framework.routers import APIRootView, DefaultRouter
+from rest_framework.permissions import IsAuthenticated
 from .views import (
     IntervenantViewSet,
     DoleanceViewSet,
@@ -26,7 +27,16 @@ from .views import (
 )
 from .views_purge import purge_old_session_cookies
 
-router = DefaultRouter()
+class AuthenticatedAPIRootView(APIRootView):
+    """V-03 : La racine /api/ nécessite une authentification."""
+    permission_classes = [IsAuthenticated]
+
+
+class AuthenticatedDefaultRouter(DefaultRouter):
+    APIRootView = AuthenticatedAPIRootView
+
+
+router = AuthenticatedDefaultRouter()
 router.register('intervenants', IntervenantViewSet)
 router.register('doleances', DoleanceViewSet)
 router.register('etapes-traitement', EtapeTraitementViewSet)

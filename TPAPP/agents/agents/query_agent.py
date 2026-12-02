@@ -10,7 +10,7 @@ from difflib import SequenceMatcher
 from django.db.models import Sum, Count, Avg, Q
 from django.utils import timezone
 
-from travaux.models import Marche, Avancement, Axe, Localisation, OS, Bac, PKDistrict
+from travaux.models import Marche, Avancement, Axe, Localisation, OS, Bac, PKDistrict, ConventionProgramme
 from ..base_agent import BaseAgent
 from .rapport_agent import RapportAgent
 from .entity_extractor import EntityExtractor, strip_accents
@@ -199,6 +199,12 @@ class QueryAgent(BaseAgent):
                 return 'budget_region'
             return 'marches_par_region'
 
+        # Cas Convention de Programme
+        if any(w in question_norm for w in ['convention', 'programme']):
+            if any(w in question_norm for w in ['budget', 'cout', 'montant']):
+                return 'budget_convention'
+            return 'budget_convention'
+
         # Sinon, matching par patterns classiques
         return self._identifier_type_question(question_norm)
 
@@ -306,6 +312,13 @@ class QueryAgent(BaseAgent):
                 r'march[ée]s? termin[ée]s?',
                 r'projets? termin[ée]s?',
                 r'travaux? achev[ée]s?'
+            ],
+            'budget_convention': [
+                r'budget (pour|de la|des) convention[s]? (de )?programme',
+                r'budget convention programme',
+                r'montant convention programme',
+                r'convention programme budget',
+                r'convention de programme budget'
             ]
         }
 
@@ -321,6 +334,10 @@ class QueryAgent(BaseAgent):
             return 'marches_en_retard'
         if 'budget' in question_norm and 'region' in question_norm:
             return 'budget_par_region'
+        if 'budget' in question_norm and 'convention' in question_norm:
+            return 'budget_convention'
+        if 'convention' in question_norm and 'programme' in question_norm:
+            return 'budget_convention'
         if 'budget' in question_norm or 'montant' in question_norm:
             return 'budget_total'
         if 'statistique' in question_norm or 'bilan' in question_norm:
@@ -365,7 +382,8 @@ class QueryAgent(BaseAgent):
             'statistiques_globales': self._reponse_statistiques_globales,
             'marches_par_financement': self._reponse_marches_par_financement,
             'marches_en_cours': self._reponse_marches_en_cours,
-            'marches_termines': self._reponse_marches_termines
+            'marches_termines': self._reponse_marches_termines,
+            'budget_convention': self._reponse_budget_convention
         }
 
         handler = handlers.get(type_question)
@@ -377,6 +395,7 @@ class QueryAgent(BaseAgent):
             'suggestions': [
                 "Quels marchés sont en retard ?",
                 "Budget total",
+                "Budget convention de programme",
                 "Marchés sur la RN 7",
                 "État des bacs",
                 "Statistiques globales"
@@ -906,6 +925,38 @@ class QueryAgent(BaseAgent):
             'nombre_marches': count,
             'budget_moyen': float(total / count) if count > 0 else 0,
             'suggestions': ["Budget par région", "Marchés en retard", "Statistiques globales"]
+        }
+
+    def _reponse_budget_convention(self, **kwargs) -> dict:
+        """Retourne le budget des conventions de programme"""
+        conventions = ConventionProgramme.objects.all()
+
+        total_souhaite = conventions.aggregate(total=Sum('montant_souhaite'))['total_souhaite'] or 0
+        total_minima = conventions.aggregate(total=Sum('montant_minima'))['total_minima'] or 0
+        count = conventions.count()
+        longueur_totale = conventions.aggregate(total=Sum('longueur'))['long__sum'] or 0
+
+        # Par année
+        annees = {}
+        for conv in conventions:
+            annee = conv.annee
+            if annee not in annees:
+                annees[annee] = {'montant_souhaite': 0, 'montant_minima': 0, 'count': 0, 'longueur': 0}
+            annees[annee]['montant_souhaite'] += float(conv.montant_souhaite) if conv.montant_souhaite else 0
+            annees[annee]['montant_minima'] += float(conv.montant_minima) if conv.montant_minima else 0
+            annees[annee]['count'] += 1
+            annees[annee]['longueur'] += float(conv.longueur) if conv.longueur else 0
+
+        annees_list = sorted(annees.items(), key=lambda x: x[0], reverse=True)
+
+        return {
+            'message': f"📋 Budget des Conventions de Programme : {total_souhaite:,.2f} Ar (souhaité) sur {count} convention(s) pour {longueur_totale:,.2f} km.",
+            'budget_total_souhaite': float(total_souhaite),
+            'budget_total_minima': float(total_minima),
+            'nombre_conventions': count,
+            'longueur_totale': float(longueur_totale),
+            'par_annee': [{'annee': a, 'montant_souhaite': v['montant_souhaite'], 'montant_minima': v['montant_minima'], 'count': v['count'], 'longueur': v['longueur']} for a, v in annees_list],
+            'suggestions': ["Budget total", "Marchés en retard", "Statistiques globales"]
         }
 
     def _reponse_budget_par_region(self, **kwargs) -> dict:

@@ -21,6 +21,7 @@ type LayoutProps = {
 export function Layout({ children, activePage, onPageChange, onLogout, canManageUsers = false, userRoles = [], userDisplayName, userAvatarUrl = null, isSuperuser = false }: LayoutProps) {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
   const isMobile = useMediaQuery(MOBILE_QUERY)
+  const isAdminOrSuperadmin = isSuperuser || userRoles.includes('admin') || userRoles.includes('superadmin')
 
   // Retour au format desktop (rotation, redimensionnement) : on referme le tiroir,
   // sinon il resterait en position fixed par-dessus le contenu.
@@ -65,7 +66,7 @@ export function Layout({ children, activePage, onPageChange, onLogout, canManage
         />
         <main>{children}</main>
       </div>
-      {activePage !== 'agent' && <AgentChatWidget />}
+      {isAdminOrSuperadmin && activePage !== 'agent' && <AgentChatWidget />}
     </div>
   )
 }

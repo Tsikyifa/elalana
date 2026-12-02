@@ -3,7 +3,7 @@ left to right direction
 
 skinparam packageStyle rectangle
 skinparam shadowing false
-skinparam nodesep 30
+skinparam nodesep 25
 skinparam ranksep 60
 skinparam linetype ortho
 skinparam defaultFontSize 12
@@ -26,11 +26,12 @@ skinparam actor {
 }
 
 ' ---------- Acteurs ----------
+actor "Utilisateur\nnon authentifié" as guest
 actor "Utilisateur\nauthentifié" as user
 actor "Visiteur\n(lecture / pilotage)" as visiteur
 actor "Chef de projet\n(périmètre assigné)" as chef
 actor "DRTP /\nGestionnaire\nde référence" as drtp
-actor "Administrateur\n(système)" as admin
+actor "Administrateur /\nSuperadmin" as admin
 
 ' ---------- Héritage des rôles ----------
 user <|-- visiteur
@@ -41,18 +42,25 @@ drtp <|-- admin
 
 rectangle "Plateforme ELALANA" {
 
-  package "1. Accès et navigation" {
+  package "1. Accès, compte et navigation" {
     usecase "S'authentifier" as UC_AUTH
-    usecase "Consulter le Dashboard\n(synthèses, rapports)" as UC_DASH
+    usecase "S'inscrire\n(attente validation admin)" as UC_REGISTER
+    usecase "Réinitialiser le\nmot de passe (code email)" as UC_RESET_PWD
+    usecase "Gérer son profil\n(infos, photo)" as UC_PROFIL
+    usecase "Consulter ses\nnotifications" as UC_NOTIF
+    usecase "Consulter le Dashboard\n(synthèses, stats)" as UC_DASH
     usecase "Consulter la\nCartographie" as UC_CARTO
     usecase "Voir le menu\nselon son rôle" as UC_MENU
   }
 
-  package "2. Suivi des travaux" {
+  package "2. Suivi des travaux et collaboration" {
     usecase "Consulter les marchés\n(selon périmètre)" as UC_MARCHES
     usecase "Suivre les\navancements" as UC_AVANC
-    usecase "Saisir / modifier\nl'avancement" as UC_EDIT_AVANC
+    usecase "Saisir / modifier\nl'avancement (+ médias)" as UC_EDIT_AVANC
+    usecase "Importer / exporter\n(Excel, CSV, PDF)" as UC_IMPORT_EXPORT
     usecase "Suivre les\nordres de service" as UC_OS
+    usecase "Gérer les travaux\nglissés" as UC_GLISSE
+    usecase "Participer aux discussions\nd'un marché" as UC_DISCUSSION
   }
 
   package "3. Référentiels et données métier" {
@@ -63,27 +71,41 @@ rectangle "Plateforme ELALANA" {
     usecase "Consulter\nl'annuaire" as UC_ANNUAIRE
   }
 
-  package "4. Administration système" {
-    usecase "Gérer les comptes\net rôles" as UC_USERS
-    usecase "Affecter les utilisateurs\naux périmètres" as UC_AFFECT
+  package "4. Administration et Assistant IA" {
+    usecase "Gérer et valider les\ncomptes et rôles" as UC_USERS
+    usecase "Affecter les utilisateurs\naux axes" as UC_AFFECT
     usecase "Superviser tous\nles marchés" as UC_ADMIN_GLOBAL
+    usecase "Gérer les archives\net restaurations" as UC_ARCHIVES
+    usecase "Consulter les\nrecommandations IA" as UC_IA_RECO
+    usecase "Lancer l'audit IA et\nvalider les décisions" as UC_IA_AUDIT
+    usecase "Interroger le Chatbot IA\nELALANA" as UC_CHATBOT
   }
 }
 
-' ---------- Communs à tous les rôles ----------
-user --> UC_AUTH
+' ---------- Non authentifié ----------
+guest --> UC_AUTH
+guest --> UC_REGISTER
+guest --> UC_RESET_PWD
+
+' ---------- Communs à tous les utilisateurs authentifiés ----------
 user --> UC_MENU
+user --> UC_PROFIL
+user --> UC_NOTIF
 user --> UC_DASH
 user --> UC_CARTO
 user --> UC_MARCHES
 
 ' ---------- Visiteur ----------
 visiteur --> UC_ANNUAIRE
+visiteur --> UC_IA_RECO
 
 ' ---------- Chef de projet ----------
 chef --> UC_AVANC
 chef --> UC_EDIT_AVANC
+chef --> UC_IMPORT_EXPORT
 chef --> UC_OS
+chef --> UC_GLISSE
+chef --> UC_DISCUSSION
 
 ' ---------- DRTP ----------
 drtp --> UC_AXES
@@ -91,24 +113,27 @@ drtp --> UC_PK
 drtp --> UC_BACS
 drtp --> UC_CONV
 drtp --> UC_ANNUAIRE
+drtp --> UC_IA_RECO
 
-' ---------- Administrateur (en plus de l'héritage) ----------
+' ---------- Administrateur / Superadmin (en plus de l'héritage) ----------
 admin --> UC_USERS
 admin --> UC_AFFECT
 admin --> UC_ADMIN_GLOBAL
+admin --> UC_ARCHIVES
+admin --> UC_IA_AUDIT
+admin --> UC_CHATBOT
 
 ' ---------- Notes flottantes ----------
 note as N1
   Chef de projet : menu limité à Dashboard,
-  Avancement, Cartographie, et uniquement
-  sur les marchés qui lui sont attribués.
+  Avancement et Cartographie (+ Profil et Notifications)
+  uniquement sur les marchés qui lui sont attribués.
 end note
 
 note as N2
-  Visiteur : lecture seule, aucun droit
-  d'édition ni d'administration.
-  Administrateur : accès complet, tous les
-  marchés, gestion des utilisateurs.
+  Visiteur : lecture seule, aucun droit d'édition.
+  Administrateur / Superadmin : accès complet, archives,
+  validation des comptes et accès exclusif au Chatbot IA.
 end note
 
 @enduml

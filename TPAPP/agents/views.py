@@ -3,7 +3,7 @@ Vues API pour les agents
 """
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import BasePermission, IsAuthenticated
 from rest_framework import status
 from django.contrib.auth.models import User
 from django.core.cache import cache
@@ -16,7 +16,19 @@ from .agents.rapport_agent import RapportAgent
 from .agents.retard_agent import RetardAgent
 from .agents.budget_agent import BudgetAgent
 from .agents.alerte_agent import AlerteAgent
+from travaux.mixins import is_admin_like_user
 from travaux.models import Marche, Notification
+
+
+class IsAdminOrSuperAdmin(BasePermission):
+    """Autorise uniquement les administrateurs et superadministrateurs."""
+
+    def has_permission(self, request, view):
+        return bool(
+            request.user
+            and request.user.is_authenticated
+            and is_admin_like_user(request.user)
+        )
 
 
 class QueryAgentView(APIView):
@@ -25,7 +37,7 @@ class QueryAgentView(APIView):
     POST /api/agents/query/
     Body: {"question": "Quels marchés sont en retard ?", "session_id": "abc-123"}
     """
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAdminOrSuperAdmin]
     
     def post(self, request):
         serializer = QueryRequestSerializer(data=request.data)

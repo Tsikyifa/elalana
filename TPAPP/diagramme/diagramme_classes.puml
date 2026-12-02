@@ -1,42 +1,349 @@
-@startuml ELALANA_Classes_Ensemble
+@startuml ELALANA_ClassDiagram
 hide circle
-hide members
 skinparam shadowing false
-skinparam nodesep 40
-skinparam ranksep 50
-skinparam defaultFontSize 14
+skinparam packageStyle rectangle
+skinparam nodesep 35
+skinparam ranksep 45
+skinparam defaultFontSize 12
 skinparam class {
     BackgroundColor White
     BorderColor DarkSlateGray
     ArrowColor DarkSlateGray
 }
+skinparam package {
+    BackgroundColor #F8F9FA
+    BorderColor DarkSlateGray
+    FontStyle bold
+}
 
-class User
-class Groupe
-class Localisation
-class Axe
-class PKDistrict
-class Marche
-class PKMarche
-class Avancement
-class MediaAvancement
-class "OS" as OS
-class Bac
-class ConventionProgramme
-class Annuaire
+package "Géographie et réseau routier" {
+    class Localisation {
+        +id: int
+        +province: enum
+        +region: enum
+        +district: string
+    }
 
-User "0..*" -- "0..*" Groupe
-User "0..1" -- "0..*" Axe : suit
-Localisation "1" -- "0..*" Axe
-Localisation "1" -- "0..*" PKDistrict
-Axe "1" *-- "0..*" PKDistrict
-Axe "1" -- "0..*" Marche
-Axe "1" -- "0..*" Bac
-Axe "1" -- "0..*" ConventionProgramme
-Marche "1" *-- "0..*" PKMarche
-Marche "1" *-- "0..*" Avancement
-Marche "1" *-- "0..*" OS
-Avancement "1" *-- "0..*" MediaAvancement
-OS "0..1" -- "0..1" OS
+    class Axe {
+        +id: UUID
+        +designation: string
+        +type_axe: enum
+        +longueur_total: decimal
+        +description: string
+        +updated_at: datetime
+    }
+
+    class PKDistrict {
+        +id: int
+        +pk_debut: decimal
+        +pk_fin: decimal
+        +deb: string
+        +fin: string
+        +section: string
+        +longueur: decimal
+        +surface: enum
+        +save()
+        +clean()
+    }
+}
+
+package "Utilisateurs, rôles et sécurité" {
+    class User {
+        +id: int
+        +username: string
+        +email: string
+        +first_name: string
+        +last_name: string
+        +is_staff: bool
+        +is_superuser: bool
+        +is_active: bool
+    }
+
+    class Groupe <<Django Group>> {
+        +id: int
+        +name: enum
+        --
+        admin
+        chef_de_projet
+        drtp
+        visiteur
+    }
+
+    class UserProfile {
+        +id: int
+        +phone_number: string
+        +profile_image: ImageField
+    }
+
+    class PasswordResetCode {
+        +id: int
+        +code: string
+        +created_at: datetime
+        +is_used: bool
+        +is_valid()
+    }
+
+    class Notification {
+        +id: int
+        +type: enum
+        +title: string
+        +message: text
+        +related_model: string
+        +related_id: string
+        +is_read: bool
+        +created_at: datetime
+        +read_at: datetime
+    }
+
+    class Archive {
+        +id: int
+        +model_name: enum
+        +model_id: string
+        +data: json
+        +archived_at: datetime
+        +reason: text
+        +restored: bool
+        +restored_at: datetime
+        +restore()
+    }
+}
+
+package "Suivi des travaux et collaboration" {
+    class Marche {
+        +id: UUID
+        +num_marche: string
+        +description: text
+        +resume: string
+        +categorie: enum
+        +responsable: enum
+        +titulaire: string
+        +montant: decimal
+        +os_com: date
+        +est_anticipe: bool
+        +etape_actuelle: enum
+        --Financement--
+        +financement: enum
+        +detail_financement: string
+        +tiers: string
+        --Délai--
+        +delai_unit: enum
+        +delai_nombre: integer
+        +delai_jours: integer
+        /region: string
+        /date_fin_actualisee: date
+        /longueur_totale: decimal
+        +clean()
+        +save()
+    }
+
+    class PKMarche {
+        +id: int
+        +pk_debut: decimal
+        +pk_fin: decimal
+        +description: string
+    }
+
+    class Avancement {
+        +id: int
+        +date_avancement: date
+        +avancement_physique: decimal
+        +avancement_financier: decimal
+        +situation_w: enum
+        +detail_situation: text
+        +observation: text
+        /avancement_temporel: decimal
+        /est_en_retard: bool
+    }
+
+    class MediaAvancement {
+        +id: int
+        +fichier: FileField
+        +legende: string
+        +date_upload: datetime
+    }
+
+    class OS <<Ordre de service>> {
+        +id: int
+        +type_os: enum
+        +date_os: date
+        +commentaire: text
+        --Délai supplémentaire--
+        +delai_supplementaire: integer
+        +delai_unit: enum
+        +delai_jours_supplementaire: integer
+        +clean()
+    }
+
+    class TravauxGlisse {
+        +id: int
+        +auc: enum
+        +date_auc: date
+        +passation: enum
+        +observation: text
+        +annee_origine: integer
+        +annee_report: integer
+        +montant_reliquat: decimal
+        +clean()
+    }
+
+    class MessageMarche {
+        +id: int
+        +contenu: text
+        +fichier: FileField
+        +created_at: datetime
+        +updated_at: datetime
+    }
+}
+
+package "Données métier et référentiels" {
+    class Bac {
+        +id: int
+        --Localisation--
+        +pk_bac: decimal
+        +region: enum
+        +localite: string
+        +longitude: decimal
+        +latitude: decimal
+        +riviere: string
+        --Caractéristiques--
+        +longueur_travers: integer
+        +constructeur: string
+        +propulsion: enum
+        +portance: integer
+        +nbr_capacite: integer
+        +annee_acquisition: integer
+        +image: ImageField
+        --Exploitation--
+        +gestionnaire: string
+        +chef_bac: string
+        +employeur_passeur: enum
+        +nbre_passeur_fonc: integer
+        +nbre_passeur_ecd: integer
+        +nbre_passeur_ar: integer
+        --État et entretien--
+        +etat_bac: enum
+        +detail_etat_bac: text
+        +observation: text
+        +annee_entretien: integer
+        +besoin_entretien_bac: decimal
+        --Financement et projets--
+        +etat_financement_bac: enum
+        +annee_exercice: integer
+        +projet_en_cours: text
+        +projet_en_perspective: text
+        --Audit--
+        +date_create: datetime
+        +date_update: datetime
+    }
+
+    class ConventionProgramme {
+        +id: int
+        +section: string
+        +region: enum
+        +annee: integer
+        --Tronçon--
+        +pk_debut: decimal
+        +localite_deb: string
+        +pk_fin: decimal
+        +localite_fin: string
+        +longueur: decimal
+        +longueur_traite: decimal
+        +nature_surface: enum
+        --Budget--
+        +montant_minima: decimal
+        +montant_souhaite: decimal
+        --Audit--
+        +created_at: datetime
+        +updated_at: datetime
+        +save()
+    }
+
+    class Annuaire {
+        +id: UUID
+        +nom: string
+        +region: enum
+        +fonction: string
+        +telephone: string
+        +telephone1: string
+        +whatsapp: string
+        +whatsapp1: string
+        +email: string
+        +save()
+    }
+}
+
+package "Agents IA" {
+    class AgentLog {
+        +id: UUID
+        +agent_name: enum
+        +action: string
+        +details: text
+        +success: bool
+        +error_message: text
+        +execution_time: float
+        +created_at: datetime
+    }
+
+    class AgentDecision {
+        +id: UUID
+        +agent_name: string
+        +decision_type: enum
+        +target_model: string
+        +target_id: string
+        +reasoning: text
+        +action_taken: text
+        +executed: bool
+        +executed_at: datetime
+        +created_at: datetime
+    }
+}
+
+' ---------- Relations Géographie & Utilisateurs ----------
+Localisation "1" -- "0..*" Axe : pk_debut
+Localisation "1" -- "0..*" Axe : pk_fin
+Localisation "1" -- "0..*" PKDistrict : district
+Axe "1" *-- "0..*" PKDistrict : segments_districts
+
+User "0..1" -- "0..*" Axe : attache_suivi
+User "0..*" -- "0..*" Groupe : appartient à
+User "1" *-- "0..1" UserProfile : profile
+User "1" *-- "0..*" PasswordResetCode : reset_codes
+User "1" *-- "0..*" Notification : notifications
+User "0..1" -- "0..*" Archive : archived_by
+User "0..1" -- "0..*" Archive : restored_by
+
+' ---------- Relations Suivi des travaux ----------
+Axe "1" -- "0..*" Marche : marches
+Marche "1" *-- "0..*" PKMarche : segments_pk
+Marche "1" *-- "0..*" Avancement : avancements
+Avancement "1" *-- "0..*" MediaAvancement : medias
+Marche "1" *-- "0..*" OS : ordres_service
+OS "0..1" -- "0..1" OS : os_arret_concerne
+Axe "1" -- "0..*" TravauxGlisse : travaux_glisses
+Marche "1" -- "0..*" TravauxGlisse : glissements
+Marche "1" *-- "0..*" MessageMarche : messages
+User "0..1" -- "0..*" MessageMarche : auteur
+
+' ---------- Relations Référentiels & IA ----------
+Axe "1" -- "0..*" Bac : bacs
+Axe "1" -- "0..*" ConventionProgramme : conventions
+AgentDecision ..> Marche : cible (target_id)
+
+' ---------- Notes ----------
+note bottom of Axe
+  Un axe est suivi par un utilisateur
+  (chef de projet). C'est ce lien qui
+  limite la visibilité des marchés.
+end note
+
+note right of OS
+  Les avancements et les ordres de service
+  déterminent l'état d'exécution du marché.
+end note
+
+note bottom of Annuaire
+  Classe autonome : aucun lien
+  avec les autres entités.
+end note
 
 @enduml

@@ -1,6 +1,8 @@
 from django.conf import settings
 from django.contrib.auth import get_user_model, login, logout
 from django.contrib.auth.models import Group, User
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
 
 User = get_user_model()
 from django.shortcuts import get_object_or_404, render
@@ -43,6 +45,7 @@ from rest_framework.decorators import action
 from rest_framework.authtoken.models import Token
 from rest_framework.response import Response
 from rest_framework.exceptions import AuthenticationFailed, NotFound, PermissionDenied
+from rest_framework.throttling import ScopedRateThrottle
 from shapely.geometry import mapping
 
 from .geo_utils import (
@@ -253,21 +256,34 @@ def _purge_cookies_via_set_cookie(response, cookie_config):
 class CustomAuthToken(ObtainAuthToken):
     authentication_classes = []
     permission_classes = [permissions.AllowAny]
+    # V-01: Throttling spécifique pour le login (5/min défini dans settings) + django-axes
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'login'
 
     def post(self, request, *args, **kwargs):
         username = str(request.data.get('username') or '').strip()
         password = str(request.data.get('password') or '')
 
-        # Vérifier si l'utilisateur existe mais est encore inactif (en attente de confirmation admin)
+        # V-04: Dummy hash pour éviter l'énumération par timing
+        # Hasher un mot de passe dummy même si l'utilisateur n'existe pas
+        from django.contrib.auth.hashers import make_password
         User = get_user_model()
         user_candidate = User.objects.filter(Q(username__iexact=username) | Q(email__iexact=username)).first()
+
+        if not user_candidate:
+            # L'utilisateur n'existe pas : on hash un dummy password pour éviter le timing attack
+            make_password('dummy_password_for_timing_protection')
+            # Laisser Django gérer l'erreur normalement
+            pass
+
+        # Vérifier si l'utilisateur existe mais est encore inactif (en attente de confirmation admin)
         if user_candidate and user_candidate.check_password(password):
             if not user_candidate.is_active:
                 return JsonResponse({
                     "detail": "Votre compte a bien été créé mais il est en attente de validation par l'administrateur."
                 }, status=403)
 
-        serializer = self.serializer_class(data=request.data)
+        serializer = self.serializer_class(data=request.data, context={'request': request})
         serializer.is_valid(raise_exception=True)
         user = serializer.validated_data['user']
 
@@ -434,8 +450,13 @@ class RegisterUserView(APIView):
         if not re.match(phone_regex, phone_number):
             return Response({'detail': "Le numéro de téléphone doit être au format international (ex: +26134000000)."}, status=400)
 
-        if not password or len(password) < 4:
-            return Response({'detail': "Le mot de passe doit comporter au moins 4 caractères."}, status=400)
+        if not password:
+            return Response({'detail': "Le mot de passe est obligatoire."}, status=400)
+
+        try:
+            validate_password(password)
+        except DjangoValidationError as exc:
+            return Response({'detail': " ".join(exc.messages)}, status=400)
 
         User = get_user_model()
         if User.objects.filter(username__iexact=username).exists():
@@ -460,7 +481,10 @@ class RegisterUserView(APIView):
             defaults={'phone_number': phone_number}
         )
 
-        canonical_role = canonicalize_role_name(requested_role) or 'visiteur'
+        allowed_registration_roles = {'visiteur', 'chef_de_projet', 'drtp'}
+        canonical_role = canonicalize_role_name(requested_role)
+        if canonical_role not in allowed_registration_roles:
+            canonical_role = 'visiteur'
         group, _ = Group.objects.get_or_create(name=canonical_role)
         user.groups.add(group)
 
@@ -490,6 +514,8 @@ class RegisterUserView(APIView):
 @method_decorator(never_cache, name='dispatch')
 class RequestPasswordResetView(APIView):
     permission_classes = [permissions.AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'password_reset'
 
     def post(self, request):
         email_or_username = (request.data.get('email') or request.data.get('username') or '').strip()
@@ -621,18 +647,9 @@ class RequestPasswordResetView(APIView):
                     'error_type': 'email_send_failed'
                 }, status=500)
 
-        masked_email = None
-        if user and user.email:
-            parts = user.email.split('@')
-            if len(parts) == 2:
-                name, domain = parts
-                masked_name = name[:2] + '***' if len(name) > 2 else name + '***'
-                masked_email = f"{masked_name}@{domain}"
-
         response_data = {
             'success': True,
             'message': "Si un compte est associé à ces informations, un code de vérification à 6 chiffres a été envoyé par email.",
-            'masked_email': masked_email,
         }
 
         return Response(response_data, status=200)
@@ -641,6 +658,8 @@ class RequestPasswordResetView(APIView):
 @method_decorator(never_cache, name='dispatch')
 class VerifyPasswordResetCodeView(APIView):
     permission_classes = [permissions.AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'password_reset_verify'
 
     def post(self, request):
         email_or_username = (request.data.get('email') or request.data.get('username') or '').strip()
@@ -650,11 +669,11 @@ class VerifyPasswordResetCodeView(APIView):
             return Response({'detail': "L'identifiant/email et le code à 6 chiffres sont requis."}, status=400)
 
         user = User.objects.filter(Q(email__iexact=email_or_username) | Q(username__iexact=email_or_username)).first()
-        if not user:
-            return Response({'detail': "Utilisateur introuvable."}, status=404)
-
-        reset_record = PasswordResetCode.objects.filter(user=user, code=code, is_used=False).order_by('-created_at').first()
-        if not reset_record or not reset_record.is_valid():
+        reset_record = (
+            PasswordResetCode.objects.filter(user=user, code=code, is_used=False).order_by('-created_at').first()
+            if user else None
+        )
+        if not user or not reset_record or not reset_record.is_valid():
             return Response({'detail': "Le code de vérification est invalide ou a expiré (validité : 15 minutes)."}, status=400)
 
         return Response({
@@ -666,6 +685,8 @@ class VerifyPasswordResetCodeView(APIView):
 @method_decorator(never_cache, name='dispatch')
 class ConfirmPasswordResetView(APIView):
     permission_classes = [permissions.AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'password_reset_verify'
 
     def post(self, request):
         email_or_username = (request.data.get('email') or request.data.get('username') or '').strip()
@@ -675,16 +696,18 @@ class ConfirmPasswordResetView(APIView):
         if not email_or_username or not code or not new_password:
             return Response({'detail': "L'identifiant/email, le code à 6 chiffres et le nouveau mot de passe sont requis."}, status=400)
 
-        if len(new_password) < 4:
-            return Response({'detail': "Le nouveau mot de passe doit comporter au moins 4 caractères."}, status=400)
-
         user = User.objects.filter(Q(email__iexact=email_or_username) | Q(username__iexact=email_or_username)).first()
-        if not user:
-            return Response({'detail': "Utilisateur ou adresse email introuvable."}, status=404)
-
-        reset_record = PasswordResetCode.objects.filter(user=user, code=code, is_used=False).order_by('-created_at').first()
-        if not reset_record or not reset_record.is_valid():
+        reset_record = (
+            PasswordResetCode.objects.filter(user=user, code=code, is_used=False).order_by('-created_at').first()
+            if user else None
+        )
+        if not user or not reset_record or not reset_record.is_valid():
             return Response({'detail': "Le code de vérification est invalide ou a expiré (validité : 15 minutes)."}, status=400)
+
+        try:
+            validate_password(new_password, user=user)
+        except DjangoValidationError as exc:
+            return Response({'detail': " ".join(exc.messages)}, status=400)
 
         user.set_password(new_password)
         user.save()
@@ -708,12 +731,6 @@ class CurrentUserView(APIView):
         response['Pragma'] = 'no-cache'
         response['Expires'] = '0'
         response['Vary'] = 'Cookie'
-
-        # Diagnostic logging (temporary) to help debug cookie/session clashes
-        response['X-Debug-Cookies-Header'] = request.META.get('HTTP_COOKIE', '')
-        # The successful authenticator (if any) is set by DRF on the request
-        success_auth = getattr(request, 'successful_authenticator', None)
-        response['X-Debug-Authenticator'] = getattr(success_auth, '__class__', type(success_auth)).__name__ if success_auth is not None else 'None'
 
         user = request.user
         roles = []
