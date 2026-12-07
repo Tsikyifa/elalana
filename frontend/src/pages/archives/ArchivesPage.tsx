@@ -1,7 +1,141 @@
-import { useEffect, useState } from 'react'
-import { Archive as ArchiveIcon, ArrowCounterClockwise, Trash, Funnel, CheckCircle } from '@phosphor-icons/react'
+import { useEffect, useState, useRef } from 'react'
+import { createPortal } from 'react-dom'
+import { Archive as ArchiveIcon, ArrowCounterClockwise, Trash, Funnel, CheckCircle, DotsThreeVertical } from '@phosphor-icons/react'
 import { archivesApi, type Archive } from '../../api/archives.api'
 import '../../styles/components.css'
+
+const ROW_ACTION_MENU_WIDTH = 180
+
+function ArchiveRowActions({
+  archive,
+  onRestore,
+  onDelete,
+  restoringId,
+  deletingId,
+}: {
+  archive: Archive
+  onRestore: (id: number) => void
+  onDelete: (id: number) => void
+  restoringId: number | null
+  deletingId: number | null
+}) {
+  const [position, setPosition] = useState<{ top: number; left: number } | null>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+
+  const close = () => setPosition(null)
+
+  const open = () => {
+    const rect = triggerRef.current?.getBoundingClientRect()
+    if (!rect) return
+
+    const menuHeight = 100
+    const below = rect.bottom + 8
+    const top = below + menuHeight > window.innerHeight - 16
+      ? Math.max(16, rect.top - menuHeight - 8)
+      : below
+    const left = Math.min(Math.max(16, rect.right - ROW_ACTION_MENU_WIDTH), window.innerWidth - ROW_ACTION_MENU_WIDTH - 16)
+
+    setPosition({ top, left })
+  }
+
+  useEffect(() => {
+    if (!position) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') close()
+    }
+    const handleViewportChange = () => close()
+
+    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('scroll', handleViewportChange, true)
+    window.addEventListener('resize', handleViewportChange)
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('scroll', handleViewportChange, true)
+      window.removeEventListener('resize', handleViewportChange)
+    }
+  }, [position])
+
+  return (
+    <>
+      <button
+        ref={triggerRef}
+        type="button"
+        className={`icon-button${position ? ' is-open' : ''}`}
+        aria-haspopup="menu"
+        aria-expanded={Boolean(position)}
+        aria-label={`Actions — ${archive.model_name}`}
+        title="Actions"
+        onClick={(event) => {
+          event.stopPropagation()
+          position ? close() : open()
+        }}
+        onMouseDown={(event) => event.stopPropagation()}
+        onPointerDown={(event) => event.stopPropagation()}
+      >
+        <DotsThreeVertical size={16} weight="bold" aria-hidden="true" />
+      </button>
+
+      {position && createPortal(
+        <>
+          <div
+            className="row-actions__scrim"
+            onClick={(event) => {
+              event.stopPropagation()
+              close()
+            }}
+            onMouseDown={(event) => event.stopPropagation()}
+          />
+          <div
+            className="row-actions__menu"
+            role="menu"
+            style={{ top: position.top, left: position.left, width: ROW_ACTION_MENU_WIDTH }}
+          >
+            {!archive.restored && (
+              <button
+                type="button"
+                role="menuitem"
+                className="row-actions__item"
+                onMouseDown={(event) => event.stopPropagation()}
+                onClick={(event) => {
+                  event.stopPropagation()
+                  event.preventDefault()
+                  close()
+                  onRestore(archive.id)
+                }}
+                disabled={restoringId === archive.id}
+                style={{ opacity: restoringId === archive.id ? 0.6 : 1 }}
+              >
+                <ArrowCounterClockwise size={15} weight="bold" aria-hidden="true" />
+                {restoringId === archive.id ? '...' : 'Restaurer'}
+              </button>
+            )}
+            <div className="row-actions__sep" role="separator" />
+            <button
+              type="button"
+              role="menuitem"
+              className="row-actions__item row-actions__item--danger"
+              onMouseDown={(event) => event.stopPropagation()}
+              onClick={(event) => {
+                event.stopPropagation()
+                event.preventDefault()
+                close()
+                onDelete(archive.id)
+              }}
+              disabled={deletingId === archive.id}
+              style={{ opacity: deletingId === archive.id ? 0.6 : 1 }}
+            >
+              <Trash size={15} weight="bold" aria-hidden="true" />
+              {deletingId === archive.id ? '...' : 'Supprimer'}
+            </button>
+          </div>
+        </>,
+        document.body
+      )}
+    </>
+  )
+}
 
 const MODEL_LABELS: Record<string, string> = {
   Marche: 'Marché',
@@ -234,7 +368,7 @@ export function ArchivesPage() {
                     <th>Date</th>
                     <th>Raison</th>
                     <th>Statut</th>
-                    <th style={{ textAlign: 'right' }}>Actions</th>
+                    <th style={{ width: 60 }}></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -293,71 +427,14 @@ export function ArchivesPage() {
                           </span>
                         )}
                       </td>
-                      <td style={{ textAlign: 'right' }}>
-                        <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
-                          {!archive.restored && (
-                            <button
-                              onClick={() => handleRestore(archive.id)}
-                              disabled={restoringId === archive.id}
-                              style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '6px',
-                                padding: '8px 12px',
-                                background: 'rgba(34, 197, 94, 0.1)',
-                                color: 'var(--success)',
-                                border: '1px solid rgba(34, 197, 94, 0.25)',
-                                borderRadius: '10px',
-                                fontSize: '0.8rem',
-                                fontWeight: '600',
-                                cursor: 'pointer',
-                                transition: 'background 0.2s ease, border-color 0.2s ease',
-                                opacity: restoringId === archive.id ? 0.6 : 1,
-                              }}
-                              onMouseOver={(e) => {
-                                if (restoringId !== archive.id) {
-                                  e.currentTarget.style.background = 'rgba(34, 197, 94, 0.15)'
-                                }
-                              }}
-                              onMouseOut={(e) => {
-                                e.currentTarget.style.background = 'rgba(34, 197, 94, 0.1)'
-                              }}
-                            >
-                              <ArrowCounterClockwise size={14} />
-                              {restoringId === archive.id ? '...' : 'Restaurer'}
-                            </button>
-                          )}
-                          <button
-                            onClick={() => handleDelete(archive.id)}
-                            disabled={deletingId === archive.id}
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '6px',
-                              padding: '8px 12px',
-                              background: 'rgba(239, 68, 68, 0.1)',
-                              color: 'var(--danger)',
-                              border: '1px solid rgba(239, 68, 68, 0.25)',
-                              borderRadius: '10px',
-                              fontSize: '0.8rem',
-                              fontWeight: '600',
-                              cursor: 'pointer',
-                              transition: 'background 0.2s ease, border-color 0.2s ease',
-                              opacity: deletingId === archive.id ? 0.6 : 1,
-                            }}
-                            onMouseOver={(e) => {
-                              if (deletingId !== archive.id) {
-                                e.currentTarget.style.background = 'rgba(239, 68, 68, 0.15)'
-                              }
-                            }}
-                            onMouseOut={(e) => {
-                              e.currentTarget.style.background = 'rgba(239, 68, 68, 0.1)'
-                            }}
-                          >
-                            <Trash size={14} />
-                            {deletingId === archive.id ? '...' : 'Supprimer'}
-                          </button>
-                        </div>
+                      <td>
+                        <ArchiveRowActions
+                          archive={archive}
+                          onRestore={handleRestore}
+                          onDelete={handleDelete}
+                          restoringId={restoringId}
+                          deletingId={deletingId}
+                        />
                       </td>
                     </tr>
                   ))}

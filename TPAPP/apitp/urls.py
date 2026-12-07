@@ -24,6 +24,7 @@ from .views import (
     CurrentUserView,
     UserManagementView,
     NotificationViewSet,
+    AnnuaireViewSet,
 )
 from .views_purge import purge_old_session_cookies
 
@@ -53,6 +54,7 @@ router.register('travaux/messages', MessageMarcheViewSet, basename='message-marc
 router.register('travaux/os', OSViewSet, basename='os')
 router.register('travaux/glissements', TravauxGlisseViewSet, basename='glissement')
 router.register('travaux/conventions', ConventionProgrammeViewSet, basename='convention')
+router.register('travaux/annuaire', AnnuaireViewSet, basename='annuaire')
 router.register('notifications', NotificationViewSet, basename='notification')
 
 urlpatterns = [

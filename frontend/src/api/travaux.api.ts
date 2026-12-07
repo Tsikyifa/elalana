@@ -28,6 +28,18 @@ export function fetchAnnuaire() {
   return apiGet<AnnuaireContact[]>('/travaux/annuaire/')
 }
 
+export function createAnnuaireContact(payload: Partial<AnnuaireContact>) {
+  return apiPost<AnnuaireContact>('/travaux/annuaire/', payload)
+}
+
+export function updateAnnuaireContact(id: string, payload: Partial<AnnuaireContact>) {
+  return apiPut<AnnuaireContact>(`/travaux/annuaire/${id}/`, payload)
+}
+
+export function deleteAnnuaireContact(id: string) {
+  return apiDelete(`/travaux/annuaire/${id}/`)
+}
+
 export function fetchBacs() {
   return apiGet<BacItem[]>('/travaux/bacs/')
 }

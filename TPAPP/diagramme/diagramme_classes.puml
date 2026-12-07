@@ -1,5 +1,6 @@
 @startuml ELALANA_ClassDiagram
 hide circle
+skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
 skinparam nodesep 35
@@ -22,46 +23,48 @@ package "Géographie et réseau routier" {
         +province: enum
         +region: enum
         +district: string
+        +/display_name: string
     }
 
     class Axe {
-        +id: UUID
-        +designation: string
-        +type_axe: enum
-        +longueur_total: decimal
-        +description: string
-        +updated_at: datetime
+        #id: UUID
+        #designation: string
+        #type_axe: enum
+        #longueur_total: decimal
+        -description: text
+        -updated_at: datetime
     }
 
     class PKDistrict {
-        +id: int
-        +pk_debut: decimal
-        +pk_fin: decimal
-        +deb: string
-        +fin: string
-        +section: string
-        +longueur: decimal
-        +surface: enum
-        +save()
-        +clean()
+        -id: int
+        #pk_debut: decimal
+        #pk_fin: decimal
+        #deb: string
+        #fin: string
+        -section: string
+        -longueur: decimal
+        -surface: enum
+        -save()
+        -clean()
     }
 }
 
 package "Utilisateurs, rôles et sécurité" {
     class User {
-        +id: int
-        +username: string
-        +email: string
-        +first_name: string
-        +last_name: string
-        +is_staff: bool
-        +is_superuser: bool
-        +is_active: bool
+        #id: int
+        #username: string
+        #email: string
+        #first_name: string
+        #last_name: string
+        #is_staff: bool
+        #is_superuser: bool
+        #is_active: bool
+        -password: string
     }
 
     class Groupe <<Django Group>> {
-        +id: int
-        +name: enum
+        -id: int
+        #name: enum
         --
         admin
         chef_de_projet
@@ -70,231 +73,231 @@ package "Utilisateurs, rôles et sécurité" {
     }
 
     class UserProfile {
-        +id: int
-        +phone_number: string
-        +profile_image: ImageField
+        -id: int
+        #phone_number: string
+        #profile_image: ImageField
     }
 
     class PasswordResetCode {
-        +id: int
-        +code: string
-        +created_at: datetime
-        +is_used: bool
-        +is_valid()
+        -id: int
+        -code: string
+        -created_at: datetime
+        -is_used: bool
+        -is_valid()
     }
 
     class Notification {
-        +id: int
-        +type: enum
-        +title: string
-        +message: text
-        +related_model: string
-        +related_id: string
-        +is_read: bool
-        +created_at: datetime
-        +read_at: datetime
+        #id: int
+        #type: enum
+        #title: string
+        #message: text
+        #related_model: string
+        #related_id: string
+        #is_read: bool
+        #created_at: datetime
+        #read_at: datetime
     }
 
     class Archive {
-        +id: int
-        +model_name: enum
-        +model_id: string
-        +data: json
-        +archived_at: datetime
-        +reason: text
-        +restored: bool
-        +restored_at: datetime
-        +restore()
+        #id: int
+        #model_name: enum
+        #model_id: string
+        -data: json
+        #archived_at: datetime
+        #reason: text
+        #restored: bool
+        #restored_at: datetime
+        #restore()
     }
 }
 
 package "Suivi des travaux et collaboration" {
     class Marche {
-        +id: UUID
-        +num_marche: string
-        +description: text
-        +resume: string
-        +categorie: enum
-        +responsable: enum
-        +titulaire: string
-        +montant: decimal
-        +os_com: date
-        +est_anticipe: bool
-        +etape_actuelle: enum
+        #id: UUID
+        #num_marche: string
+        #description: text
+        #resume: string
+        #categorie: enum
+        #responsable: enum
+        #titulaire: string
+        #montant: decimal
+        #os_com: date
+        #est_anticipe: bool
+        #etape_actuelle: enum
         --Financement--
-        +financement: enum
-        +detail_financement: string
-        +tiers: string
+        #financement: enum
+        #detail_financement: string
+        #tiers: string
         --Délai--
-        +delai_unit: enum
-        +delai_nombre: integer
-        +delai_jours: integer
-        /region: string
-        /date_fin_actualisee: date
-        /longueur_totale: decimal
-        +clean()
-        +save()
+        #delai_unit: enum
+        #delai_nombre: integer
+        #delai_jours: integer
+        #/region: string
+        #/date_fin_actualisee: date
+        #/longueur_totale: decimal
+        -clean()
+        -save()
     }
 
     class PKMarche {
-        +id: int
-        +pk_debut: decimal
-        +pk_fin: decimal
-        +description: string
+        #id: int
+        #pk_debut: decimal
+        #pk_fin: decimal
+        #description: string
     }
 
     class Avancement {
-        +id: int
-        +date_avancement: date
-        +avancement_physique: decimal
-        +avancement_financier: decimal
-        +situation_w: enum
-        +detail_situation: text
-        +observation: text
-        /avancement_temporel: decimal
-        /est_en_retard: bool
+        #id: int
+        #date_avancement: date
+        #avancement_physique: decimal
+        #avancement_financier: decimal
+        #situation_w: enum
+        #detail_situation: text
+        #observation: text
+        #/avancement_temporel: decimal
+        #/est_en_retard: bool
     }
 
     class MediaAvancement {
-        +id: int
-        +fichier: FileField
-        +legende: string
-        +date_upload: datetime
+        #id: int
+        #fichier: FileField
+        #legende: string
+        #date_upload: datetime
     }
 
     class OS <<Ordre de service>> {
-        +id: int
-        +type_os: enum
-        +date_os: date
-        +commentaire: text
+        #id: int
+        #type_os: enum
+        #date_os: date
+        #commentaire: text
         --Délai supplémentaire--
-        +delai_supplementaire: integer
-        +delai_unit: enum
-        +delai_jours_supplementaire: integer
-        +clean()
+        #delai_supplementaire: integer
+        #delai_unit: enum
+        #delai_jours_supplementaire: integer
+        -clean()
     }
 
     class TravauxGlisse {
-        +id: int
-        +auc: enum
-        +date_auc: date
-        +passation: enum
-        +observation: text
-        +annee_origine: integer
-        +annee_report: integer
-        +montant_reliquat: decimal
-        +clean()
+        #id: int
+        #auc: enum
+        #date_auc: date
+        #passation: enum
+        #observation: text
+        #annee_origine: integer
+        #annee_report: integer
+        #montant_reliquat: decimal
+        -clean()
     }
 
     class MessageMarche {
-        +id: int
-        +contenu: text
-        +fichier: FileField
-        +created_at: datetime
-        +updated_at: datetime
+        #id: int
+        #contenu: text
+        #fichier: FileField
+        #created_at: datetime
+        -updated_at: datetime
     }
 }
 
 package "Données métier et référentiels" {
     class Bac {
-        +id: int
+        #id: int
         --Localisation--
-        +pk_bac: decimal
-        +region: enum
-        +localite: string
-        +longitude: decimal
-        +latitude: decimal
-        +riviere: string
+        #pk_bac: decimal
+        #region: enum
+        #localite: string
+        #longitude: decimal
+        #latitude: decimal
+        #riviere: string
         --Caractéristiques--
-        +longueur_travers: integer
-        +constructeur: string
-        +propulsion: enum
-        +portance: integer
-        +nbr_capacite: integer
-        +annee_acquisition: integer
-        +image: ImageField
+        #longueur_travers: integer
+        #constructeur: string
+        #propulsion: enum
+        #portance: integer
+        #nbr_capacite: integer
+        #annee_acquisition: integer
+        #image: ImageField
         --Exploitation--
-        +gestionnaire: string
-        +chef_bac: string
-        +employeur_passeur: enum
-        +nbre_passeur_fonc: integer
-        +nbre_passeur_ecd: integer
-        +nbre_passeur_ar: integer
+        #gestionnaire: string
+        #chef_bac: string
+        #employeur_passeur: enum
+        #nbre_passeur_fonc: integer
+        #nbre_passeur_ecd: integer
+        #nbre_passeur_ar: integer
         --État et entretien--
-        +etat_bac: enum
-        +detail_etat_bac: text
-        +observation: text
-        +annee_entretien: integer
-        +besoin_entretien_bac: decimal
+        #etat_bac: enum
+        #detail_etat_bac: text
+        #observation: text
+        #annee_entretien: integer
+        #besoin_entretien_bac: decimal
         --Financement et projets--
-        +etat_financement_bac: enum
-        +annee_exercice: integer
-        +projet_en_cours: text
-        +projet_en_perspective: text
+        #etat_financement_bac: enum
+        #annee_exercice: integer
+        #projet_en_cours: text
+        #projet_en_perspective: text
         --Audit--
-        +date_create: datetime
-        +date_update: datetime
+        #date_create: datetime
+        #date_update: datetime
     }
 
     class ConventionProgramme {
-        +id: int
-        +section: string
-        +region: enum
-        +annee: integer
+        #id: int
+        #section: string
+        #region: enum
+        #annee: integer
         --Tronçon--
-        +pk_debut: decimal
-        +localite_deb: string
-        +pk_fin: decimal
-        +localite_fin: string
-        +longueur: decimal
-        +longueur_traite: decimal
-        +nature_surface: enum
+        #pk_debut: decimal
+        #localite_deb: string
+        #pk_fin: decimal
+        #localite_fin: string
+        #longueur: decimal
+        #longueur_traite: decimal
+        #nature_surface: enum
         --Budget--
-        +montant_minima: decimal
-        +montant_souhaite: decimal
+        #montant_minima: decimal
+        #montant_souhaite: decimal
         --Audit--
-        +created_at: datetime
-        +updated_at: datetime
-        +save()
+        #created_at: datetime
+        #updated_at: datetime
+        -save()
     }
 
     class Annuaire {
-        +id: UUID
-        +nom: string
-        +region: enum
-        +fonction: string
-        +telephone: string
-        +telephone1: string
-        +whatsapp: string
-        +whatsapp1: string
-        +email: string
-        +save()
+        #id: UUID
+        #nom: string
+        #region: enum
+        #fonction: string
+        #telephone: string
+        #telephone1: string
+        #whatsapp: string
+        #whatsapp1: string
+        #email: string
+        -save()
     }
 }
 
 package "Agents IA" {
     class AgentLog {
-        +id: UUID
-        +agent_name: enum
-        +action: string
-        +details: text
-        +success: bool
-        +error_message: text
-        +execution_time: float
-        +created_at: datetime
+        #id: UUID
+        #agent_name: enum
+        #action: string
+        #details: text
+        #success: bool
+        #error_message: text
+        #execution_time: float
+        #created_at: datetime
     }
 
     class AgentDecision {
-        +id: UUID
-        +agent_name: string
-        +decision_type: enum
-        +target_model: string
-        +target_id: string
-        +reasoning: text
-        +action_taken: text
-        +executed: bool
-        +executed_at: datetime
-        +created_at: datetime
+        #id: UUID
+        #agent_name: string
+        #decision_type: enum
+        #target_model: string
+        #target_id: string
+        #reasoning: text
+        #action_taken: text
+        #executed: bool
+        #executed_at: datetime
+        #created_at: datetime
     }
 }
 
@@ -330,7 +333,14 @@ Axe "1" -- "0..*" ConventionProgramme : conventions
 AgentDecision ..> Marche : cible (target_id)
 
 ' ---------- Notes ----------
-note bottom of Axe
+note as LegendVisibility
+  <b>Visibilité UML appliquée au projet :</b>
+  <b>+</b> Public : exposé sans authentification (Localisation)
+  <b>#</b> Protégé : accès authentifié et/ou filtré par rôle/périmètre
+  <b>-</b> Privé : interne serveur / non exposé par les serializers API
+end note
+
+note left of Axe
   Un axe est suivi par un utilisateur
   (chef de projet). C'est ce lien qui
   limite la visibilité des marchés.

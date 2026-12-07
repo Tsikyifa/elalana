@@ -3,7 +3,7 @@ import * as XLSX from 'xlsx'
 import jsPDF from 'jspdf'
 import autoTable from 'jspdf-autotable'
 import type { AppPage } from '../../App'
-import { Bell, SignOut, List, Check, X, CheckCircle, DownloadSimple, FileXls, FilePdf, WarningCircle } from '@phosphor-icons/react'
+import { Bell, SignOut, List, Check, X, CheckCircle, DownloadSimple, FileXls, FilePdf, WarningCircle, Question } from '@phosphor-icons/react'
 import {
   fetchNotifications,
   fetchUnreadNotificationsCount,
@@ -37,13 +37,14 @@ const pageTitles: Record<AppPage, string> = {
 type HeaderProps = {
   activePage: AppPage
   onLogout?: () => void
+  onOpenOnboarding?: () => void
   mobileSidebarOpen?: boolean
   onToggleMobileSidebar?: () => void
   isAdmin?: boolean
   isSuperuser?: boolean
 }
 
-export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobileSidebar, isAdmin = false, isSuperuser = false }: HeaderProps) {
+export function Header({ activePage, onLogout, onOpenOnboarding, mobileSidebarOpen, onToggleMobileSidebar, isAdmin = false, isSuperuser = false }: HeaderProps) {
   const isMobile = useMediaQuery(MOBILE_QUERY)
   const [notifications, setNotifications] = useState<NotificationItem[]>([])
   const [unreadCount, setUnreadCount] = useState(0)
@@ -59,7 +60,6 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
   const [isExporting, setIsExporting] = useState(false)
   const [retardModal, setRetardModal] = useState<NotificationItem | null>(null)
   const [agentToast, setAgentToast] = useState<string | null>(null)
-  const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false)
 
   const seenNotificationIdsRef = useRef<Set<number>>(new Set())
   const isInitialLoadRef = useRef(true)
@@ -607,6 +607,7 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
           <button
             type="button"
             className="app-header__notify"
+            data-onboarding="header-notify"
             aria-label="Notifications"
             onClick={(e) => {
               e.stopPropagation()
@@ -684,93 +685,21 @@ export function Header({ activePage, onLogout, mobileSidebarOpen, onToggleMobile
           )}
         </div>
 
-        <ProfileMenu />
-
-        <div className="app-header__actions">
-          <button 
-            type="button" 
-            className="app-header__logout" 
-            onClick={() => setLogoutConfirmOpen(true)} 
-            aria-label="Se déconnecter" 
-            title="Se déconnecter"
-            style={{ display: isMobile ? 'none' : 'flex' }}
+        {onOpenOnboarding && (
+          <button
+            type="button"
+            className="app-header__notify"
+            data-onboarding="onboarding-replay"
+            aria-label="Visite guidée de l'application"
+            title="Visite guidée"
+            onClick={onOpenOnboarding}
           >
-            <SignOut size={17} />
+            <Question size={18} weight="bold" />
           </button>
-        </div>
+        )}
+
+        <ProfileMenu />
       </div>
-
-      {logoutConfirmOpen && onLogout && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(15, 23, 42, 0.52)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: 20,
-            zIndex: 2000,
-          }}
-          onClick={() => setLogoutConfirmOpen(false)}
-        >
-          <div
-            style={{
-              width: '100%',
-              maxWidth: 420,
-              background: 'var(--panel)',
-              border: '1px solid var(--border)',
-              borderRadius: 18,
-              padding: 20,
-              boxShadow: 'var(--shadow-md)',
-            }}
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div style={{ display: 'grid', gap: 8, marginBottom: 18 }}>
-              <div style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-strong)' }}>Déconnexion</div>
-              <div style={{ color: 'var(--muted)', lineHeight: 1.5 }}>
-                Voulez-vous vraiment vous déconnecter ?
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                onClick={() => setLogoutConfirmOpen(false)}
-                style={{
-                  border: '1px solid var(--border)',
-                  background: 'transparent',
-                  color: 'var(--text)',
-                  borderRadius: 10,
-                  padding: '10px 14px',
-                  cursor: 'pointer',
-                  fontWeight: 600,
-                }}
-              >
-                Annuler
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setLogoutConfirmOpen(false)
-                  onLogout()
-                }}
-                style={{
-                  background: 'var(--danger)',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: 10,
-                  padding: '10px 14px',
-                  cursor: 'pointer',
-                  fontWeight: 700,
-                }}
-              >
-                Oui, me déconnecter
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Toast de confirmation — décision IA approuvée, chef de projet notifié */}
       {agentToast && (

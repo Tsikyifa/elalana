@@ -12,7 +12,7 @@ from .models import (
 )
 from travaux.models import (
     Localisation, Axe, Bac, Marche, PKMarche, Avancement, MediaAvancement, OS,
-    TravauxGlisse, ConventionProgramme, MessageMarche, Notification
+    TravauxGlisse, ConventionProgramme, MessageMarche, Notification, Annuaire
 )
 
 
@@ -520,6 +520,16 @@ class ConventionProgrammeSerializer(serializers.ModelSerializer):
         model = ConventionProgramme
         fields = '__all__'
         read_only_fields = ['longueur', 'created_at', 'updated_at']
+
+
+# --- ANNUAIRE ---
+class AnnuaireSerializer(serializers.ModelSerializer):
+    region_display = serializers.CharField(source='get_region_display', read_only=True)
+
+    class Meta:
+        model = Annuaire
+        fields = ['id', 'nom', 'fonction', 'region', 'region_display', 'telephone', 'telephone1', 'whatsapp', 'whatsapp1', 'email']
+        read_only_fields = ['id']
 
 
 # --- DISCUSSION D'UN MARCHÉ ---

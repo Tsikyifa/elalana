@@ -370,6 +370,7 @@ export function AgentChatWidget({ variant = 'floating' }: AgentChatWidgetProps) 
       {!isPage && !isOpen && (
         <button
           ref={fabButtonRef}
+          data-onboarding="agent-fab"
           className={`agent-fab ${isDragging ? 'agent-fab--dragging' : ''}`}
           style={
             fabPosition

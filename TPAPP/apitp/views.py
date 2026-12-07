@@ -33,7 +33,7 @@ from .serializers import *
 logger = logging.getLogger(__name__)
 from travaux.models import (
     Localisation, Axe, Bac, Marche, PKMarche, Avancement, MediaAvancement, OS,
-    TravauxGlisse, ConventionProgramme, MessageMarche, Notification
+    TravauxGlisse, ConventionProgramme, MessageMarche, Notification, Annuaire
 )
 from django.db.models import Sum, Count, Q, Avg
 from django.http import JsonResponse
@@ -1882,4 +1882,27 @@ class ConventionProgrammeViewSet(viewsets.ModelViewSet):
         annee = self.request.query_params.get('annee', '').strip()
         if annee:
             queryset = queryset.filter(annee=annee)
+        return queryset
+
+
+class AnnuaireViewSet(viewsets.ModelViewSet):
+    permission_classes = [permissions.IsAuthenticated]
+    queryset = Annuaire.objects.all().order_by('region', 'fonction')
+    serializer_class = AnnuaireSerializer
+    pagination_class = None
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        q = self.request.query_params.get('q', '').strip()
+        if q:
+            queryset = queryset.filter(
+                Q(nom__icontains=q) |
+                Q(fonction__icontains=q) |
+                Q(telephone__icontains=q) |
+                Q(telephone1__icontains=q) |
+                Q(email__icontains=q)
+            )
+        region = self.request.query_params.get('region', '').strip()
+        if region:
+            queryset = queryset.filter(region=region)
         return queryset

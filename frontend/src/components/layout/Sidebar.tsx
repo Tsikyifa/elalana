@@ -152,6 +152,7 @@ export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, c
               <button
                 key={item.key}
                 type="button"
+                data-onboarding={`nav-${item.key}`}
                 className={`sidebar__item${activePage === item.key ? ' sidebar__item--active' : ''}`}
                 onClick={() => {
                   if (isMobileOpen && onCloseMobile) onCloseMobile()
@@ -169,63 +170,66 @@ export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, c
         </nav>
       </div>
 
-      <button
-        type="button"
-        className="sidebar__profile"
-        aria-label={`Accéder au profil de ${profileName}`}
-        onClick={() => onPageChange('profile')}
-        style={{
-          background: 'transparent',
-          border: 'none',
-          padding: 0,
-          width: '100%',
-          textAlign: 'left',
-          cursor: 'pointer',
-        }}
-      >
-        {profileAvatar ? (
-          <img
-            className="sidebar__avatar sidebar__avatar--image"
-            src={profileAvatar}
-            alt={`Profil de ${profileName}`}
-            title={`Profil de ${profileName}`}
-          />
-        ) : (
-          <div className="sidebar__avatar" aria-label={`Profil de ${profileName}`}>{profileInitials}</div>
-        )}
-        {!isCollapsed && (
-          <div>
-            <small className="sidebar__profile-role">{profileRoleLabel}</small>
-            <div className="sidebar__profile-name">{profileName}</div>
-          </div>
-        )}
-      </button>
-
-      {/* Bouton de déconnexion - seulement sur mobile */}
-      {isMobile && onLogout && (
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', marginTop: 'auto' }}>
         <button
           type="button"
-          onClick={() => setLogoutConfirmOpen(true)}
+          className="sidebar__profile"
+          data-onboarding="sidebar-profile"
+          aria-label={`Accéder au profil de ${profileName}`}
+          onClick={() => onPageChange('profile')}
           style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 12,
-            padding: '12px 16px',
-            margin: '0 12px 12px',
-            background: 'rgba(201, 77, 77, 0.1)',
-            border: '1px solid rgba(201, 77, 77, 0.3)',
-            borderRadius: 8,
-            color: '#f87171',
-            fontSize: 14,
-            fontWeight: 600,
+            background: 'transparent',
+            border: 'none',
+            padding: 0,
+            width: '100%',
+            textAlign: 'left',
             cursor: 'pointer',
-            width: 'calc(100% - 24px)',
+            flex: 1,
           }}
         >
-          <SignOut size={18} weight="bold" />
-          <span>Se déconnecter</span>
+          {profileAvatar ? (
+            <img
+              className="sidebar__avatar sidebar__avatar--image"
+              src={profileAvatar}
+              alt={`Profil de ${profileName}`}
+              title={`Profil de ${profileName}`}
+            />
+          ) : (
+            <div className="sidebar__avatar" aria-label={`Profil de ${profileName}`}>{profileInitials}</div>
+          )}
+          {!isCollapsed && (
+            <div>
+              <small className="sidebar__profile-role">{profileRoleLabel}</small>
+              <div className="sidebar__profile-name">{profileName}</div>
+            </div>
+          )}
         </button>
-      )}
+
+        {/* Bouton de déconnexion - à côté du profil */}
+        {onLogout && (
+          <button
+            type="button"
+            onClick={() => setLogoutConfirmOpen(true)}
+            aria-label="Se déconnecter"
+            title="Se déconnecter"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 32,
+              height: 32,
+              border: '1px solid var(--border)',
+              borderRadius: 8,
+              background: 'var(--panel-muted)',
+              color: 'var(--text-strong)',
+              cursor: 'pointer',
+              flexShrink: 0,
+            }}
+          >
+            <SignOut size={16} weight="bold" />
+          </button>
+        )}
+      </div>
     </aside>
 
     {logoutConfirmOpen && onLogout && (

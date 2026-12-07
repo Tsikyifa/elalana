@@ -18,6 +18,7 @@ import './App.css'
 import { API_BASE_URL } from './api/client'
 import { logout } from './api/auth.api'
 import { fetchCurrentUser } from './api/users.api'
+import { hasCompletedOnboarding } from './components/onboarding/AppOnboarding'
 
 export type { AppPage } from './routes/hashRoute'
 
@@ -89,9 +90,11 @@ function App() {
   const [route, setRoute] = useState<Route>(readRoute)
   const [session, setSession] = useState<Session>('checking')
   const [currentUser, setCurrentUser] = useState<AppUser | null>(null)
+  const [onboardingOpen, setOnboardingOpen] = useState(false)
 
   const authRequestIdRef = useRef(0)
   const pendingRoute = useRef<Route | null>(null)
+  const autoCheckedOnboardingUserRef = useRef<number | null>(null)
 
   useEffect(() => {
     const syncFromHash = () => setRoute(readRoute())
@@ -211,6 +214,8 @@ function App() {
     //    empêche tout rendu transitoire avec l'ancien utilisateur.
     setCurrentUser(null)
     setSession('anonymous')
+    setOnboardingOpen(false)
+    autoCheckedOnboardingUserRef.current = null
     window.localStorage.setItem(AUTH_STORAGE_KEY, 'anonymous')
     window.sessionStorage.clear()
     clearAuthCookies()
@@ -244,6 +249,18 @@ function App() {
     route.page === LOGIN_PAGE ||
     route.page === REGISTER_PAGE ||
     route.page === FORGOT_PASSWORD_PAGE
+
+  // Déclenchement automatique de l'App Onboarding à la première connexion de l'utilisateur
+  useEffect(() => {
+    if (session !== 'authenticated' || !currentUser?.id || isAuthRoute) return
+    if (autoCheckedOnboardingUserRef.current === currentUser.id) return
+    autoCheckedOnboardingUserRef.current = currentUser.id
+
+    if (!hasCompletedOnboarding(currentUser.id)) {
+      const timer = window.setTimeout(() => setOnboardingOpen(true), 350)
+      return () => window.clearTimeout(timer)
+    }
+  }, [session, currentUser, isAuthRoute])
 
   if (session === 'checking') {
     if (currentUser || isAuthRoute) {
@@ -308,6 +325,7 @@ function App() {
           canManageUsers={Boolean(
             currentUser?.is_superuser || currentUser?.roles.includes('admin'),
           )}
+          userId={currentUser?.id ?? null}
           userRoles={currentUser?.roles ?? []}
           userDisplayName={
             currentUser
@@ -318,6 +336,9 @@ function App() {
           }
           userAvatarUrl={currentUser?.profile_image ?? null}
           isSuperuser={currentUser?.is_superuser ?? false}
+          onboardingOpen={onboardingOpen}
+          onOpenOnboarding={() => setOnboardingOpen(true)}
+          onCloseOnboarding={() => setOnboardingOpen(false)}
         >
           <AppRoutes
             route={route}
@@ -414,6 +435,7 @@ function App() {
       canManageUsers={Boolean(
         currentUser?.is_superuser || currentUser?.roles.includes('admin'),
       )}
+      userId={currentUser?.id ?? null}
       userRoles={currentUser?.roles ?? []}
       userDisplayName={
         currentUser
@@ -424,6 +446,9 @@ function App() {
       }
       userAvatarUrl={currentUser?.profile_image ?? null}
       isSuperuser={currentUser?.is_superuser ?? false}
+      onboardingOpen={onboardingOpen}
+      onOpenOnboarding={() => setOnboardingOpen(true)}
+      onCloseOnboarding={() => setOnboardingOpen(false)}
     >
       <AppRoutes
         route={route}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Header } from './Header'
 import { Sidebar } from './Sidebar'
 import { AgentChatWidget } from '../AgentChatWidget'
+import { AppOnboarding } from '../onboarding/AppOnboarding'
 import type { ReactNode } from 'react'
 import type { AppPage } from '../../App'
 import { MOBILE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery'
@@ -12,13 +13,31 @@ type LayoutProps = {
   onPageChange: (page: AppPage) => void
   onLogout?: () => void
   canManageUsers?: boolean
+  userId?: number | null
   userRoles?: string[]
   userDisplayName?: string
   userAvatarUrl?: string | null
   isSuperuser?: boolean
+  onboardingOpen?: boolean
+  onOpenOnboarding?: () => void
+  onCloseOnboarding?: () => void
 }
 
-export function Layout({ children, activePage, onPageChange, onLogout, canManageUsers = false, userRoles = [], userDisplayName, userAvatarUrl = null, isSuperuser = false }: LayoutProps) {
+export function Layout({
+  children,
+  activePage,
+  onPageChange,
+  onLogout,
+  canManageUsers = false,
+  userId = null,
+  userRoles = [],
+  userDisplayName,
+  userAvatarUrl = null,
+  isSuperuser = false,
+  onboardingOpen = false,
+  onOpenOnboarding,
+  onCloseOnboarding,
+}: LayoutProps) {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
   const isMobile = useMediaQuery(MOBILE_QUERY)
   const isAdminOrSuperadmin = isSuperuser || userRoles.includes('admin') || userRoles.includes('superadmin')
@@ -59,6 +78,7 @@ export function Layout({ children, activePage, onPageChange, onLogout, canManage
         <Header
           activePage={activePage}
           onLogout={onLogout}
+          onOpenOnboarding={onOpenOnboarding}
           mobileSidebarOpen={mobileSidebarOpen}
           onToggleMobileSidebar={() => setMobileSidebarOpen((s) => !s)}
           isAdmin={userRoles.includes('admin')}
@@ -67,6 +87,17 @@ export function Layout({ children, activePage, onPageChange, onLogout, canManage
         <main>{children}</main>
       </div>
       {isAdminOrSuperadmin && activePage !== 'agent' && <AgentChatWidget />}
+      {onCloseOnboarding && (
+        <AppOnboarding
+          userId={userId}
+          userDisplayName={userDisplayName}
+          userRoles={userRoles}
+          isSuperuser={isSuperuser}
+          isMobile={isMobile}
+          isOpen={onboardingOpen}
+          onClose={onCloseOnboarding}
+        />
+      )}
     </div>
   )
 }
