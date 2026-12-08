@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import type { AppPage } from '../../App'
-import { AnchorSimple, Archive as ArchiveIcon, BookOpen, Briefcase, ChartBar, House, MapTrifold, SignOut, UsersThree } from '@phosphor-icons/react'
+import { AnchorSimple, Archive as ArchiveIcon, BookOpen, Briefcase, ChartBar, House, MapTrifold, SignOut, UsersThree, X } from '@phosphor-icons/react'
 import { PanelLeft } from 'lucide-react'
 import { MOBILE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery'
 import { getMediaUrl } from '../../api/client'
@@ -37,6 +37,7 @@ type SidebarProps = {
   userAvatarUrl?: string | null
   isSuperuser?: boolean
   onLogout?: () => void
+  onboardingActive?: boolean
 }
 
 function getVisibleMenuItems(userRoles: string[] = [], canManageUsers: boolean, isSuperuser: boolean = false) {
@@ -69,7 +70,7 @@ function getRoleLabel(userRoles: string[] = []) {
   return matchingRole ? roleMap[matchingRole] : 'Utilisateur'
 }
 
-export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, canManageUsers = false, userRoles = [], userDisplayName, userAvatarUrl = null, isSuperuser = false, onLogout }: SidebarProps) {
+export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, canManageUsers = false, userRoles = [], userDisplayName, userAvatarUrl = null, isSuperuser = false, onLogout, onboardingActive = false }: SidebarProps) {
   const [collapsed, setCollapsed] = useState(false)
   const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false)
   const isMobile = useMediaQuery(MOBILE_QUERY)
@@ -86,7 +87,7 @@ export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, c
     .map((part) => part[0]?.toUpperCase() ?? '')
     .join('') || 'U'
 
-  // Le repli desktop n'a pas de sens dans un tiroir : on l'ignore sur mobile.
+  // Le collapse est possible sur PC, sur mobile c'est un drawer
   const isCollapsed = collapsed && !isMobile
 
   // Bloque le scroll de la page tant que le tiroir est ouvert.
@@ -136,9 +137,22 @@ export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, c
             aria-label={isCollapsed ? 'Agrandir la sidebar' : 'Réduire la sidebar'}
             title={isCollapsed ? 'Agrandir la sidebar' : 'Réduire la sidebar'}
             onClick={handleToggleCollapse}
+            style={{ display: isMobile ? 'none' : 'inline-flex' }}
           >
             <PanelLeft size={16} />
           </button>
+          {isMobile && (
+            <button
+              type="button"
+              className="sidebar__collapse-toggle"
+              aria-label="Fermer le menu"
+              title="Fermer le menu"
+              onClick={onCloseMobile}
+              style={{ display: 'inline-flex' }}
+            >
+              <X size={16} />
+            </button>
+          )}
         </div>
       </div>
 
@@ -155,8 +169,10 @@ export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, c
                 data-onboarding={`nav-${item.key}`}
                 className={`sidebar__item${activePage === item.key ? ' sidebar__item--active' : ''}`}
                 onClick={() => {
-                  if (isMobileOpen && onCloseMobile) onCloseMobile()
-                  onPageChange(item.key)
+                  if (!onboardingActive) {
+                    if (isMobileOpen && onCloseMobile) onCloseMobile()
+                    onPageChange(item.key)
+                  }
                 }}
                 title={isCollapsed ? item.label : undefined}
               >
@@ -176,14 +192,18 @@ export function Sidebar({ activePage, onPageChange, mobileOpen, onCloseMobile, c
           className="sidebar__profile"
           data-onboarding="sidebar-profile"
           aria-label={`Accéder au profil de ${profileName}`}
-          onClick={() => onPageChange('profile')}
+          onClick={() => {
+            if (!onboardingActive) {
+              onPageChange('profile')
+            }
+          }}
           style={{
             background: 'transparent',
             border: 'none',
             padding: 0,
             width: '100%',
             textAlign: 'left',
-            cursor: 'pointer',
+            cursor: onboardingActive ? 'default' : 'pointer',
             flex: 1,
           }}
         >

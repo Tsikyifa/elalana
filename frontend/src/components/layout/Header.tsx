@@ -38,13 +38,14 @@ type HeaderProps = {
   activePage: AppPage
   onLogout?: () => void
   onOpenOnboarding?: () => void
+  onboardingOpen?: boolean
   mobileSidebarOpen?: boolean
   onToggleMobileSidebar?: () => void
   isAdmin?: boolean
   isSuperuser?: boolean
 }
 
-export function Header({ activePage, onLogout, onOpenOnboarding, mobileSidebarOpen, onToggleMobileSidebar, isAdmin = false, isSuperuser = false }: HeaderProps) {
+export function Header({ activePage, onLogout, onOpenOnboarding, onboardingOpen = false, mobileSidebarOpen, onToggleMobileSidebar, isAdmin = false, isSuperuser = false }: HeaderProps) {
   const isMobile = useMediaQuery(MOBILE_QUERY)
   const [notifications, setNotifications] = useState<NotificationItem[]>([])
   const [unreadCount, setUnreadCount] = useState(0)
@@ -685,7 +686,7 @@ export function Header({ activePage, onLogout, onOpenOnboarding, mobileSidebarOp
           )}
         </div>
 
-        {onOpenOnboarding && (
+        {onOpenOnboarding && !onboardingOpen && (
           <button
             type="button"
             className="app-header__notify"

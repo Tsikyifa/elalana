@@ -39,8 +39,20 @@ export function Layout({
   onCloseOnboarding,
 }: LayoutProps) {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
+  const [isSidebarStep, setIsSidebarStep] = useState(false)
   const isMobile = useMediaQuery(MOBILE_QUERY)
   const isAdminOrSuperadmin = isSuperuser || userRoles.includes('admin') || userRoles.includes('superadmin')
+
+  // Ouvrir/fermer le sidebar pendant les étapes du sidebar (mobile uniquement)
+  useEffect(() => {
+    if (onboardingOpen && isSidebarStep && isMobile && !mobileSidebarOpen) {
+      // Sur mobile, ouvrir le drawer automatiquement pendant l'onboarding
+      setMobileSidebarOpen(true)
+    } else if (onboardingOpen && !isSidebarStep && mobileSidebarOpen && isMobile) {
+      // Fermer le drawer quand on quitte les étapes sidebar (pendant l'onboarding)
+      setMobileSidebarOpen(false)
+    }
+  }, [isSidebarStep, isMobile, mobileSidebarOpen, onboardingOpen])
 
   // Retour au format desktop (rotation, redimensionnement) : on referme le tiroir,
   // sinon il resterait en position fixed par-dessus le contenu.
@@ -73,12 +85,14 @@ export function Layout({
         userAvatarUrl={userAvatarUrl}
         isSuperuser={isSuperuser}
         onLogout={onLogout}
+        onboardingActive={onboardingOpen}
       />
       <div className="layout-content">
         <Header
           activePage={activePage}
           onLogout={onLogout}
           onOpenOnboarding={onOpenOnboarding}
+          onboardingOpen={onboardingOpen}
           mobileSidebarOpen={mobileSidebarOpen}
           onToggleMobileSidebar={() => setMobileSidebarOpen((s) => !s)}
           isAdmin={userRoles.includes('admin')}
@@ -96,6 +110,7 @@ export function Layout({
           isMobile={isMobile}
           isOpen={onboardingOpen}
           onClose={onCloseOnboarding}
+          onSidebarStepChange={setIsSidebarStep}
         />
       )}
     </div>

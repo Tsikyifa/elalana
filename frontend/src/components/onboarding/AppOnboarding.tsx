@@ -67,6 +67,7 @@ type AppOnboardingProps = {
   isMobile?: boolean
   isOpen: boolean
   onClose: () => void
+  onSidebarStepChange?: (isSidebarStep: boolean) => void
 }
 
 function getRoleSummaryLabel(userRoles: string[], isSuperuser: boolean): string {
@@ -86,6 +87,7 @@ export function AppOnboarding({
   isMobile = false,
   isOpen,
   onClose,
+  onSidebarStepChange,
 }: AppOnboardingProps) {
   const [stepIndex, setStepIndex] = useState(0)
   const [spotlightRect, setSpotlightRect] = useState<SpotlightRect | null>(null)
@@ -94,6 +96,9 @@ export function AppOnboarding({
   const isAdmin = isSuperuser || userRoles.includes('admin') || userRoles.includes('superadmin')
   const isProjectManager = userRoles.includes('chef_de_projet') && !isAdmin
   const roleLabel = getRoleSummaryLabel(userRoles, isSuperuser)
+
+  // Étapes du sidebar pour détecter quand l'ouvrir
+  const sidebarStepIds = ['sidebar', 'dashboard', 'travaux', 'carto', 'bac', 'cp', 'annuaire', 'admin', 'archives', 'profile']
 
   const steps = useMemo<OnboardingStep[]>(() => {
     const list: OnboardingStep[] = [
@@ -130,7 +135,7 @@ export function AppOnboarding({
         description: isProjectManager
           ? 'Votre barre latérale regroupe uniquement les modules nécessaires à votre périmètre : Tableau de bord, Avancement et Cartographie.'
           : 'Utilisez le menu latéral pour naviguer rapidement entre les différents modules de la plateforme. Sur ordinateur, vous pouvez aussi le réduire en cliquant sur le logo.',
-        targetSelector: isMobile ? null : '#app-sidebar .sidebar__nav',
+        targetSelector: '#app-sidebar .sidebar__nav',
         icon: <Compass size={22} weight="bold" />,
       },
       {
@@ -139,7 +144,7 @@ export function AppOnboarding({
         title: 'Tableau de bord',
         description:
           'Retrouvez ici la synthèse globale : nombre de marchés, avancements moyens (physique, financier, temporel), graphiques et alertes de retard.',
-        targetSelector: isMobile ? null : '[data-onboarding="nav-dashboard"]',
+        targetSelector: '[data-onboarding="nav-dashboard"]',
         icon: <House size={22} weight="bold" />,
       },
       {
@@ -149,7 +154,7 @@ export function AppOnboarding({
         description: isProjectManager
           ? 'Accédez à vos marchés assignés, cliquez sur « Nouveau relevé d’avancement » pour mettre à jour les taux, joindre des justificatifs ou participer aux discussions.'
           : 'Consultez la liste des marchés (PPM), les travaux glissés, l’historique des avancements, les ordres de service et les discussions.',
-        targetSelector: isMobile ? null : '[data-onboarding="nav-travaux"]',
+        targetSelector: '[data-onboarding="nav-travaux"]',
         icon: <Briefcase size={22} weight="bold" />,
       },
       {
@@ -158,7 +163,7 @@ export function AppOnboarding({
         title: 'Cartographie du réseau routier',
         description:
           'Visualisez chaque axe routier et les segments de marché découpés par PK avec un code couleur selon leur état (à jour, en retard, en passation).',
-        targetSelector: isMobile ? null : '[data-onboarding="nav-cartographie"]',
+        targetSelector: '[data-onboarding="nav-cartographie"]',
         icon: <MapTrifold size={22} weight="bold" />,
       },
     ]
@@ -171,7 +176,7 @@ export function AppOnboarding({
         title: 'Bacs fluviaux',
         description:
           'Consultez l\'état opérationnel des bacs (en service, hors service, en maintenance) et les informations techniques de chaque franchissement.',
-        targetSelector: isMobile ? null : '[data-onboarding="nav-bac"]',
+        targetSelector: '[data-onboarding="nav-bac"]',
         icon: <AnchorSimple size={22} weight="bold" />,
       })
 
@@ -181,7 +186,7 @@ export function AppOnboarding({
         title: 'Conventions de Programme',
         description:
           'Accédez au plan pluriannuel des travaux : tronçons programmés, longueurs, budgets souhaités et minima par année budgétaire.',
-        targetSelector: isMobile ? null : '[data-onboarding="nav-cp"]',
+        targetSelector: '[data-onboarding="nav-cp"]',
         icon: <ChartBar size={22} weight="bold" />,
       })
 
@@ -191,7 +196,7 @@ export function AppOnboarding({
         title: 'Annuaire des intervenants',
         description:
           'Retrouvez la liste des entreprises, responsables techniques et contacts des différents intervenants sur les projets routiers.',
-        targetSelector: isMobile ? null : '[data-onboarding="nav-annuaire"]',
+        targetSelector: '[data-onboarding="nav-annuaire"]',
         icon: <BookOpen size={22} weight="bold" />,
       })
     }
@@ -203,7 +208,7 @@ export function AppOnboarding({
         title: 'Gestion des utilisateurs',
         description:
           'Validez les nouvelles inscriptions, attribuez les rôles (Admin, Chef de projet, DRTP, Visiteur) et gérez les comptes de la plateforme.',
-        targetSelector: isMobile ? null : '[data-onboarding="nav-users"]',
+        targetSelector: '[data-onboarding="nav-users"]',
         icon: <ShieldCheck size={22} weight="bold" />,
       })
 
@@ -213,8 +218,18 @@ export function AppOnboarding({
         title: 'Archives et restauration',
         description:
           'Consultez et restaurez des éléments archivés (marchés, intervenants, doléances) si nécessaire. Les archives gardent une trace historique des données.',
-        targetSelector: isMobile ? null : '[data-onboarding="nav-archives"]',
+        targetSelector: '[data-onboarding="nav-archives"]',
         icon: <Archive size={22} weight="bold" />,
+      })
+
+      list.push({
+        id: 'profile',
+        badge: 'Personnalisation',
+        title: 'Profil, thème et aide',
+        description:
+          'Cliquez sur votre profil pour modifier vos informations ou photo, et passez en mode clair/sombre en haut à droite.',
+        targetSelector: '[data-onboarding="sidebar-profile"]',
+        icon: <UserCircle size={22} weight="bold" />,
       })
 
       list.push({
@@ -239,16 +254,6 @@ export function AppOnboarding({
       icon: <Bell size={22} weight="bold" />,
     })
 
-    list.push({
-      id: 'profile',
-      badge: 'Personnalisation',
-      title: 'Profil, thème et aide',
-      description:
-        'Cliquez sur votre profil pour modifier vos informations ou photo, passez en mode clair/sombre en haut à droite, et relancez cette visite guidée à tout moment via le bouton « ? ».',
-      targetSelector: isMobile ? '[data-onboarding="onboarding-replay"]' : '[data-onboarding="sidebar-profile"]',
-      icon: <UserCircle size={22} weight="bold" />,
-    })
-
     return list
   }, [isAdmin, isMobile, isProjectManager, userDisplayName])
 
@@ -259,6 +264,14 @@ export function AppOnboarding({
   }, [isOpen])
 
   const currentStep = steps[stepIndex] ?? steps[0]
+
+  // Notifier le parent quand l'étape change pour ouvrir/fermer le sidebar
+  useEffect(() => {
+    if (onSidebarStepChange) {
+      const isSidebarStep = sidebarStepIds.includes(currentStep.id)
+      onSidebarStepChange(isSidebarStep)
+    }
+  }, [currentStep.id, onSidebarStepChange])
 
   const finishOnboarding = useCallback(() => {
     markOnboardingCompleted(userId)
@@ -331,17 +344,24 @@ export function AppOnboarding({
     let top = spot.top
     let left = spot.left + spot.width + gap
 
-    // Si pas assez de place à droite, essayer à gauche, puis en dessous, puis au-dessus
-    if (left + cardW > vw - 16) {
-      const tryLeft = spot.left - cardW - gap
-      if (tryLeft >= 16) {
-        left = tryLeft
-      } else {
-        left = Math.min(Math.max(16, spot.left + spot.width / 2 - cardW / 2), vw - cardW - 16)
-        if (spot.top + spot.height + gap + cardH <= vh - 16) {
-          top = spot.top + spot.height + gap
+    // Si l'élément est le profil ou les archives (en bas du sidebar), placer la carte au-dessus avec plus d'espace
+    const isBottomSidebarElement = currentStep.id === 'profile' || currentStep.id === 'archives'
+    if (isBottomSidebarElement || spot.top + spot.height > vh * 0.6) {
+      top = spot.top - cardH - gap - 50 // Plus d'espace au-dessus
+      left = Math.min(Math.max(16, spot.left + spot.width / 2 - cardW / 2), vw - cardW - 16)
+    } else {
+      // Sinon, logique normale : à droite, puis à gauche si pas de place
+      if (left + cardW > vw - 16) {
+        const tryLeft = spot.left - cardW - gap
+        if (tryLeft >= 16) {
+          left = tryLeft
         } else {
-          top = Math.max(16, spot.top - cardH - gap)
+          left = Math.min(Math.max(16, spot.left + spot.width / 2 - cardW / 2), vw - cardW - 16)
+          if (spot.top + spot.height + gap + cardH <= vh - 16) {
+            top = spot.top + spot.height + gap
+          } else {
+            top = Math.max(16, spot.top - cardH - gap)
+          }
         }
       }
     }

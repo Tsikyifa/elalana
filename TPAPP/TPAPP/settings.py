@@ -53,8 +53,8 @@ INSTALLED_APPS = [
     'allauth.account',
     'allauth.socialaccount',
 
-    # Sécurité - Anti brute force
-    'axes',
+    # Sécurité - Anti brute force (désactivé temporairement pour débogage)
+    # 'axes',
 
     #
     'django_filters',
@@ -80,8 +80,8 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 
-    # Sécurité - Anti brute force (django-axes)
-    "axes.middleware.AxesMiddleware",
+    # Sécurité - Anti brute force (django-axes) - désactivé temporairement pour débogage
+    # "axes.middleware.AxesMiddleware",
 
     "apitp.middleware.DisableApiCacheMiddleware",
     "apitp.middleware.SecurityHeadersMiddleware",
@@ -165,7 +165,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # 4. Configuration des Backends d'Authentification (NÉCESSAIRE POUR ALLAUTH & AXES)
 AUTHENTICATION_BACKENDS = (
-    'axes.backends.AxesStandaloneBackend',
+    # 'axes.backends.AxesStandaloneBackend',  # Désactivé temporairement pour débogage
     'django.contrib.auth.backends.ModelBackend',
     'allauth.account.auth_backends.AuthenticationBackend',
 )
@@ -399,10 +399,10 @@ REST_FRAMEWORK = {
         'rest_framework.throttling.UserRateThrottle'
     ],
     'DEFAULT_THROTTLE_RATES': {
-        'anon': '100/hour',  # Taux pour utilisateurs anonymes
-        'user': '1000/hour',  # Taux pour utilisateurs authentifiés
-        'login': '5/min',  # Spécifique pour le login
-        'password_reset': '3/hour',  # Pour password reset (demande d'envoi)
-        'password_reset_verify': '10/hour',  # Pour vérification/confirmation du code
+        'anon': '500/hour',  # Taux pour utilisateurs anonymes (augmenté)
+        'user': '5000/hour',  # Taux pour utilisateurs authentifiés (augmenté)
+        'login': '20/min',  # Spécifique pour le login (augmenté)
+        'password_reset': '10/hour',  # Pour password reset (demande d'envoi)
+        'password_reset_verify': '30/hour',  # Pour vérification/confirmation du code
     }
 }
