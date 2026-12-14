@@ -82,7 +82,7 @@ export function ConventionProgrammeList() {
   }, [annee, items, region, search, surface])
 
   const stats = useMemo(() => {
-    const totalMinima = items.reduce((sum, item) => sum + (Number(item.montant_souhaite) || 0), 0)
+    const totalMinima = items.reduce((sum, item) => sum + (Number(item.montant_minima) || 0), 0)
     const totalSouhaite = items.reduce((sum, item) => sum + (Number(item.montant_souhaite) || 0), 0)
     const kmRb = items
       .filter((item) => item.nature_surface === 'RB')
