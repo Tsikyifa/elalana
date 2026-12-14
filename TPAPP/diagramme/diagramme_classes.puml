@@ -1,11 +1,20 @@
 @startuml ELALANA_ClassDiagram
+top to bottom direction
 hide circle
+skinparam dpi 150
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
-skinparam nodesep 35
-skinparam ranksep 45
-skinparam defaultFontSize 12
+skinparam nodesep 25
+skinparam ranksep 38
+skinparam padding 4
+skinparam defaultFontSize 14
+skinparam packageFontSize 16
+skinparam classFontSize 16
+skinparam classFontStyle bold
+skinparam classAttributeFontSize 14
+skinparam noteFontSize 13
+skinparam arrowFontSize 13
 skinparam class {
     BackgroundColor White
     BorderColor DarkSlateGray
@@ -330,7 +339,7 @@ User "0..1" -- "0..*" MessageMarche : auteur
 ' ---------- Relations Référentiels & IA ----------
 Axe "1" -- "0..*" Bac : bacs
 Axe "1" -- "0..*" ConventionProgramme : conventions
-AgentDecision ..> Marche : cible (target_id)
+Marche <.. AgentDecision : cible (target_id)
 
 ' ---------- Notes ----------
 note as LegendVisibility
@@ -346,14 +355,51 @@ note left of Axe
   limite la visibilité des marchés.
 end note
 
-note right of OS
+note bottom of OS
   Les avancements et les ordres de service
   déterminent l'état d'exécution du marché.
 end note
 
-note bottom of Annuaire
+note top of Annuaire
   Classe autonome : aucun lien
   avec les autres entités.
 end note
+
+' ---------- Contraintes de mise en page verticale (portrait A4) ----------
+' Légende centrée tout en haut pour ne pas élargir le diagramme
+LegendVisibility -[hidden]down-> User
+LegendVisibility -[hidden]down-> Localisation
+
+' Package Utilisateurs (3 colonnes x 3 lignes)
+Groupe -[hidden]right-> UserProfile
+UserProfile -[hidden]right-> PasswordResetCode
+Groupe -[hidden]down-> Notification
+PasswordResetCode -[hidden]down-> Archive
+Notification -[hidden]right-> Archive
+
+' Empilement vertical du package Agents IA
+AgentLog -[hidden]down-> AgentDecision
+
+' Suivi des travaux sous Utilisateurs et Géographie, Agents IA à côté
+Notification -[hidden]down-> Marche
+Archive -[hidden]down-> Marche
+PKDistrict -[hidden]down-> Marche
+PKDistrict -[hidden]down-> AgentLog
+
+' Package Suivi des travaux (3 colonnes x 3 lignes)
+TravauxGlisse -[hidden]right-> Avancement
+Avancement -[hidden]right-> MessageMarche
+TravauxGlisse -[hidden]down-> PKMarche
+PKMarche -[hidden]right-> MediaAvancement
+MediaAvancement -[hidden]right-> OS
+MessageMarche -[hidden]down-> OS
+
+' Données métier et référentiels tout en bas (3 colonnes côte à côte)
+PKMarche -[hidden]down-> ConventionProgramme
+MediaAvancement -[hidden]down-> Bac
+OS -[hidden]down-> Annuaire
+AgentDecision -[hidden]down-> ConventionProgramme
+ConventionProgramme -[hidden]right-> Bac
+Bac -[hidden]right-> Annuaire
 
 @enduml

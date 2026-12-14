@@ -1215,7 +1215,7 @@ export function CartographieView() {
                 <span className="kpi-small-label">Plage PK travaux</span>
                 <span className="kpi-small-val">
                   {activeDrawerPkRange
-                    ? `PK ${activeDrawerPkRange.min.toFixed(0)} &rarr; ${activeDrawerPkRange.max.toFixed(0)}`
+                    ? `PK ${activeDrawerPkRange.min.toFixed(0)} → ${activeDrawerPkRange.max.toFixed(0)}`
                     : 'Axe entier'}
                 </span>
               </div>
